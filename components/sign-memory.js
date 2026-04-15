@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -24,15 +24,15 @@ function getYesterdayKey() {
 function getCopy(lang) {
   if (lang === "tr") {
     return {
-      title: "Burcunu hatırlayalım",
+      title: "Burcunu hatÄ±rlayalÄ±m",
       description:
-        "Bir kez seç, sonraki ziyaretinde günlük yorumuna daha hızlı dön.",
+        "Bir kez seÃ§, sonraki ziyaretinde gÃ¼nlÃ¼k yorumuna daha hÄ±zlÄ± dÃ¶n.",
       label: "Burcum",
       save: "Kaydet",
       saved: "Kaydedildi",
       read: "Yorumuma git",
       streak: "ziyaret serisi",
-      empty: "Burcunu seç",
+      empty: "Burcunu seÃ§",
     };
   }
 
@@ -95,10 +95,10 @@ export function SignMemory({ lang }) {
   }
 
   return (
-    <section className="glass-panel rounded-[1.5rem] p-5 sm:rounded-[1.75rem] sm:p-6">
+    <section className="glass-panel p-5 sm:p-6">
       <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+          <p className="eyebrow text-xs">
             {streak} {copy.streak}
           </p>
           <h2 className="display-font mt-2 text-2xl font-semibold text-foreground">
@@ -133,7 +133,7 @@ export function SignMemory({ lang }) {
           >
             {saved ? copy.saved : copy.save}
           </button>
-          <Link
+          <Link prefetch={false}
             href={selectedPath}
             className="button-primary focus-ring self-end px-5 py-3 text-sm sm:w-auto"
           >

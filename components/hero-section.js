@@ -1,66 +1,77 @@
+﻿import Image from "next/image";
 import Link from "next/link";
 
 export function HeroSection({ lang, copy }) {
   const highlightLinks = [
     `/${lang}/horoscopes`,
-    `/${lang}/ai-horoscope`,
     `/${lang}/horoscopes`,
+    `/${lang}/ai-horoscope`,
   ];
 
   return (
     <section className="w-full">
-      <div className="glass-panel relative overflow-hidden rounded-[1.75rem] p-5 sm:rounded-[2rem] sm:p-8 lg:p-10">
-        <div className="pointer-events-none absolute -right-14 top-6 h-32 w-32 rounded-full bg-accent/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-10 left-10 h-36 w-36 rounded-full bg-gold-soft blur-3xl" />
-        <div className="pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(circle_at_top_left,black,transparent_55%)]">
-          <div className="h-full w-full bg-[radial-gradient(circle_at_20%_20%,rgba(255,255,255,0.75),transparent_45%)]" />
-        </div>
+      <div className="grid gap-5 lg:grid-cols-[1.04fr_0.96fr] lg:items-stretch">
+        <article className="glass-panel flex min-h-full flex-col justify-between p-5 sm:p-8 lg:p-10">
+          <div>
+            <p className="eyebrow">{copy.eyebrow}</p>
+            <h1 className="display-font mt-5 max-w-3xl text-3xl font-semibold leading-tight text-foreground sm:text-5xl">
+              {copy.title}
+            </h1>
+            <p className="mt-5 max-w-2xl text-base leading-8 text-muted">
+              {copy.description}
+            </p>
 
-        <div className="relative z-10">
-          <p className="text-sm font-semibold uppercase tracking-[0.28em] text-accent">
-            {copy.eyebrow}
-          </p>
-          <h1
-            className="display-font mt-5 max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-5xl"
-          >
-            {copy.title}
-          </h1>
-          <p className="mt-5 max-w-2xl text-sm leading-7 text-muted sm:text-lg sm:leading-8">
-            {copy.description}
-          </p>
-
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link
-              href={`/${lang}/horoscopes`}
-              className="button-primary focus-ring px-7 py-3 text-sm sm:w-auto"
-            >
-              {copy.primaryCta}
-            </Link>
-            <Link
-              href={`/${lang}/ai-horoscope`}
-              className="button-secondary focus-ring px-7 py-3 text-sm sm:w-auto"
-            >
-              {copy.secondaryCta}
-            </Link>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link prefetch={false}
+                href={`/${lang}/horoscopes`}
+                className="button-primary focus-ring px-7 py-3 text-sm sm:w-auto"
+              >
+                {copy.primaryCta}
+              </Link>
+              <Link prefetch={false}
+                href={`/${lang}/ai-horoscope`}
+                className="button-secondary focus-ring px-7 py-3 text-sm sm:w-auto"
+              >
+                {copy.secondaryCta}
+              </Link>
+            </div>
           </div>
 
           <div className="mt-8 grid gap-3 sm:grid-cols-3">
             {copy.highlights.map((item, index) => (
-              <Link
+              <Link prefetch={false}
                 key={item.label}
                 href={highlightLinks[index] || `/${lang}`}
-                className="focus-ring group rounded-[1rem] border border-line bg-surface-strong px-4 py-3 transition hover:-translate-y-0.5 hover:border-accent/40 hover:bg-surface"
+                className="focus-ring rounded-lg border border-line bg-surface-strong px-4 py-3 transition hover:border-accent/40 hover:bg-surface"
               >
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
-                  {item.label}
-                </p>
-                <p className="display-font mt-2 text-lg font-semibold text-foreground transition group-hover:text-accent">
+                <p className="eyebrow text-[11px]">{item.label}</p>
+                <p className="display-font mt-2 text-lg font-semibold text-foreground">
                   {item.value}
                 </p>
+                <p className="mt-2 text-xs leading-5 text-muted">{item.description}</p>
               </Link>
             ))}
           </div>
-        </div>
+        </article>
+
+        <aside className="glass-panel overflow-hidden">
+          <Image
+            src="/images/orion-star-field.jpg"
+            alt={copy.imageAlt}
+            width={728}
+            height={911}
+            priority
+            className="h-72 w-full object-cover sm:h-96 lg:h-full"
+            sizes="(min-width: 1024px) 46vw, 100vw"
+          />
+          <div className="grid gap-2 border-t border-line bg-background/45 p-5">
+            {copy.trust.map((item) => (
+              <p key={item} className="text-sm leading-6 text-muted">
+                {item}
+              </p>
+            ))}
+          </div>
+        </aside>
       </div>
     </section>
   );

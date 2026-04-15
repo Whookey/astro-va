@@ -1,5 +1,7 @@
 import { getBaseUrl } from "@/lib/seo";
 
+export const dynamic = "force-static";
+
 export default function robots() {
   const baseUrl = getBaseUrl();
 
@@ -9,7 +11,6 @@ export default function robots() {
         userAgent: "*",
         allow: "/",
         disallow: [
-          "/api/",
           "/en/login",
           "/tr/login",
           "/en/profile",

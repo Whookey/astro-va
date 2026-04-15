@@ -5,27 +5,31 @@ import { useState } from "react";
 const copyByLang = {
   en: {
     eyebrow: "Weekly note",
-    title: "Get a calm weekly astrology reminder",
+    title: "Get one calm astrology note each week",
     description:
-      "Leave your email for future weekly summaries. This is a lightweight placeholder until the email provider is connected.",
+      "Receive a short editorial reminder with sign-season themes and new Astro-va pages.",
     label: "Email address",
     placeholder: "you@example.com",
-    submit: "Save my email",
-    success: "Saved locally. Email delivery will be connected before launch.",
+    submit: "Join the list",
+    sending: "Sending...",
+    success: "Thanks. Your request was received.",
     invalid: "Enter a valid email address.",
-    privacy: "No spam. You can use the site without signing up.",
+    error: "The form could not be sent. Please try again.",
+    privacy: "No spam. You can unsubscribe from future emails.",
   },
   tr: {
     eyebrow: "Haftalık not",
-    title: "Sakin bir haftalık astroloji hatırlatıcısı al",
+    title: "Her hafta sakin bir astroloji notu al",
     description:
-      "Gelecekteki haftalık özetler için e-postanı bırak. E-posta sağlayıcısı bağlanana kadar bu hafif bir yer tutucudur.",
+      "Burç sezonu temaları ve yeni Astro-va sayfaları için kısa bir editoryal hatırlatma al.",
     label: "E-posta adresi",
     placeholder: "sen@example.com",
-    submit: "E-postamı kaydet",
-    success: "Yerel olarak kaydedildi. E-posta gönderimi lansmandan önce bağlanacak.",
+    submit: "Listeye katıl",
+    sending: "Gönderiliyor...",
+    success: "Teşekkürler. Talebin alındı.",
     invalid: "Geçerli bir e-posta adresi gir.",
-    privacy: "Spam yok. Kaydolmadan da siteyi kullanabilirsin.",
+    error: "Form gönderilemedi. Lütfen tekrar dene.",
+    privacy: "Spam yok. Gelecekteki e-postalardan ayrılabilirsin.",
   },
 };
 
@@ -33,12 +37,16 @@ function isValidEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
+function encodeForm(data) {
+  return new URLSearchParams(data).toString();
+}
+
 export function EmailSignup({ lang }) {
   const copy = copyByLang[lang] || copyByLang.en;
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState("idle");
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
 
     if (!isValidEmail(email)) {
@@ -46,17 +54,35 @@ export function EmailSignup({ lang }) {
       return;
     }
 
-    window.localStorage.setItem("astro-va:newsletter-email", email.trim());
-    setStatus("success");
+    setStatus("loading");
+
+    try {
+      const response = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: encodeForm({
+          "form-name": "newsletter",
+          language: lang,
+          email: email.trim(),
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Newsletter form failed.");
+      }
+
+      setEmail("");
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
   }
 
   return (
-    <section className="glass-panel rounded-[1.5rem] p-5 sm:rounded-[1.75rem] sm:p-6">
+    <section className="glass-panel p-5 sm:p-6">
       <div className="grid gap-5 lg:grid-cols-[1fr_0.9fr] lg:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-            {copy.eyebrow}
-          </p>
+          <p className="eyebrow text-xs">{copy.eyebrow}</p>
           <h2 className="display-font mt-2 text-2xl font-semibold text-foreground">
             {copy.title}
           </h2>
@@ -64,11 +90,26 @@ export function EmailSignup({ lang }) {
           <p className="mt-2 text-xs leading-6 text-muted">{copy.privacy}</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="grid gap-3">
+        <form
+          name="newsletter"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          onSubmit={handleSubmit}
+          className="grid gap-3"
+        >
+          <input type="hidden" name="form-name" value="newsletter" />
+          <p className="hidden">
+            <label>
+              Do not fill this out: <input name="bot-field" />
+            </label>
+          </p>
           <label className="grid gap-2 text-sm font-semibold text-foreground">
             {copy.label}
             <input
+              name="email"
               type="email"
+              required
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder={copy.placeholder}
@@ -76,16 +117,26 @@ export function EmailSignup({ lang }) {
               autoComplete="email"
             />
           </label>
-          <button type="submit" className="button-primary focus-ring px-6 py-3 text-sm">
-            {copy.submit}
+          <input type="hidden" name="language" value={lang} />
+          <button
+            type="submit"
+            disabled={status === "loading"}
+            className="button-primary focus-ring px-6 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-70"
+          >
+            {status === "loading" ? copy.sending : copy.submit}
           </button>
-          {status ? (
+          {status !== "idle" && status !== "loading" ? (
             <p
               className={`text-sm ${
-                status === "success" ? "text-accent" : "text-rose-200"
+                status === "success" ? "text-accent-strong" : "text-rose-200"
               }`}
+              role={status === "success" ? "status" : "alert"}
             >
-              {status === "success" ? copy.success : copy.invalid}
+              {status === "success"
+                ? copy.success
+                : status === "invalid"
+                  ? copy.invalid
+                  : copy.error}
             </p>
           ) : null}
         </form>

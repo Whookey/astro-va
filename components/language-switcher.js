@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -42,22 +42,22 @@ export function LanguageSwitcher({ currentLocale, label }) {
 
   return (
     <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-start sm:gap-3">
-      <span className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
+      <span className="shrink-0 text-[11px] font-semibold uppercase text-muted">
         {label}
       </span>
-      <nav className="flex min-w-0 flex-1 items-center gap-2 rounded-full border border-line bg-surface-strong p-1 shadow-[0_1px_0_rgba(255,255,255,0.12)_inset] sm:flex-none">
+      <nav className="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-line bg-surface-strong p-1 sm:flex-none">
         {locales.map((locale) => {
           const isActive = locale === currentLocale;
           const href = buildSwitchHref(currentLocale, locale, pathname);
 
           return (
-            <Link
+            <Link prefetch={false}
               key={locale}
               href={href}
               hrefLang={locale}
               locale={false}
               onClick={() => rememberLocale(locale)}
-              className={`focus-ring min-w-0 flex-1 rounded-full px-3 py-2 text-center text-sm font-semibold transition sm:min-w-[88px] ${
+              className={`focus-ring inline-flex min-h-11 min-w-0 flex-1 items-center justify-center rounded-lg px-3 py-2 text-center text-sm font-semibold transition sm:min-w-[88px] ${
                 isActive
                   ? "bg-foreground/90 text-background shadow-sm"
                   : "text-foreground hover:bg-surface"

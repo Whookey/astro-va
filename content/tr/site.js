@@ -1,152 +1,153 @@
 const trSite = {
   meta: {
-    title: "Astro-va | Yapay Zeka Destekli Günlük Burç Rehberi",
+    title: "Günlük Burç Yorumları ve Astroloji Rehberi | Astro-va",
     description:
-      "Aşk, kariyer ve enerji için Türkçe ve İngilizce yapay zeka destekli günlük burç rehberi.",
+      "Türkçe ve İngilizce günlük burç yorumları, burç profilleri, uyum notları ve kişisel astroloji araçlarını oku.",
   },
   navigation: {
     links: [
       { href: "/horoscopes", label: "Burçlar" },
-      { href: "/ai-horoscope", label: "AI" },
+      { href: "/ai-horoscope", label: "Kişisel" },
+      { href: "/premium", label: "Derin Rehber" },
+      { href: "/about", label: "Hakkında" },
+      { href: "/contact", label: "İletişim" },
     ],
   },
   header: {
     brand: "Astro-va",
-    tagline: "Günlük burç yorumları ve kişisel astroloji",
+    tagline: "Sakin ve pratik günlük astroloji",
     languageLabel: "Dil",
-    signedInAs: "Giriş yapılan hesap",
-    logout: "Çıkış",
-    login: "Google ile giriş",
   },
   home: {
     hero: {
-      eyebrow: "Günlük rehber",
-      title: "Aşk, kariyer ve enerji için yapay zeka destekli burç rehberi.",
+      eyebrow: "Günlük astroloji",
+      title: "Bugünün burç yorumunu net, derin ve sakin bir akışla oku.",
       description:
-        "Burcunu seç, bugünün net yorumunu oku ve burcunu kaydedip yarınki yoruma tek dokunuşla dön.",
+        "Burcunu seç, günün aşk, iş, para ve enerji başlıklarını anla; daha kişisel bir yansıma istediğinde tarayıcıda çalışan kişisel yorum aracını kullan.",
       primaryCta: "Burcunu seç",
-      secondaryCta: "AI yorumu al",
+      secondaryCta: "Kişisel yorum oluştur",
+      imageAlt: "Teleskopla görüntülenmiş karanlık Orion takımyıldızı yıldız alanı",
       highlights: [
         {
-          label: "Bugün",
-          value: "12 burç",
+          label: "Günlük",
+          value: "12 tam burç",
           description:
-            "Burcunun aşk, kariyer, para ve günün sürprizi başlıklarını tek sayfada oku.",
+            "Her burç için aşk, kariyer, para ve günün işe yarar enerjisi ayrı başlıklarla sunulur.",
         },
         {
-          label: "Kişisel",
-          value: "AI yorum",
+          label: "Profil",
+          value: "Gerçek burç derinliği",
           description:
-            "Doğum tarihin, saatin ve profil tercihlerinle daha sana yakın bir yorum al.",
+            "Element, yönetici gezegen, güçlü yönler, gelişim alanları ve uyum notlarını dolgu metinsiz oku.",
         },
         {
-          label: "Sade",
-          value: "Kayıtlı burç",
+          label: "Özel",
+          value: "Hesap gerekmez",
           description:
-            "Burcunu cihazında sakla ve yorumuna daha hızlı dön.",
+            "Kişisel araçlar tarayıcında çalışır; giriş, veritabanı profili veya dış API gerekmez.",
         },
+      ],
+      trust: [
+        "Mobilde hızlı açılan statik sayfalar",
+        "Profesyonel tavsiye değil, eğlence ve farkındalık odaklı içerik",
+        "Türkçe ve İngilizce içerikte tam ürün eşliği",
       ],
     },
     sections: {
       zodiac: {
         eyebrow: "Burçlar",
-        title: "Burcunu seç ve bugünün enerjisini keşfet",
+        title: "Burcunu seç ve bugünün enerjisini oku",
         description:
-          "Kısa, okunması kolay ve gün içinde yanında taşıyabileceğin yorumlar.",
-      },
-      ai: {
-        eyebrow: "Kişisel yorum",
-        title: "Doğum bilgilerinle sana özel günlük yorum",
-        description:
-          "Profilini tamamla; ilişki durumun, odak alanın ve istediğin yorum tonu hesaba katılsın.",
-        cta: "Kişisel yorumumu al",
+          "Günlük yorumla başla; ardından burcun elementi, yönetici gezegeni, güçlü yönleri ve uyum notlarıyla profili derinleştir.",
       },
       tools: {
         eyebrow: "Mini araçlar",
         title: "Kısa, eğlenceli ve paylaşmalık sonuçlar",
         description:
-          "Bir isim yaz, sonucu gör, ister arkadaşlarınla paylaş ister sadece gülümseyip devam et.",
+          "Bir isim yaz, sonucu gör ve günü hafiflet. Bu araçlar kesinlik değil, keyifli bir mola sunar.",
       },
       premium: {
-        eyebrow: "Premium",
-        title: "Daha derin yorumlar yakında",
+        eyebrow: "Derin rehber",
+        title: "Tek paragraf yetmediğinde derin okuma rehberini kullan",
         description:
-          "Daha uzun günlük yorumlar, zamanlama notları ve ilişki içgörüleri için premium alan hazırlanıyor.",
-        cta: "Premium'u incele",
+          "Ücretsiz yapılandırılmış rehber; zamanlama, ilişkiler, dikkat ve küçük ritüelleri sahte ödeme akışı olmadan okumana yardım eder.",
+        cta: "Derin rehberi aç",
       },
     },
   },
   horoscopes: {
     meta: {
-      title: "Günlük Burç Yorumları | Astro-va",
+      title: "Tüm Burçlar İçin Günlük Burç Yorumları | Astro-va",
       description:
-        "Burcunu seç ve bugünün aşk, kariyer, para ve sürpriz başlıklarındaki kısa yorumunu oku.",
+        "Burcunu seç; bugünün aşk, kariyer, para ve enerji yorumunu eksiksiz burç profiliyle birlikte oku.",
     },
     eyebrow: "Burçlar",
     title: "Burcunu seç",
     description:
-      "Burcunu bir kez kaydet, günlük yorumuna sonraki ziyaretlerinde daha hızlı ulaş.",
-    aiCta: "AI yorumunu al",
+      "Her sayfada günlük yorumun yanında element, yönetici gezegen, güçlü yönler, gelişim alanları ve uyum notları bulunur.",
+    aiCta: "Kişisel yorum oluştur",
   },
   horoscope: {
-    fallbackTitle: "Bugünün yorumu hazırlanıyor.",
+    fallbackTitle: "Bugünün yorumu",
     fallbackDescription:
-      "Bu burç için bugüne ait yeni yorum henüz yayınlanmadı. Aşk, kariyer, para ve sürpriz başlıkları için biraz sonra tekrar kontrol edebilirsin.",
+      "Bugünün aşk, kariyer, para ve enerji başlıkları aşağıdaki bölümlerde okunabilir.",
     backToHome: "Ana sayfaya dön",
     sections: {
       love: "Aşk",
       career: "Kariyer",
       money: "Para",
-      surprise: "Sürpriz",
+      surprise: "Enerji",
     },
     todayLabel: "Bugünün yorumu",
-    premiumTitle: "Daha derin bir yorum ister misin?",
+    premiumTitle: "Daha derine inmek ister misin?",
     premiumDescription:
-      "Ayrıntılı zamanlama, ilişki ve odak notları premium alanda seni bekliyor.",
-    premiumCta: "Premium'u incele",
+      "Zamanlama ipuçları, ilişki yansıması ve kısa bir ritüel için derin okuma rehberini kullan.",
+    premiumCta: "Rehberi aç",
+    profileHeading: "Burç profili",
+    strengthsHeading: "Güçlü yönler",
+    growthHeading: "Gelişim alanları",
+    compatibilityHeading: "Uyum",
+    dailyFocusHeading: "Günün odağı",
   },
   ai: {
     meta: {
-      title: "Kişisel AI Burç Yorumu | Astro-va",
+      title: "Kişisel Burç Yorumu Oluşturucu | Astro-va",
       description:
-        "Doğum tarihin ve isteğe bağlı doğum saatinle sana özel kısa bir günlük burç yorumu al.",
+        "Doğum tarihi, odak alanı ve tercih ettiğin yorum tonuyla tarayıcıda çalışan özel bir burç yorumu oluştur.",
     },
     eyebrow: "Kişisel yorum",
-    title: "Bugünkü kişisel yorumunu al",
+    title: "Gizli ve pratik bir kişisel burç yorumu oluştur",
     description:
-      "Doğum bilgilerini gir; günün enerjisini, odak alanını ve küçük bir yön hissini tek paragrafta oku.",
+      "Birkaç bilgi gir ve anında sana göre şekillenen bir yansıma al. Araç tarayıcında çalışır; giriş, veritabanı veya ücretli API çağrısı gerekmez.",
     form: {
+      name: "İsim veya takma ad",
       birthDate: "Doğum tarihi",
       birthTime: "Doğum saati (isteğe bağlı)",
+      focusArea: "Odak alanı",
+      tone: "Yorum tonu",
       submit: "Yorumumu oluştur",
-      helper: "Günde bir kez ücretsiz kişisel yorum alabilirsin.",
-      loading: "Sana özel yorum hazırlanıyor...",
+      helper:
+        "Bu araç eğlence ve kişisel farkındalık içindir; profesyonel tavsiye yerine geçmez.",
+      loading: "Yorumun hazırlanıyor...",
+      options: {
+        focusArea: [
+          ["love", "Aşk"],
+          ["career", "Kariyer"],
+          ["money", "Para"],
+          ["energy", "Enerji"],
+          ["self-growth", "Kişisel gelişim"],
+        ],
+        tone: [
+          ["soft", "Yumuşak ve destekleyici"],
+          ["direct", "Net ve doğrudan"],
+          ["mystic", "Simgesel ve mistik"],
+          ["playful", "Hafif ve eğlenceli"],
+        ],
+      },
     },
     resultTitle: "Kişisel yorumun",
-    cachedBadge: "Bugünkü yorum",
-    loginPrompt:
-      "Profilini kaydedip yorumlarını hesabına bağlamak için Google ile giriş yap.",
-    limitTitle: "Bugünkü ücretsiz hakkın doldu",
-    limitDescription:
-      "Bugün için ücretsiz kişisel yorum hakkını kullandın. Daha fazla yorum için premium seçenekleri inceleyebilirsin.",
-    upgradeCta: "Premium'u incele",
-    unavailableTitle: "Kişisel yorum şu an hazır değil",
-    unavailableDescription:
-      "Şu anda yorum oluşturulamıyor. Lütfen biraz sonra tekrar dene.",
-  },
-  login: {
-    meta: {
-      title: "Google ile Giriş | Astro-va",
-      description:
-        "Google hesabınla giriş yap, profilini kaydet ve kişisel burç yorumlarını hesabına bağla.",
-    },
-    eyebrow: "Basit erişim",
-    title: "Google ile giriş yap",
-    description:
-      "Profilini kaydetmek ve kişisel AI yorumlarını hesabına bağlamak için Google hesabınla devam et.",
-    googleSubmit: "Google ile devam et",
-    success: "Giriş yapıldı. Kişisel yorumların artık hesabına bağlanacak.",
-    alreadySignedIn: "Zaten giriş yaptın.",
+    resetCta: "Yeni yorum oluştur",
+    invalidDate: "Gelecekte olmayan geçerli bir doğum tarihi gir.",
   },
   tools: {
     overview: [
@@ -219,31 +220,37 @@ const trSite = {
   },
   premium: {
     meta: {
-      title: "Astro-va Premium | Yakında",
+      title: "Derin Burç Okuma Rehberi | Astro-va",
       description:
-        "Daha uzun günlük yorumlar, kişisel ritüeller ve ilişki içgörüleri için Astro-va Premium'u keşfet.",
+        "Zamanlama ipuçları, uyum yansımaları ve günlük ritüel fikirleri için Astro-va derin okuma rehberini kullan.",
     },
-    eyebrow: "Premium",
-    title: "Daha derin ve kişisel astroloji deneyimi",
+    eyebrow: "Derin rehber",
+    title: "Bugün kullanabileceğin daha derin bir astroloji rehberi",
     description:
-      "Premium ile günlük yorumunu daha ayrıntılı okuyabilir, uygun zaman aralıklarını görebilir ve kişisel ritüellerle gününü planlayabilirsin.",
-    lockedTitle: "Premium yakında açılıyor",
+      "Premium tarzı rehberlik pratik ve ücretsiz bir yapı olarak sunulur: günün zamanlamasını oku, ilişki örüntülerini fark et ve enerjine uygun küçük bir ritüel seç.",
+    lockedTitle: "Derin okuma rehberi",
     lockedDescription:
-      "Daha uzun yorumlar, ilişki notları ve sana özel ritüeller için hazırlık yapıyoruz.",
+      "Zamanlama, ilişkiler, dikkat ve sakin yansıma için daha geniş bir yapı kullan.",
+    premiumTitle: "Derin okuma rehberi",
+    premiumDescription:
+      "Bugünün enerjisini daha niyetli ve daha sade okumak için ücretsiz bir çerçeve.",
     bullets: [
-      "Daha ayrıntılı günlük burç yorumu",
-      "Kişisel odak ve zamanlama notları",
-      "İlişki uyumu ve mini ritüeller",
+      "Zamanlamayı sabah, öğleden sonra ve akşam ipuçlarıyla oku",
+      "İlişki gerilimini net bir sonraki adıma çevir",
+      "Günü bölmeden uygulanabilecek kısa bir sakinleşme ritüeli seç",
     ],
-    cta: "Yakında",
+    cta: "Rehberi aç",
   },
   ads: {
-    label: "Kısa mola",
-    description: "Burç yorumuna devam etmeden önce küçük bir nefes alanı.",
+    label: "Okur notu",
+    description:
+      "Astroloji içerikleri eğlence ve yansıma amaçlıdır. Sağlık, hukuk, finans veya ruh sağlığı kararlarında yetkin profesyonel destek alın.",
   },
   footer: {
-    note: "Her gün kısa, net ve eğlenceli astroloji.",
-    stack: "Astro-va ile günün enerjisini yakala.",
+    note: "Net günlük astroloji, kullanışlı burç profilleri ve tarayıcıda çalışan kişisel araçlar.",
+    stack: "Hızlı ve düşük maliyetli okuma için statik öncelikli geliştirildi.",
+    legalLabel: "Yasal",
+    languageLabel: "Dil",
   },
 };
 

@@ -1,59 +1,24 @@
-import dynamic from "next/dynamic";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 
 import { AdSlot } from "@/components/ad-slot";
-import { PremiumLockedCard } from "@/components/premium-locked-card";
-import { Reveal } from "@/components/reveal";
+import { CompatibilityTool } from "@/components/compatibility-tool";
+import { JsonLd } from "@/components/json-ld";
+import { LuckyNumberTool } from "@/components/lucky-number-tool";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { TextingTool } from "@/components/texting-tool";
 import { getDictionary, isSupportedLocale } from "@/lib/i18n";
-import { buildLocaleMetadata } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, buildLocaleMetadata, getBaseUrl } from "@/lib/seo";
 import { getToolBySlug, getToolStaticParams } from "@/lib/tools";
-
-const TextingTool = dynamic(
-  () => import("@/components/texting-tool").then((module) => module.TextingTool),
-  {
-    loading: () => (
-      <div className="glass-panel rounded-[1.75rem] p-6 text-sm text-muted">
-        Araç hazırlanıyor...
-      </div>
-    ),
-  },
-);
-
-const CompatibilityTool = dynamic(
-  () =>
-    import("@/components/compatibility-tool").then(
-      (module) => module.CompatibilityTool,
-    ),
-  {
-    loading: () => (
-      <div className="glass-panel rounded-[1.75rem] p-6 text-sm text-muted">
-        Araç hazırlanıyor...
-      </div>
-    ),
-  },
-);
-
-const LuckyNumberTool = dynamic(
-  () =>
-    import("@/components/lucky-number-tool").then(
-      (module) => module.LuckyNumberTool,
-    ),
-  {
-    loading: () => (
-      <div className="glass-panel rounded-[1.75rem] p-6 text-sm text-muted">
-        Araç hazırlanıyor...
-      </div>
-    ),
-  },
-);
 
 const toolComponentMap = {
   texting: TextingTool,
   compatibility: CompatibilityTool,
   "lucky-number": LuckyNumberTool,
 };
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return getToolStaticParams();
@@ -113,40 +78,58 @@ export default async function ToolPage({ params }) {
       : toolDefinition.key === "compatibility"
         ? copy.tools.compatibility
         : copy.tools.luckyNumber;
+  const pageUrl = `${getBaseUrl()}/${lang}/tools/${tool}`;
 
   return (
     <div className="page-shell min-h-screen">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: lang === "tr" ? "Ana sayfa" : "Home", url: `${getBaseUrl()}/${lang}` },
+          { name: toolCopy.title, url: pageUrl },
+        ])}
+      />
       <div className="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-4 py-4 sm:px-6 lg:px-8">
         <SiteHeader lang={lang} copy={copy.header} navigation={copy.navigation} />
-        <main className="flex-1 py-6 sm:py-10">
+        <main id="main-content" className="flex-1 py-6 sm:py-10">
           <section className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
-            <article className="glass-panel card-hover relative overflow-hidden rounded-[2rem] p-6 sm:p-8 lg:p-10">
-              <div className="float-orb absolute -right-14 top-6 h-32 w-32 rounded-full bg-accent/15 blur-3xl" />
-              <div className="absolute -bottom-12 left-10 h-40 w-40 rounded-full bg-gold-soft blur-3xl" />
-              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-accent">
-                {toolCopy.eyebrow}
-              </p>
-              <h1 className="display-font mt-4 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+            <article className="glass-panel card-hover p-6 sm:p-8 lg:p-10">
+              <p className="eyebrow">{toolCopy.eyebrow}</p>
+              <h1 className="display-font mt-4 text-4xl font-semibold text-foreground sm:text-5xl">
                 {toolCopy.title}
               </h1>
               <p className="mt-4 max-w-2xl text-sm leading-7 text-muted sm:text-base">
                 {toolCopy.description}
               </p>
               <div className="mt-8">
-                <ToolComponent
-                  copy={toolCopy}
-                  shareCopy={copy.tools.share}
-                  language={lang}
-                />
+                <Suspense
+                  fallback={
+                    <div className="rounded-lg border border-line bg-surface-strong p-5 text-sm text-muted">
+                      {lang === "tr" ? "Araç yükleniyor..." : "Loading tool..."}
+                    </div>
+                  }
+                >
+                  <ToolComponent
+                    copy={toolCopy}
+                    shareCopy={copy.tools.share}
+                    language={lang}
+                  />
+                </Suspense>
               </div>
             </article>
 
-            <Reveal from="right" delay={140}>
-              <div className="grid gap-4">
-                <PremiumLockedCard lang={lang} copy={copy.premium} />
-                <AdSlot copy={copy.ads} />
-              </div>
-            </Reveal>
+            <div className="grid content-start gap-4">
+              <AdSlot copy={copy.ads} />
+              <article className="glass-panel p-6">
+                <h2 className="display-font text-2xl font-semibold text-foreground">
+                  {lang === "tr" ? "Hafif tut" : "Keep it light"}
+                </h2>
+                <p className="mt-4 text-sm leading-7 text-muted">
+                  {lang === "tr"
+                    ? "Bu araçlar eğlence içindir. Sonucu paylaşabilir, gülebilir ve sonra gerçek konuşmayı kendi sezginle sürdürebilirsin."
+                    : "These tools are for entertainment. Share the result, smile at it, and let real conversations stay guided by your own judgment."}
+                </p>
+              </article>
+            </div>
           </section>
         </main>
         <SiteFooter lang={lang} copy={copy.footer} />

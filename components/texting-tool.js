@@ -48,7 +48,7 @@ export function TextingTool({ copy, shareCopy, language }) {
       </form>
 
       {result ? (
-        <div className="glass-panel rounded-[1.75rem] p-6">
+        <div className="rounded-lg border border-line bg-surface-strong p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h3 className="display-font text-2xl font-semibold text-foreground">
               {copy.resultTitle}

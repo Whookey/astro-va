@@ -1,50 +1,56 @@
 const enSite = {
   meta: {
-    title: "Astro-va | AI-Powered Daily Horoscope Guidance",
+    title: "Daily Horoscopes and Zodiac Readings | Astro-va",
     description:
-      "AI-powered daily horoscope guidance for love, career, and energy in English and Turkish.",
+      "Read clear daily horoscopes, zodiac sign profiles, compatibility notes, and personal astrology tools in English and Turkish.",
   },
   navigation: {
     links: [
       { href: "/horoscopes", label: "Horoscopes" },
-      { href: "/ai-horoscope", label: "AI" },
+      { href: "/ai-horoscope", label: "Personal" },
+      { href: "/premium", label: "Deep Guide" },
+      { href: "/about", label: "About" },
+      { href: "/contact", label: "Contact" },
     ],
   },
   header: {
     brand: "Astro-va",
-    tagline: "Daily horoscopes and personal astrology",
+    tagline: "Daily horoscopes with calm, practical astrology",
     languageLabel: "Language",
-    signedInAs: "Signed in as",
-    logout: "Logout",
-    login: "Sign in with Google",
   },
   home: {
     hero: {
-      eyebrow: "Daily guidance",
-      title: "AI-powered daily horoscope guidance for love, career, and energy.",
+      eyebrow: "Daily astrology",
+      title: "Read today's horoscope with clarity, depth, and a softer pace.",
       description:
-        "Choose your sign, read today's focused horoscope, and save your sign so tomorrow's reading is one tap away.",
+        "Choose your sign, understand the day's love, work, money, and energy themes, then use a personal reading tool when you want a more tailored reflection.",
       primaryCta: "Choose your sign",
-      secondaryCta: "Get AI reading",
+      secondaryCta: "Create a personal reading",
+      imageAlt: "A dark Orion constellation star field photographed through a telescope",
       highlights: [
         {
-          label: "Today",
-          value: "12 signs",
+          label: "Daily",
+          value: "12 complete signs",
           description:
-            "Read love, career, money, and surprise notes for your sign in one place.",
+            "Every sign includes structured guidance for love, career, money, and the day's useful surprise.",
         },
         {
-          label: "Personal",
-          value: "AI reading",
+          label: "Profile",
+          value: "Real sign depth",
           description:
-            "Use your birth date, time, and profile preferences for a reading that feels closer to you.",
+            "Read elements, ruling planets, strengths, growth edges, and compatibility notes without filler.",
         },
         {
-          label: "Simple",
-          value: "Saved sign",
+          label: "Private",
+          value: "No account required",
           description:
-            "Save your sign locally and come back to your reading faster.",
+            "Personal tools run in your browser and do not require a login or database profile.",
         },
+      ],
+      trust: [
+        "Static-first pages for fast mobile browsing",
+        "Entertainment-focused guidance, never professional advice",
+        "Bilingual Turkish and English content parity",
       ],
     },
     sections: {
@@ -52,101 +58,96 @@ const enSite = {
         eyebrow: "Zodiac signs",
         title: "Choose your sign and read today's energy",
         description:
-          "Short, easy-to-read guidance you can carry with you through the day.",
-      },
-      ai: {
-        eyebrow: "Personal reading",
-        title: "A daily reading shaped by your birth details",
-        description:
-          "Complete your profile so your focus area, relationship status, and preferred tone can be reflected in your reading.",
-        cta: "Get my personal reading",
+          "Start with your daily reading, then continue into the sign profile for traits, compatibility, element, and ruling planet.",
       },
       tools: {
         eyebrow: "Mini tools",
         title: "Quick, playful results made to share",
         description:
-          "Type a name, reveal the result, and share it with a friend or keep the little smile for yourself.",
+          "Type a name, reveal a result, and keep the moment light. These tools are for fun, not certainty.",
       },
       premium: {
-        eyebrow: "Premium",
-        title: "Deeper readings are coming soon",
+        eyebrow: "Deep guide",
+        title: "Use the deeper reading guide when one paragraph is not enough",
         description:
-          "Longer daily readings, timing notes, and relationship insights are being prepared for Premium.",
-        cta: "Explore Premium",
+          "A free, structured guide helps you read timing, relationships, attention, and small rituals without a paywall or fake checkout.",
+        cta: "Open the deep guide",
       },
     },
   },
   horoscopes: {
     meta: {
-      title: "Daily Horoscopes | Astro-va",
+      title: "Daily Horoscopes for All Zodiac Signs | Astro-va",
       description:
-        "Choose your zodiac sign and read today's short love, career, money, and surprise horoscope.",
+        "Choose your zodiac sign and read today's love, career, money, and energy horoscope with a complete sign profile.",
     },
     eyebrow: "Horoscopes",
-    title: "Choose your sign",
+    title: "Choose your zodiac sign",
     description:
-      "Save your sign once, then return to the right daily horoscope with fewer taps.",
-    aiCta: "Get an AI reading",
+      "Each page combines today's structured horoscope with a useful profile of the sign's element, ruling planet, strengths, growth edges, and compatibility.",
+    aiCta: "Create a personal reading",
   },
   horoscope: {
-    fallbackTitle: "Today's horoscope is being prepared.",
+    fallbackTitle: "Today's reading",
     fallbackDescription:
-      "A fresh reading has not been published for this sign yet. Check back soon for love, career, money, and surprise notes.",
+      "Today's guidance is available in the sections below, with practical notes for love, career, money, and energy.",
     backToHome: "Back to homepage",
     sections: {
       love: "Love",
       career: "Career",
       money: "Money",
-      surprise: "Surprise",
+      surprise: "Energy",
     },
     todayLabel: "Today's horoscope",
-    premiumTitle: "Want a deeper reading?",
+    premiumTitle: "Want to go deeper?",
     premiumDescription:
-      "Premium will bring richer timing, relationship, and focus notes for your day.",
-    premiumCta: "Explore Premium",
+      "Use the deep reading guide for timing prompts, relationship reflection, and a small grounding ritual.",
+    premiumCta: "Open the guide",
+    profileHeading: "Sign profile",
+    strengthsHeading: "Strengths",
+    growthHeading: "Growth edges",
+    compatibilityHeading: "Compatibility",
+    dailyFocusHeading: "Today's focus",
   },
   ai: {
     meta: {
-      title: "Personal AI Horoscope | Astro-va",
+      title: "Personal Horoscope Generator | Astro-va",
       description:
-        "Use your birth date and optional birth time to get a short personal daily horoscope.",
+        "Create a private browser-based personal horoscope from your birth date, focus area, and preferred reading tone.",
     },
     eyebrow: "Personal reading",
-    title: "Get today's personal reading",
+    title: "Create a private personal horoscope",
     description:
-      "Enter your birth details and receive one short paragraph about today's energy, focus, and direction.",
+      "Enter a few details and receive a tailored reflection instantly. The tool runs in your browser, so no login, database, or paid API call is required.",
     form: {
+      name: "Name or nickname",
       birthDate: "Birth date",
       birthTime: "Birth time (optional)",
+      focusArea: "Focus area",
+      tone: "Reading tone",
       submit: "Create my reading",
-      helper: "You can get one free personal reading each day.",
-      loading: "Preparing your personal reading...",
+      helper:
+        "This is an astrology-inspired reflection for entertainment and self-check-in, not professional advice.",
+      loading: "Preparing your reading...",
+      options: {
+        focusArea: [
+          ["love", "Love"],
+          ["career", "Career"],
+          ["money", "Money"],
+          ["energy", "Energy"],
+          ["self-growth", "Self-growth"],
+        ],
+        tone: [
+          ["soft", "Soft and supportive"],
+          ["direct", "Direct and clear"],
+          ["mystic", "Mystic and symbolic"],
+          ["playful", "Playful and light"],
+        ],
+      },
     },
     resultTitle: "Your personal reading",
-    cachedBadge: "Today's reading",
-    loginPrompt:
-      "Sign in with Google to save your profile and connect readings to your account.",
-    limitTitle: "Today's free reading is used",
-    limitDescription:
-      "You already used today's free personal reading. Explore Premium for more personal guidance.",
-    upgradeCta: "Explore Premium",
-    unavailableTitle: "Personal readings are not ready right now",
-    unavailableDescription:
-      "We could not create your reading at the moment. Please try again shortly.",
-  },
-  login: {
-    meta: {
-      title: "Google Sign In | Astro-va",
-      description:
-        "Sign in with Google to save your profile and connect personal horoscope readings to your account.",
-    },
-    eyebrow: "Simple access",
-    title: "Sign in with Google",
-    description:
-      "Continue with your Google account to save your profile and keep personal AI readings connected to you.",
-    googleSubmit: "Continue with Google",
-    success: "You are signed in and your personal readings are connected to your account.",
-    alreadySignedIn: "You are already signed in.",
+    resetCta: "Create another reading",
+    invalidDate: "Enter a valid birth date that is not in the future.",
   },
   tools: {
     overview: [
@@ -219,31 +220,37 @@ const enSite = {
   },
   premium: {
     meta: {
-      title: "Astro-va Premium | Coming Soon",
+      title: "Deep Horoscope Reading Guide | Astro-va",
       description:
-        "Explore Astro-va Premium for longer daily readings, personal rituals, and relationship insights.",
+        "Use Astro-va's deeper astrology guide for timing prompts, compatibility reflection, and daily ritual ideas.",
     },
-    eyebrow: "Premium",
-    title: "A deeper and more personal astrology experience",
+    eyebrow: "Deep guide",
+    title: "A deeper astrology guide you can use today",
     description:
-      "Premium will help you read your day in more detail, spot useful timing windows, and plan small rituals around your energy.",
-    lockedTitle: "Premium is coming soon",
+      "Premium-style guidance is available as a practical free guide: read the day's timing, notice relationship patterns, and choose a small ritual that fits your energy.",
+    lockedTitle: "Deep reading guide",
     lockedDescription:
-      "We are preparing longer readings, relationship notes, and personal rituals for members.",
+      "Use a fuller structure for timing, relationships, attention, and grounded reflection.",
+    premiumTitle: "Deep reading guide",
+    premiumDescription:
+      "A free framework for reading today's energy with more intention and less noise.",
     bullets: [
-      "More detailed daily horoscope readings",
-      "Personal focus and timing notes",
-      "Compatibility insights and mini rituals",
+      "Read timing as morning, afternoon, and evening prompts",
+      "Translate relationship tension into a clear next action",
+      "Choose a short grounding ritual that does not interrupt the day",
     ],
-    cta: "Coming soon",
+    cta: "Open the guide",
   },
   ads: {
-    label: "Quick pause",
-    description: "A small breathing space before you continue your reading.",
+    label: "Reader note",
+    description:
+      "Astrology content is for entertainment and reflection. For health, legal, financial, or mental health decisions, use qualified professional support.",
   },
   footer: {
-    note: "Short, clear, and playful astrology every day.",
-    stack: "Catch the day's energy with Astro-va.",
+    note: "Clear daily astrology, useful zodiac profiles, and private browser-based tools.",
+    stack: "Built static-first for fast, low-cost reading.",
+    legalLabel: "Legal",
+    languageLabel: "Language",
   },
 };
 

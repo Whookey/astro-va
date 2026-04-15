@@ -5,24 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "db:generate": "prisma generate",
-    "db:migrate": "prisma migrate dev",
-    "db:studio": "prisma studio",
-    "seed:horoscopes": "node scripts/seed-horoscopes.mjs",
-    "generate:daily-horoscopes": "node scripts/generate-daily-horoscopes.mjs",
-    "postinstall": "prisma generate"
+    "build": "next build && node scripts/fix-static-html-lang.mjs",
+    "lint": "eslint"
   },
   "dependencies": {
-    "@google/genai": "^1.50.1",
-    "@prisma/adapter-pg": "^7.7.0",
-    "@prisma/client": "^7.7.0",
-    "dotenv": "^17.4.2",
     "next": "16.2.3",
-    "openai": "^6.34.0",
-    "pg": "^8.20.0",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
@@ -30,7 +17,6 @@
     "@tailwindcss/postcss": "^4",
     "eslint": "^9",
     "eslint-config-next": "16.2.3",
-    "prisma": "^7.7.0",
     "tailwindcss": "^4"
   }
 }

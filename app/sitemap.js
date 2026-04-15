@@ -3,6 +3,8 @@ import { getBaseUrl } from "@/lib/seo";
 import { toolDefinitions } from "@/lib/tools";
 import { zodiacSigns } from "@/lib/zodiac";
 
+export const dynamic = "force-static";
+
 export default function sitemap() {
   const baseUrl = getBaseUrl();
   const sharedLocalizedPages = [
@@ -11,6 +13,8 @@ export default function sitemap() {
     "premium",
     "about",
     "privacy",
+    "terms",
+    "disclaimer",
     "contact",
   ];
   const entries = [];

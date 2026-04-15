@@ -1,0 +1,36 @@
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { StaticContentPage } from "@/components/static-content-page";
+import { getDictionary } from "@/lib/i18n";
+import { buildLocaleMetadata } from "@/lib/seo";
+import { getStaticPageCopy } from "@/lib/static-pages";
+
+export async function generateMetadata({ params }) {
+  const { lang } = await params;
+  const page = getStaticPageCopy("disclaimer", lang);
+
+  return buildLocaleMetadata({
+    locale: lang,
+    title: page.metaTitle,
+    description: page.description,
+    pathname: "/disclaimer",
+  });
+}
+
+export default async function DisclaimerPage({ params }) {
+  const { lang } = await params;
+  const copy = getDictionary(lang);
+  const page = getStaticPageCopy("disclaimer", lang);
+
+  return (
+    <div className="page-shell min-h-screen">
+      <div className="mx-auto flex min-h-screen w-full max-w-5xl flex-col px-4 py-4 sm:px-6 lg:px-8">
+        <SiteHeader lang={lang} copy={copy.header} navigation={copy.navigation} />
+        <main id="main-content" className="flex-1 py-6 sm:py-10">
+          <StaticContentPage lang={lang} page={page} />
+        </main>
+        <SiteFooter lang={lang} copy={copy.footer} />
+      </div>
+    </div>
+  );
+}

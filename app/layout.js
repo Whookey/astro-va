@@ -5,11 +5,13 @@ import "./globals.css";
 const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin", "latin-ext"],
+  display: "swap",
 });
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin", "latin-ext"],
+  display: "swap",
 });
 
 export const metadata = {
@@ -19,13 +21,13 @@ export const metadata = {
     template: "%s",
   },
   description:
-    "Daily horoscope readings, AI-powered personalized astrology, and bilingual zodiac tools.",
+    "Daily horoscope readings, personal zodiac tools, and bilingual astrology guidance.",
   applicationName: siteName,
   referrer: "origin-when-cross-origin",
   keywords: [
     "daily horoscope",
     "burc yorumu",
-    "AI horoscope",
+    "personal horoscope",
     "zodiac signs",
     "astroloji",
   ],
@@ -43,8 +45,17 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${manrope.variable} ${spaceGrotesk.variable} h-full scroll-smooth`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.documentElement.lang=location.pathname.indexOf('/tr')===0?'tr':'en';",
+          }}
+        />
+      </head>
       <body className="min-h-full bg-background text-foreground antialiased">
         {children}
       </body>

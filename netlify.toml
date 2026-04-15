@@ -1,5 +1,46 @@
+[build]
+command = "npm run build"
+publish = "out"
+
 [[redirects]]
 from = "/"
 to = "/tr"
 status = 302
 force = true
+
+[[redirects]]
+from = "/en/login"
+to = "/en"
+status = 301
+
+[[redirects]]
+from = "/tr/login"
+to = "/tr"
+status = 301
+
+[[redirects]]
+from = "/en/profile"
+to = "/en/ai-horoscope"
+status = 301
+
+[[redirects]]
+from = "/tr/profile"
+to = "/tr/ai-horoscope"
+status = 301
+
+[[headers]]
+for = "/_next/static/*"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/images/*"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/*"
+[headers.values]
+X-Content-Type-Options = "nosniff"
+X-Frame-Options = "SAMEORIGIN"
+Referrer-Policy = "strict-origin-when-cross-origin"

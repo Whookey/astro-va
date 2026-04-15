@@ -1,9 +1,0 @@
-{
-  "crons": [
-    {
-      "path": "/api/cron/daily-horoscopes",
-      "schedule": "0 9 * * *"
-    }
-  ]
-}
-
