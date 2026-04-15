@@ -1,11 +1,8 @@
 import Link from "next/link";
 
 import { LanguageSwitcher } from "@/components/language-switcher";
-import { getCurrentUser } from "@/lib/auth";
 
-export async function SiteHeader({ lang, copy, navigation }) {
-  const user = await getCurrentUser();
-
+export function SiteHeader({ lang, copy, navigation, user = null }) {
   return (
     <header className="relative z-40">
       <div className="glass-panel relative overflow-hidden rounded-[1.5rem] px-4 py-4 sm:rounded-[1.9rem] sm:px-5">
@@ -26,7 +23,10 @@ export async function SiteHeader({ lang, copy, navigation }) {
           </div>
 
           <div className="flex min-w-0 flex-col gap-3 lg:flex-row lg:items-center lg:justify-end lg:gap-4">
-            <nav className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+            <nav
+              className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center"
+              aria-label={lang === "tr" ? "Ana navigasyon" : "Main navigation"}
+            >
               {navigation.links.map((item) => (
                 <Link
                   key={item.href}

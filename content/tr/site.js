@@ -1,8 +1,8 @@
 const trSite = {
   meta: {
-    title: "Astro-va | Günlük Burç Yorumları ve Kişisel Astroloji",
+    title: "Astro-va | Yapay Zeka Destekli Günlük Burç Rehberi",
     description:
-      "Bugünün burç yorumunu oku, doğum bilgilerine göre kişisel AI yorumunu al ve eğlenceli astroloji araçlarını dene.",
+      "Aşk, kariyer ve enerji için Türkçe ve İngilizce yapay zeka destekli günlük burç rehberi.",
   },
   navigation: {
     links: [
@@ -20,12 +20,12 @@ const trSite = {
   },
   home: {
     hero: {
-      eyebrow: "Bugünün enerjisi",
-      title: "Günlük burç yorumları, sade ve net.",
+      eyebrow: "Günlük rehber",
+      title: "Aşk, kariyer ve enerji için yapay zeka destekli burç rehberi.",
       description:
-        "Burcunu seçip kısa günlük yorumunu oku ya da doğum bilgilerinle sana özel AI yorumunu al.",
-      primaryCta: "Burçlar",
-      secondaryCta: "AI yorumu",
+        "Burcunu seç, bugünün net yorumunu oku ve burcunu kaydedip yarınki yoruma tek dokunuşla dön.",
+      primaryCta: "Burcunu seç",
+      secondaryCta: "AI yorumu al",
       highlights: [
         {
           label: "Bugün",
@@ -41,9 +41,9 @@ const trSite = {
         },
         {
           label: "Sade",
-          value: "Hızlı sayfalar",
+          value: "Kayıtlı burç",
           description:
-            "Aşk uyumu, şanslı sayı ve mesaj tahminini arkadaşlarınla paylaş.",
+            "Burcunu cihazında sakla ve yorumuna daha hızlı dön.",
         },
       ],
     },
@@ -85,7 +85,7 @@ const trSite = {
     eyebrow: "Burçlar",
     title: "Burcunu seç",
     description:
-      "Tüm günlük burç yorumları burada. Ana sayfa daha sade kalsın, yorumlara tek yerden ulaş.",
+      "Burcunu bir kez kaydet, günlük yorumuna sonraki ziyaretlerinde daha hızlı ulaş.",
     aiCta: "AI yorumunu al",
   },
   horoscope: {

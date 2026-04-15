@@ -2,10 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { AdSlot } from "@/components/ad-slot";
+import { EmailSignup } from "@/components/email-signup";
 import { HoroscopeDisplay } from "@/components/horoscope-display";
 import { JsonLd } from "@/components/json-ld";
 import { PremiumLockedCard } from "@/components/premium-locked-card";
-import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { formatDisplayDate } from "@/lib/date";
@@ -24,7 +24,7 @@ import {
   getZodiacStaticParams,
 } from "@/lib/zodiac";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return getZodiacStaticParams();
@@ -82,6 +82,7 @@ export default async function HoroscopePage({ params }) {
   const horoscope = await getTodaysHoroscope({
     zodiac: zodiac.key,
     language: lang,
+    generateIfMissing: false,
   });
   const displayDate = formatDisplayDate(new Date(), lang);
   const pageUrl = `${getBaseUrl()}/${lang}/${slug}`;
@@ -146,53 +147,49 @@ export default async function HoroscopePage({ params }) {
                     {lang === "tr" ? "AI yorumunu al" : "Get AI reading"}
                   </Link>
                   <Link
-                    href={`/${lang}`}
+                    href={`/${lang}/horoscopes`}
                     className="button-secondary focus-ring px-6 py-3 text-sm"
                   >
-                    {copy.horoscope.backToHome}
+                    {lang === "tr" ? "Tüm burçlar" : "All signs"}
                   </Link>
                 </div>
               </div>
             </article>
 
-            <Reveal from="right" delay={140}>
-              <PremiumLockedCard lang={lang} copy={copy.horoscope} />
-            </Reveal>
+            <PremiumLockedCard lang={lang} copy={copy.horoscope} />
           </section>
 
-          <Reveal delay={140}>
-            <div className="mt-8">
-              <HoroscopeDisplay
-                copy={copy.horoscope}
-                horoscope={horoscope}
-                fallbackTitle={copy.horoscope.fallbackTitle}
-                fallbackDescription={copy.horoscope.fallbackDescription}
-              />
-            </div>
-          </Reveal>
+          <div className="mt-8">
+            <HoroscopeDisplay
+              copy={copy.horoscope}
+              horoscope={horoscope}
+              fallbackTitle={copy.horoscope.fallbackTitle}
+              fallbackDescription={copy.horoscope.fallbackDescription}
+            />
+          </div>
+
+          <div className="mt-8">
+            <EmailSignup lang={lang} />
+          </div>
 
           <div className="mt-8 grid gap-4 lg:grid-cols-[0.95fr_1.05fr]">
-            <Reveal from="left" delay={120}>
-              <AdSlot copy={copy.ads} />
-            </Reveal>
-            <Reveal from="right" delay={140}>
-              <article className="glass-panel card-hover rounded-[2rem] p-6 sm:p-8">
-                <h2 className="display-font text-2xl font-semibold text-foreground sm:text-3xl">
-                  {lang === "tr" ? "Diğer burçlara da bak" : "Explore more zodiac pages"}
-                </h2>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {["aries", "leo", "scorpio", "aquarius"].map((key) => (
-                    <Link
-                      key={key}
-                      href={getLocalizedZodiacPath(lang, key)}
-                      className="focus-ring rounded-full border border-line bg-surface-strong px-4 py-2 text-sm font-medium text-foreground transition hover:bg-surface"
-                    >
-                      {getZodiacByKey(key)?.names[lang]}
-                    </Link>
-                  ))}
-                </div>
-              </article>
-            </Reveal>
+            <AdSlot copy={copy.ads} />
+            <article className="glass-panel card-hover rounded-[2rem] p-6 sm:p-8">
+              <h2 className="display-font text-2xl font-semibold text-foreground sm:text-3xl">
+                {lang === "tr" ? "Diğer burçlara da bak" : "Explore more zodiac pages"}
+              </h2>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {["aries", "leo", "scorpio", "aquarius"].map((key) => (
+                  <Link
+                    key={key}
+                    href={getLocalizedZodiacPath(lang, key)}
+                    className="focus-ring rounded-full border border-line bg-surface-strong px-4 py-2 text-sm font-medium text-foreground transition hover:bg-surface"
+                  >
+                    {getZodiacByKey(key)?.names[lang]}
+                  </Link>
+                ))}
+              </div>
+            </article>
           </div>
         </main>
         <SiteFooter lang={lang} copy={copy.footer} />

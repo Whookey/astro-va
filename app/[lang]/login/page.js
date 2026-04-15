@@ -1,7 +1,6 @@
 import dynamic from "next/dynamic";
 
 import { AdSlot } from "@/components/ad-slot";
-import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getCurrentUser } from "@/lib/auth";
@@ -40,7 +39,12 @@ export default async function LoginPage({ params }) {
   return (
     <div className="page-shell min-h-screen">
       <div className="mx-auto flex min-h-screen w-full max-w-5xl flex-col px-4 py-4 sm:px-6 lg:px-8">
-        <SiteHeader lang={lang} copy={copy.header} navigation={copy.navigation} />
+        <SiteHeader
+          lang={lang}
+          copy={copy.header}
+          navigation={copy.navigation}
+          user={user}
+        />
         <main className="flex-1 py-6 sm:py-10">
           <section className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
             <article className="glass-panel card-hover relative overflow-hidden rounded-[2rem] p-6 sm:p-8 lg:p-10">
@@ -67,9 +71,7 @@ export default async function LoginPage({ params }) {
               </div>
             </article>
 
-            <Reveal from="right" delay={140}>
-              <AdSlot copy={copy.ads} />
-            </Reveal>
+            <AdSlot copy={copy.ads} />
           </section>
         </main>
         <SiteFooter lang={lang} copy={copy.footer} />

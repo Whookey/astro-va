@@ -1,6 +1,5 @@
 import { AdSlot } from "@/components/ad-slot";
 import { PremiumLockedCard } from "@/components/premium-locked-card";
-import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getDictionary } from "@/lib/i18n";
@@ -52,12 +51,10 @@ export default async function PremiumPage({ params }) {
               </div>
             </article>
 
-            <Reveal from="right" delay={140}>
-              <div className="grid gap-4">
-                <PremiumLockedCard lang={lang} copy={copy.premium} />
-                <AdSlot copy={copy.ads} />
-              </div>
-            </Reveal>
+            <div className="grid gap-4">
+              <PremiumLockedCard lang={lang} copy={copy.premium} />
+              <AdSlot copy={copy.ads} />
+            </div>
           </section>
         </main>
         <SiteFooter lang={lang} copy={copy.footer} />

@@ -1,8 +1,8 @@
 const enSite = {
   meta: {
-    title: "Astro-va | Daily Horoscopes and Personal Astrology",
+    title: "Astro-va | AI-Powered Daily Horoscope Guidance",
     description:
-      "Read today's horoscope, get a personal AI reading from your birth details, and try playful astrology tools.",
+      "AI-powered daily horoscope guidance for love, career, and energy in English and Turkish.",
   },
   navigation: {
     links: [
@@ -20,12 +20,12 @@ const enSite = {
   },
   home: {
     hero: {
-      eyebrow: "Today's energy",
-      title: "Daily horoscopes, without the noise.",
+      eyebrow: "Daily guidance",
+      title: "AI-powered daily horoscope guidance for love, career, and energy.",
       description:
-        "Choose your sign for a quick daily reading, or get a short AI reading shaped by your birth details.",
-      primaryCta: "Horoscopes",
-      secondaryCta: "AI reading",
+        "Choose your sign, read today's focused horoscope, and save your sign so tomorrow's reading is one tap away.",
+      primaryCta: "Choose your sign",
+      secondaryCta: "Get AI reading",
       highlights: [
         {
           label: "Today",
@@ -41,9 +41,9 @@ const enSite = {
         },
         {
           label: "Simple",
-          value: "Fast pages",
+          value: "Saved sign",
           description:
-            "Try love compatibility, lucky numbers, and message predictions you can share.",
+            "Save your sign locally and come back to your reading faster.",
         },
       ],
     },
@@ -85,7 +85,7 @@ const enSite = {
     eyebrow: "Horoscopes",
     title: "Choose your sign",
     description:
-      "All daily horoscope pages are gathered here so the homepage can stay calm and focused.",
+      "Save your sign once, then return to the right daily horoscope with fewer taps.",
     aiCta: "Get an AI reading",
   },
   horoscope: {

@@ -47,7 +47,12 @@ export default async function ProfilePage({ params }) {
   return (
     <div className="page-shell min-h-screen">
       <div className="mx-auto flex min-h-screen w-full max-w-5xl flex-col px-4 py-4 sm:px-6 lg:px-8">
-        <SiteHeader lang={lang} copy={copy.header} navigation={copy.navigation} />
+        <SiteHeader
+          lang={lang}
+          copy={copy.header}
+          navigation={copy.navigation}
+          user={user}
+        />
         <main className="flex-1 py-6 sm:py-10">
           <article className="glass-panel card-hover relative overflow-hidden rounded-[2rem] p-6 sm:p-8 lg:p-10">
             <div className="pointer-events-none absolute -right-14 top-6 h-32 w-32 rounded-full bg-accent/15 blur-3xl" />

@@ -1,6 +1,8 @@
 import Link from "next/link";
 
+import { EmailSignup } from "@/components/email-signup";
 import { HomeZodiacGrid } from "@/components/home-zodiac-grid";
+import { SignMemory } from "@/components/sign-memory";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getDictionary } from "@/lib/i18n";
@@ -49,7 +51,15 @@ export default async function HoroscopesPage({ params }) {
             </div>
           </section>
 
+          <div className="mt-5">
+            <SignMemory lang={lang} />
+          </div>
+
           <HomeZodiacGrid lang={lang} copy={copy.home.sections.zodiac} />
+
+          <div className="mt-8">
+            <EmailSignup lang={lang} />
+          </div>
         </main>
         <SiteFooter lang={lang} copy={copy.footer} />
       </div>

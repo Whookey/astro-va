@@ -33,7 +33,6 @@
   --color-line: var(--line);
   --font-sans: var(--font-manrope);
   --font-display: var(--font-space-grotesk);
-  --font-serif: var(--font-cormorant);
 }
 
 * {
@@ -196,13 +195,6 @@ textarea {
 
 .display-font {
   font-family: var(--font-space-grotesk), sans-serif;
-}
-
-.serif-accent {
-  font-family: var(--font-cormorant), serif;
-  font-style: italic;
-  font-weight: 600;
-  letter-spacing: -0.02em;
 }
 
 .card-hover:hover {
