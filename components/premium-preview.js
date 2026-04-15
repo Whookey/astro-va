@@ -1,8 +1,8 @@
 ﻿import Link from "next/link";
 
-export function PremiumPreview({ lang, sectionCopy, premiumCopy }) {
+export function PremiumPreview({ lang, sectionCopy, premiumCopy, compact = false }) {
   return (
-    <section className="scroll-reveal mt-8 grid gap-5 lg:mt-12 lg:grid-cols-[1.05fr_0.95fr]">
+    <section className={`${compact ? "" : "scroll-reveal mt-8 lg:mt-12"} grid gap-5 lg:grid-cols-[1.05fr_0.95fr]`}>
       <article className="glass-panel card-hover h-full p-5 sm:p-8">
         <p className="eyebrow">{sectionCopy.eyebrow}</p>
         <h2 className="display-font mt-4 text-2xl font-semibold text-foreground sm:text-3xl">

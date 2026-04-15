@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { AuthNavItem } from "@/components/auth-nav-item";
 import { LanguageSwitcher } from "@/components/language-switcher";
 
 function isActivePath(pathname, lang, href) {
@@ -34,7 +35,7 @@ export function SiteHeader({ lang, copy, navigation }) {
 
           <div className="flex min-w-0 flex-col gap-3 lg:flex-row lg:items-center lg:justify-end">
             <nav
-              className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center lg:justify-end"
+              className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:items-center sm:overflow-visible sm:pb-0 lg:justify-end"
               aria-label={lang === "tr" ? "Ana navigasyon" : "Main navigation"}
             >
               {navigation.links.map((item) => {
@@ -45,7 +46,7 @@ export function SiteHeader({ lang, copy, navigation }) {
                     key={item.href}
                     href={`/${lang}${item.href}`}
                     aria-current={active ? "page" : undefined}
-                    className={`focus-ring min-h-11 rounded-lg border px-3 py-2 text-center text-sm font-semibold transition sm:px-4 ${
+                    className={`focus-ring min-h-11 shrink-0 rounded-lg border px-3 py-2 text-center text-sm font-semibold transition sm:px-4 ${
                       active
                         ? "border-accent/60 bg-accent-soft text-accent-strong"
                         : "border-line bg-surface-strong text-foreground hover:border-accent/40 hover:bg-surface"
@@ -55,6 +56,7 @@ export function SiteHeader({ lang, copy, navigation }) {
                   </Link>
                 );
               })}
+              <AuthNavItem lang={lang} />
             </nav>
 
             <LanguageSwitcher currentLocale={lang} label={copy.languageLabel} />

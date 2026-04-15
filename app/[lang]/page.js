@@ -1,10 +1,11 @@
 import { EmailSignup } from "@/components/email-signup";
 import { AdSlot } from "@/components/ad-slot";
 import { HeroSection } from "@/components/hero-section";
+import { HomeContentTabs } from "@/components/home-content-tabs";
 import { HomeZodiacGrid } from "@/components/home-zodiac-grid";
 import { JsonLd } from "@/components/json-ld";
+import { PersonalHomePanel } from "@/components/personal-home-panel";
 import { PremiumPreview } from "@/components/premium-preview";
-import { SignMemory } from "@/components/sign-memory";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ToolsShowcase } from "@/components/tools-showcase";
@@ -31,22 +32,27 @@ export default async function LocalizedHomePage({ params }) {
         <SiteHeader lang={lang} copy={copy.header} navigation={copy.navigation} />
         <main id="main-content" className="flex-1 py-6 sm:py-10">
           <HeroSection lang={lang} copy={copy.home.hero} />
-          <div className="mt-5 grid gap-5">
-            <SignMemory lang={lang} />
-          </div>
-          <HomeZodiacGrid lang={lang} copy={copy.home.sections.zodiac} />
-          <ToolsShowcase
+          <HomeContentTabs
             lang={lang}
-            copy={copy.home.sections.tools}
-            items={copy.tools.overview}
-          />
-          <div className="scroll-reveal mt-8">
-            <AdSlot copy={copy.ads} placement="home-between-tools-and-guide" />
-          </div>
-          <PremiumPreview
-            lang={lang}
-            sectionCopy={copy.home.sections.premium}
-            premiumCopy={copy.premium}
+            personal={<PersonalHomePanel lang={lang} />}
+            signs={<HomeZodiacGrid lang={lang} copy={copy.home.sections.zodiac} compact />}
+            discover={
+              <div className="grid gap-5">
+                <ToolsShowcase
+                  lang={lang}
+                  copy={copy.home.sections.tools}
+                  items={copy.tools.overview}
+                  compact
+                />
+                <PremiumPreview
+                  lang={lang}
+                  sectionCopy={copy.home.sections.premium}
+                  premiumCopy={copy.premium}
+                  compact
+                />
+                <AdSlot copy={copy.ads} placement="home-discover-sponsored-space" />
+              </div>
+            }
           />
           <div className="mt-8">
             <EmailSignup lang={lang} />

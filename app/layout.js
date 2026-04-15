@@ -54,6 +54,12 @@ export default function RootLayout({ children }) {
       className={`${manrope.variable} ${spaceGrotesk.variable} h-full scroll-smooth`}
     >
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.documentElement.lang=location.pathname.startsWith('/tr')?'tr':'en';",
+          }}
+        />
         {googleSiteVerification ? (
           <meta name="google-site-verification" content={googleSiteVerification} />
         ) : null}

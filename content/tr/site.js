@@ -1,8 +1,8 @@
 const trSite = {
   meta: {
-    title: "Günlük Burç Yorumları ve Astroloji Rehberi | Astro-va",
+    title: "Günlük Burç Yorumları ve Kişisel Astroloji | Astro-va",
     description:
-      "Türkçe ve İngilizce günlük burç yorumları, burç profilleri, uyum notları ve kişisel astroloji araçlarını oku.",
+      "Günlük burç yorumlarını oku, ücretsiz profil oluştur ve ana ekranda kendi burcuna göre aşk, iş, para ve enerji notlarını gör.",
   },
   navigation: {
     links: [
@@ -21,11 +21,11 @@ const trSite = {
   home: {
     hero: {
       eyebrow: "Günlük astroloji",
-      title: "Bugünün burç yorumunu net, derin ve sakin bir akışla oku.",
+      title: "Burcunu seç, günün ritmini kişisel bir akışla yakala.",
       description:
-        "Burcunu seç, günün aşk, iş, para ve enerji başlıklarını anla; daha kişisel bir yansıma istediğinde tarayıcıda çalışan kişisel yorum aracını kullan.",
-      primaryCta: "Burcunu seç",
-      secondaryCta: "Kişisel yorum oluştur",
+        "Doğum tarihini kaydettiğinde Astro-va ana ekranı senin burcunla açılır; aşk, iş, para ve iyi oluş başlıklarını kısa, okunabilir ve mobil dostu bir düzende takip edersin.",
+      primaryCta: "Burçları keşfet",
+      secondaryCta: "Ücretsiz profil oluştur",
       imageAlt: "Teleskopla görüntülenmiş karanlık Orion takımyıldızı yıldız alanı",
       highlights: [
         {
@@ -35,22 +35,22 @@ const trSite = {
             "Her burç için aşk, kariyer, para ve günün işe yarar enerjisi ayrı başlıklarla sunulur.",
         },
         {
-          label: "Profil",
-          value: "Gerçek burç derinliği",
+          label: "Kişisel",
+          value: "Burcun hazır açılır",
           description:
-            "Element, yönetici gezegen, güçlü yönler, gelişim alanları ve uyum notlarını dolgu metinsiz oku.",
+            "Giriş yaptığında adın, yaşın ve doğum tarihinden hesaplanan burcunla kısa günlük özet görünür.",
         },
         {
-          label: "Özel",
-          value: "Hesap gerekmez",
+          label: "Giriş",
+          value: "E-posta veya Google",
           description:
-            "Kişisel araçlar tarayıcında çalışır; giriş, veritabanı profili veya dış API gerekmez.",
+            "Normal hesapla ya da Google ile giriş yap; doğum bilgilerini istediğin zaman profilden güncelle.",
         },
       ],
       trust: [
-        "Mobilde hızlı açılan statik sayfalar",
+        "Mobilde kısa sekmelerle hızlı tarama",
         "Profesyonel tavsiye değil, eğlence ve farkındalık odaklı içerik",
-        "Türkçe ve İngilizce içerikte tam ürün eşliği",
+        "Türkçe ve İngilizce içerikte aynı ürün deneyimi",
       ],
     },
     sections: {
@@ -121,7 +121,7 @@ const trSite = {
     eyebrow: "Kişisel yorum",
     title: "Gizli ve pratik bir kişisel burç yorumu oluştur",
     description:
-      "Birkaç bilgi gir ve anında sana göre şekillenen bir yansıma al. Araç tarayıcında çalışır; giriş, veritabanı veya ücretli API çağrısı gerekmez.",
+      "Birkaç bilgi gir ve anında sana göre şekillenen bir yansıma al. Bu araç hesap olmadan da tarayıcında çalışır; profilini kaydedersen ana ekran ayrıca burcuna göre kişiselleşir.",
     form: {
       name: "İsim veya takma ad",
       birthDate: "Doğum tarihi",
@@ -251,12 +251,12 @@ const trSite = {
       "Açıkça işaretlenecek reklam yerleşimi için ayrılmış alan. Reklam etkinleştiğinde okuma düzeni kaymasın diye boşluk korunur.",
   },
   footer: {
-    note: "Net günlük astroloji, kullanışlı burç profilleri ve tarayıcıda çalışan kişisel araçlar.",
-    stack: "Hızlı ve düşük maliyetli okuma için statik öncelikli geliştirildi.",
+    note: "Net günlük astroloji, kişisel başlangıç ekranı ve kullanışlı burç profilleri.",
+    stack: "İçerik statik öncelikli, hesap işlemleri düşük maliyetli API üzerinden çalışır.",
     legalLabel: "Yasal",
     languageLabel: "Dil",
     trust: [
-      "Hesap gerekmez",
+      "Hesap isteğe bağlıdır",
       "İsteğe bağlı analiz yalnızca onaydan sonra",
       "Astroloji eğlencedir, profesyonel tavsiye değildir",
     ],

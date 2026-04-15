@@ -4,24 +4,24 @@ import Link from "next/link";
 export function HeroSection({ lang, copy }) {
   const highlightLinks = [
     `/${lang}/horoscopes`,
-    `/${lang}/horoscopes`,
-    `/${lang}/ai-horoscope`,
+    `/${lang}/login?mode=register`,
+    `/${lang}/login`,
   ];
 
   return (
     <section className="w-full">
-      <div className="grid gap-5 lg:grid-cols-[1.04fr_0.96fr] lg:items-stretch">
-        <article className="glass-panel reveal flex min-h-full flex-col justify-between p-5 sm:p-8 lg:p-10">
+      <div className="grid gap-5 lg:grid-cols-[1.05fr_0.78fr] lg:items-stretch">
+        <article className="glass-panel reveal flex min-h-full flex-col justify-between p-5 sm:p-7 lg:p-9">
           <div>
             <p className="eyebrow">{copy.eyebrow}</p>
-            <h1 className="display-font mt-5 max-w-3xl text-3xl font-semibold leading-tight text-foreground sm:text-5xl">
+            <h1 className="display-font mt-4 max-w-3xl text-3xl font-semibold leading-tight text-foreground sm:text-4xl lg:text-5xl">
               {copy.title}
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-8 text-muted">
+            <p className="mt-4 max-w-2xl text-base leading-8 text-muted">
               {copy.description}
             </p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <Link prefetch={false}
                 href={`/${lang}/horoscopes`}
                 className="button-primary focus-ring px-7 py-3 text-sm sm:w-auto"
@@ -31,7 +31,7 @@ export function HeroSection({ lang, copy }) {
                 {copy.primaryCta}
               </Link>
               <Link prefetch={false}
-                href={`/${lang}/ai-horoscope`}
+                href={`/${lang}/login?mode=register`}
                 className="button-secondary focus-ring px-7 py-3 text-sm sm:w-auto"
                 data-analytics-event="hero_personal_reading"
                 data-analytics-label={copy.secondaryCta}
@@ -41,7 +41,7 @@ export function HeroSection({ lang, copy }) {
             </div>
           </div>
 
-          <div className="mt-8 grid gap-3 sm:grid-cols-3">
+          <div className="mt-7 grid gap-3 sm:grid-cols-3">
             {copy.highlights.map((item, index) => (
               <Link prefetch={false}
                 key={item.label}
@@ -65,7 +65,7 @@ export function HeroSection({ lang, copy }) {
             width={728}
             height={911}
             priority
-            className="h-72 w-full object-cover sm:h-96 lg:h-full"
+            className="h-56 w-full object-cover sm:h-72 lg:h-[330px]"
             sizes="(min-width: 1024px) 46vw, 100vw"
           />
           <div className="grid gap-2 border-t border-line bg-background/45 p-5">

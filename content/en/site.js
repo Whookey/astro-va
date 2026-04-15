@@ -1,8 +1,8 @@
 const enSite = {
   meta: {
-    title: "Daily Horoscopes and Zodiac Readings | Astro-va",
+    title: "Daily Horoscopes and Personal Astrology | Astro-va",
     description:
-      "Read clear daily horoscopes, zodiac sign profiles, compatibility notes, and personal astrology tools in English and Turkish.",
+      "Read daily horoscopes, create a free profile, and see love, work, money, and energy notes for your own zodiac sign on the homepage.",
   },
   navigation: {
     links: [
@@ -21,11 +21,11 @@ const enSite = {
   home: {
     hero: {
       eyebrow: "Daily astrology",
-      title: "Read today's horoscope with clarity, depth, and a softer pace.",
+      title: "Choose your sign and make today's rhythm feel personal.",
       description:
-        "Choose your sign, understand the day's love, work, money, and energy themes, then use a personal reading tool when you want a more tailored reflection.",
-      primaryCta: "Choose your sign",
-      secondaryCta: "Create a personal reading",
+        "Save your birth date and Astro-va opens around your own sign, with short mobile-friendly notes for love, work, money, and wellbeing.",
+      primaryCta: "Explore signs",
+      secondaryCta: "Create free profile",
       imageAlt: "A dark Orion constellation star field photographed through a telescope",
       highlights: [
         {
@@ -35,20 +35,20 @@ const enSite = {
             "Every sign includes structured guidance for love, career, money, and the day's useful surprise.",
         },
         {
-          label: "Profile",
-          value: "Real sign depth",
+          label: "Personal",
+          value: "Your sign opens first",
           description:
-            "Read elements, ruling planets, strengths, growth edges, and compatibility notes without filler.",
+            "After signing in, your name, age, and sign from your birth date appear with a quick daily summary.",
         },
         {
-          label: "Private",
-          value: "No account required",
+          label: "Sign in",
+          value: "Email or Google",
           description:
-            "Personal tools run in your browser and do not require a login or database profile.",
+            "Use a normal account or Google sign-in, then update birth details from your profile whenever needed.",
         },
       ],
       trust: [
-        "Static-first pages for fast mobile browsing",
+        "Short homepage tabs for fast mobile browsing",
         "Entertainment-focused guidance, never professional advice",
         "Bilingual Turkish and English content parity",
       ],
@@ -121,7 +121,7 @@ const enSite = {
     eyebrow: "Personal reading",
     title: "Create a private personal horoscope",
     description:
-      "Enter a few details and receive a tailored reflection instantly. The tool runs in your browser, so no login, database, or paid API call is required.",
+      "Enter a few details and receive a tailored reflection instantly. The tool still works without an account; saved profiles also personalize the homepage.",
     form: {
       name: "Name or nickname",
       birthDate: "Birth date",
@@ -251,12 +251,12 @@ const enSite = {
       "Reserved for a clearly labeled ad placement. Space is kept stable so reading does not shift when ads are enabled.",
   },
   footer: {
-    note: "Clear daily astrology, useful zodiac profiles, and private browser-based tools.",
-    stack: "Built static-first for fast, low-cost reading.",
+    note: "Clear daily astrology, a personal start screen, and useful zodiac profiles.",
+    stack: "Content stays static-first while account actions run through low-cost API routes.",
     legalLabel: "Legal",
     languageLabel: "Language",
     trust: [
-      "No account required",
+      "Accounts are optional",
       "Optional analytics only after consent",
       "Astrology is entertainment, not professional advice",
     ],

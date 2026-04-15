@@ -7,6 +7,7 @@ export function SiteFooter({ lang, copy }) {
           ["Ana sayfa", `/${lang}`],
           ["Burçlar", `/${lang}/horoscopes`],
           ["Kişisel yorum", `/${lang}/ai-horoscope`],
+          ["Hesabım", `/${lang}/profile`],
           ["Derin rehber", `/${lang}/premium`],
           ["İletişim", `/${lang}/contact`],
         ]
@@ -14,6 +15,7 @@ export function SiteFooter({ lang, copy }) {
           ["Home", `/${lang}`],
           ["Horoscopes", `/${lang}/horoscopes`],
           ["Personal reading", `/${lang}/ai-horoscope`],
+          ["My profile", `/${lang}/profile`],
           ["Deep guide", `/${lang}/premium`],
           ["Contact", `/${lang}/contact`],
         ];

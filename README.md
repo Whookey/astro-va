@@ -5,7 +5,8 @@ Astro-va is a static-first bilingual astrology and horoscope site for:
 - Turkish and English localized routes under `/tr` and `/en`
 - Daily horoscope pages for all 12 zodiac signs
 - Complete zodiac profiles with element, modality, ruling planet, strengths, growth areas, and compatibility notes
-- Browser-based personal horoscope generation with no account, database, or API runtime
+- Optional email/password and Google sign-in for saved zodiac personalization
+- Browser-based personal horoscope generation that still works without an account
 - Netlify Forms contact and newsletter submissions
 - Technical SEO with sitemap, robots, canonical, hreflang, Open Graph, Twitter cards, and JSON-LD
 - Optional consent-gated Google Analytics and Search Console verification via environment variables
@@ -15,8 +16,8 @@ Astro-va is a static-first bilingual astrology and horoscope site for:
 - Next.js App Router
 - React
 - Tailwind CSS v4
-- Static export via `next build`
-- Netlify static hosting from `out`
+- Static-first Next.js rendering with API routes only for auth/profile actions
+- Netlify Next runtime from `.next`
 
 ## Routes
 
@@ -30,6 +31,10 @@ Astro-va is a static-first bilingual astrology and horoscope site for:
 /tr/[burc-gunluk-burc-yorumu]
 /en/ai-horoscope
 /tr/ai-horoscope
+/en/login
+/tr/login
+/en/profile
+/tr/profile
 /en/premium
 /tr/premium
 /en/tools/[tool]
@@ -52,13 +57,19 @@ Astro-va is a static-first bilingual astrology and horoscope site for:
 
 ## Environment Variables
 
-Only public site metadata is required for normal static builds:
+Public site metadata is enough for content pages. Auth/profile flows require the private variables below in Netlify:
 
 ```env
 NEXT_PUBLIC_APP_URL="https://astro-va.com"
 APP_TIME_ZONE="Europe/Istanbul"
 NEXT_PUBLIC_GA_MEASUREMENT_ID=""
 NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=""
+DATABASE_URL=""
+DATABASE_SSL="true"
+AUTH_SECRET=""
+GOOGLE_CLIENT_ID=""
+GOOGLE_CLIENT_SECRET=""
+GOOGLE_REDIRECT_URI="https://astro-va.com/api/auth/google/callback"
 ```
 
 ## Commands
@@ -77,11 +88,11 @@ PowerShell may block `npm.ps1` on some Windows machines, so `npm.cmd` is the saf
 `netlify.toml` sets:
 
 - Build command: `npm run build`
-- Publish directory: `out`
+- Publish directory: `.next`
 - Root redirect: `/` to `/tr`
-- Legacy redirects away from removed login/profile routes
 - Long-lived cache headers for `_next/static/*` and `/images/*`
 - Short-lived cache headers for `sitemap.xml` and `robots.txt`
+- `no-store` cache headers for `/api/*`
 - Basic security headers
 
 Analytics is optional and consent-gated. If `NEXT_PUBLIC_GA_MEASUREMENT_ID` is empty, no analytics banner or Google script is rendered.
@@ -95,4 +106,4 @@ Configure form notifications in the Netlify dashboard if email alerts are needed
 
 ## Architecture Notes
 
-The site intentionally avoids server functions, cron handlers, middleware, databases, OAuth, and paid LLM calls in production. Daily horoscope content is deterministic static content generated at build time from local data. Personal readings run in the browser and store only optional local browser state.
+Daily horoscope and editorial content remains deterministic and static-first. Runtime work is limited to auth/profile API routes: email/password login, Google OAuth callback, session cookies, and profile updates stored in Postgres. The homepage reads cached profile data from local storage and only calls `/api/auth/me` after Google redirects or when a known session needs refresh, keeping anonymous traffic cheap.

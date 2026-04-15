@@ -2,9 +2,9 @@ import Link from "next/link";
 
 import { getLocalizedToolPath } from "@/lib/tools";
 
-export function ToolsShowcase({ lang, copy, items }) {
+export function ToolsShowcase({ lang, copy, items, compact = false }) {
   return (
-    <section className="scroll-reveal mt-8 sm:mt-12">
+    <section className={compact ? "" : "scroll-reveal mt-8 sm:mt-12"}>
       <div className="mb-6 max-w-2xl">
         <p className="eyebrow">{copy.eyebrow}</p>
         <h2 className="display-font mt-3 text-2xl font-semibold text-foreground sm:text-3xl">
@@ -15,7 +15,7 @@ export function ToolsShowcase({ lang, copy, items }) {
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-3">
         {items.map((item) => (
           <Link prefetch={false}
             key={item.key}
