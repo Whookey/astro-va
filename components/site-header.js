@@ -1,8 +1,11 @@
 import Link from "next/link";
 
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { getCurrentUser } from "@/lib/auth";
 
-export function SiteHeader({ lang, copy, navigation }) {
+export async function SiteHeader({ lang, copy, navigation }) {
+  const user = await getCurrentUser();
+
   return (
     <header className="sticky top-3 z-40">
       <div className="glass-panel relative overflow-hidden rounded-[1.9rem] px-5 py-4">
@@ -36,12 +39,32 @@ export function SiteHeader({ lang, copy, navigation }) {
             </nav>
 
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center lg:justify-end">
-              <Link
-                href={`/${lang}/login`}
-                className="button-primary focus-ring px-6 py-3 text-sm"
-              >
-                {copy.login}
-              </Link>
+              {user ? (
+                <div className="flex flex-col gap-2 rounded-[1rem] border border-line bg-surface-strong px-3 py-3 sm:flex-row sm:items-center">
+                  <Link
+                    href={`/${lang}/profile`}
+                    className="focus-ring max-w-[220px] truncate rounded-md text-sm font-semibold text-foreground underline decoration-line/60 underline-offset-4 transition hover:decoration-accent/60"
+                    title={`${copy.signedInAs}: ${user.email}`}
+                  >
+                    {user.email}
+                  </Link>
+                  <form action="/api/auth/logout" method="post">
+                    <button
+                      type="submit"
+                      className="focus-ring rounded-full border border-line bg-background/30 px-4 py-2 text-sm font-semibold text-foreground transition hover:bg-surface"
+                    >
+                      {copy.logout}
+                    </button>
+                  </form>
+                </div>
+              ) : (
+                <Link
+                  href={`/${lang}/login`}
+                  className="button-primary focus-ring px-6 py-3 text-sm"
+                >
+                  {copy.login}
+                </Link>
+              )}
 
               <LanguageSwitcher currentLocale={lang} label={copy.languageLabel} />
             </div>

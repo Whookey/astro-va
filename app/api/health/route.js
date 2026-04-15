@@ -7,10 +7,10 @@ export async function GET() {
     return NextResponse.json(
       {
         status: "warning",
-        database: "DATABASE_URL is not configured yet.",
+        database: "not_ready",
         timestamp: new Date().toISOString(),
       },
-      { status: 200 },
+      { status: 503 },
     );
   }
 
@@ -19,18 +19,21 @@ export async function GET() {
 
     return NextResponse.json({
       status: "ok",
-      database: "PostgreSQL connection is ready.",
+      database: "ready",
       timestamp: new Date().toISOString(),
     });
   } catch (error) {
+    console.error("Health check failed", {
+      error: error?.message || error,
+    });
+
     return NextResponse.json(
       {
         status: "warning",
-        database: "Unable to reach PostgreSQL with the current DATABASE_URL.",
-        error: error.message,
+        database: "unreachable",
         timestamp: new Date().toISOString(),
       },
-      { status: 200 },
+      { status: 503 },
     );
   }
 }

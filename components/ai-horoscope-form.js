@@ -37,12 +37,16 @@ export function AiHoroscopeForm({ lang, copy, viewerEmail, profile }) {
         }),
       });
 
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
         setState({
           loading: false,
-          error: data.message || "Unable to generate horoscope.",
+          error:
+            data.message ||
+            (lang === "tr"
+              ? "AI yorumu oluşturulamadı. Lütfen tekrar deneyin."
+              : "Unable to generate horoscope. Please try again."),
           text: data.text || "",
           cached: Boolean(data.cached),
           limitReached: Boolean(data.limitReached),
@@ -61,7 +65,11 @@ export function AiHoroscopeForm({ lang, copy, viewerEmail, profile }) {
     } catch (error) {
       setState({
         loading: false,
-        error: error.message,
+        error:
+          error.message ||
+          (lang === "tr"
+            ? "Bağlantı kurulamadı. Lütfen tekrar deneyin."
+            : "Connection failed. Please try again."),
         text: "",
         cached: false,
         limitReached: false,
@@ -182,4 +190,3 @@ export function AiHoroscopeForm({ lang, copy, viewerEmail, profile }) {
     </div>
   );
 }
-

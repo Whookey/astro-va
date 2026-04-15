@@ -51,6 +51,10 @@ export function proxy(request) {
   const pathLocale = pathname.split("/")[1];
   const requestHeaders = new Headers(request.headers);
 
+  if (pathname === "/opengraph-image" || pathname === "/twitter-image") {
+    return NextResponse.next();
+  }
+
   if (isSupportedLocale(pathLocale)) {
     requestHeaders.set("x-burc-locale", pathLocale);
     const response = NextResponse.next({
@@ -82,5 +86,5 @@ export function proxy(request) {
 }
 
 export const config = {
-  matcher: ["/((?!api|_next|.*\\..*).*)"],
+  matcher: ["/((?!api|_next|opengraph-image|twitter-image|.*\\..*).*)"],
 };

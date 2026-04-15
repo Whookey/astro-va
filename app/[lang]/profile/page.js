@@ -1,7 +1,6 @@
 import { redirect } from "next/navigation";
 
 import { ProfileForm } from "@/components/profile-form";
-import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getCurrentUser } from "@/lib/auth";
@@ -23,6 +22,7 @@ export async function generateMetadata({ params }) {
     title,
     description,
     pathname: "/profile",
+    index: false,
   });
 }
 
@@ -47,8 +47,7 @@ export default async function ProfilePage({ params }) {
       <div className="mx-auto flex min-h-screen w-full max-w-5xl flex-col px-4 py-4 sm:px-6 lg:px-8">
         <SiteHeader lang={lang} copy={copy.header} navigation={copy.navigation} />
         <main className="flex-1 py-6 sm:py-10">
-          <Reveal>
-            <article className="glass-panel card-hover relative overflow-hidden rounded-[2rem] p-6 sm:p-8 lg:p-10">
+          <article className="glass-panel card-hover relative overflow-hidden rounded-[2rem] p-6 sm:p-8 lg:p-10">
               <div className="pointer-events-none absolute -right-14 top-6 h-32 w-32 rounded-full bg-accent/15 blur-3xl" />
               <div className="pointer-events-none absolute -bottom-12 left-10 h-40 w-40 rounded-full bg-gold-soft blur-3xl" />
               <div className="relative z-10">
@@ -69,12 +68,10 @@ export default async function ProfilePage({ params }) {
                   <ProfileForm lang={lang} profile={profile} />
                 </div>
               </div>
-            </article>
-          </Reveal>
+          </article>
         </main>
         <SiteFooter lang={lang} copy={copy.footer} />
       </div>
     </div>
   );
 }
-

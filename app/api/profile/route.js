@@ -42,10 +42,8 @@ export async function POST(request) {
           language === "tr"
             ? "Profil bilgilerini kontrol edip tekrar deneyin."
             : "Please check your profile answers and try again.",
-        detail: error?.message,
       },
       { status: 400 },
     );
   }
 }
-

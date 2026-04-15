@@ -1,12 +1,11 @@
 import { locales } from "@/lib/i18n";
+import { getBaseUrl } from "@/lib/seo";
 import { toolDefinitions } from "@/lib/tools";
 import { zodiacSigns } from "@/lib/zodiac";
 
-const baseUrl =
-  process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") || "http://localhost:3000";
-
 export default function sitemap() {
-  const sharedLocalizedPages = ["ai-horoscope", "login", "premium"];
+  const baseUrl = getBaseUrl();
+  const sharedLocalizedPages = ["ai-horoscope", "premium"];
   const entries = [];
 
   for (const locale of locales) {

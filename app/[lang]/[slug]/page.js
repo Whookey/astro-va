@@ -122,40 +122,38 @@ export default async function HoroscopePage({ params }) {
         <SiteHeader lang={lang} copy={copy.header} navigation={copy.navigation} />
         <main className="flex-1 py-6 sm:py-10">
           <section className="grid gap-4 lg:grid-cols-[1.18fr_0.82fr]">
-            <Reveal from="left" delay={0}>
-              <article className="glass-panel card-hover relative overflow-hidden rounded-[2rem] p-6 sm:p-8 lg:p-10">
-                <div className="pointer-events-none float-orb absolute -right-14 top-6 h-32 w-32 rounded-full bg-accent/15 blur-3xl" />
-                <div className="pointer-events-none absolute -bottom-12 left-10 h-40 w-40 rounded-full bg-gold-soft blur-3xl" />
-                <div className="relative z-10">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span className="rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-accent-strong">
-                      {copy.horoscope.todayLabel}
-                    </span>
-                    <span className="text-sm text-muted">{displayDate}</span>
-                  </div>
-                  <h1 className="display-font mt-5 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-                    {zodiac.names[lang]}
-                  </h1>
-                  <p className="mt-3 text-sm leading-7 text-muted sm:text-base">
-                    {zodiac.dateRange[lang]}
-                  </p>
-                  <div className="mt-6 flex flex-wrap gap-3">
-                    <Link
-                      href={`/${lang}/ai-horoscope`}
-                      className="button-primary focus-ring px-6 py-3 text-sm"
-                    >
-                      {lang === "tr" ? "AI yorumunu al" : "Get AI reading"}
-                    </Link>
-                    <Link
-                      href={`/${lang}`}
-                      className="button-secondary focus-ring px-6 py-3 text-sm"
-                    >
-                      {copy.horoscope.backToHome}
-                    </Link>
-                  </div>
+            <article className="glass-panel card-hover relative overflow-hidden rounded-[2rem] p-6 sm:p-8 lg:p-10">
+              <div className="pointer-events-none float-orb absolute -right-14 top-6 h-32 w-32 rounded-full bg-accent/15 blur-3xl" />
+              <div className="pointer-events-none absolute -bottom-12 left-10 h-40 w-40 rounded-full bg-gold-soft blur-3xl" />
+              <div className="relative z-10">
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-accent-strong">
+                    {copy.horoscope.todayLabel}
+                  </span>
+                  <span className="text-sm text-muted">{displayDate}</span>
                 </div>
-              </article>
-            </Reveal>
+                <h1 className="display-font mt-5 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+                  {zodiac.names[lang]}
+                </h1>
+                <p className="mt-3 text-sm leading-7 text-muted sm:text-base">
+                  {zodiac.dateRange[lang]}
+                </p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Link
+                    href={`/${lang}/ai-horoscope`}
+                    className="button-primary focus-ring px-6 py-3 text-sm"
+                  >
+                    {lang === "tr" ? "AI yorumunu al" : "Get AI reading"}
+                  </Link>
+                  <Link
+                    href={`/${lang}`}
+                    className="button-secondary focus-ring px-6 py-3 text-sm"
+                  >
+                    {copy.horoscope.backToHome}
+                  </Link>
+                </div>
+              </div>
+            </article>
 
             <Reveal from="right" delay={140}>
               <PremiumLockedCard lang={lang} copy={copy.horoscope} />

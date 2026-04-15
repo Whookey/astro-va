@@ -124,16 +124,15 @@ const trSite = {
   },
   login: {
     meta: {
-      title: "E-posta ile Giriş | Astro-va",
+      title: "Google ile Giriş | Astro-va",
       description:
-        "Günlük AI kullanım takibini hesabına bağlamak ve premium yükseltmeye hazır bir zemin oluşturmak için hafif bir oturum aç.",
+        "Google hesabınla giriş yaparak AI kullanımını, profilini ve premium yükseltmeye hazır kişisel deneyimini hesabına bağla.",
     },
     eyebrow: "Basit erişim",
-    title: "E-posta ile giriş yap",
+    title: "Google ile giriş yap",
     description:
-      "Bu hafif oturum yapısı bilerek sade tutuldu; istenirse daha sonra OTP veya magic link ile kolayca genişletilebilir.",
-    emailLabel: "E-posta adresi",
-    submit: "E-posta ile devam et",
+      "Profilini kaydetmek ve kişisel AI yorumlarını hesabına bağlamak için Google hesabınla devam et.",
+    googleSubmit: "Google ile devam et",
     success: "Giriş yapıldı. AI kullanım geçmişin artık hesabına bağlanacak.",
     alreadySignedIn: "Zaten giriş yaptın.",
   },

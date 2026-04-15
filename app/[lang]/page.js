@@ -28,9 +28,7 @@ export default async function LocalizedHomePage({ params }) {
       <div className="mx-auto flex min-h-screen w-full max-w-7xl flex-col px-4 py-4 sm:px-6 lg:px-8">
         <SiteHeader lang={lang} copy={copy.header} navigation={copy.navigation} />
         <main className="flex-1 py-6 sm:py-10">
-          <Reveal delay={0}>
-            <HeroSection lang={lang} copy={copy.home.hero} />
-          </Reveal>
+          <HeroSection lang={lang} copy={copy.home.hero} />
           <Reveal delay={120}>
             <div className="mt-8">
               <AdSlot copy={copy.ads} />

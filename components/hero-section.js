@@ -17,12 +17,11 @@ export function HeroSection({ lang, copy }) {
         </div>
 
         <div className="relative z-10">
-          <p className="fade-up text-sm font-semibold uppercase tracking-[0.28em] text-accent" data-delay="1">
+          <p className="text-sm font-semibold uppercase tracking-[0.28em] text-accent">
             {copy.eyebrow}
           </p>
           <h1
-            className="fade-up display-font mt-5 max-w-3xl text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl"
-            data-delay="2"
+            className="display-font mt-5 max-w-3xl text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl"
           >
             {start}
             {hasAccentSplit ? (
@@ -33,11 +32,11 @@ export function HeroSection({ lang, copy }) {
               </>
             ) : null}
           </h1>
-          <p className="fade-up mt-5 max-w-2xl text-base leading-8 text-muted sm:text-lg" data-delay="3">
+          <p className="mt-5 max-w-2xl text-base leading-8 text-muted sm:text-lg">
             {copy.description}
           </p>
 
-          <div className="fade-up mt-8 flex flex-col gap-3 sm:flex-row" data-delay="4">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
               href="#zodiac-grid"
               className="button-primary focus-ring px-7 py-3 text-sm"

@@ -120,28 +120,26 @@ export default async function ToolPage({ params }) {
         <SiteHeader lang={lang} copy={copy.header} navigation={copy.navigation} />
         <main className="flex-1 py-6 sm:py-10">
           <section className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
-            <Reveal from="left" delay={0}>
-              <article className="glass-panel card-hover relative overflow-hidden rounded-[2rem] p-6 sm:p-8 lg:p-10">
-                <div className="float-orb absolute -right-14 top-6 h-32 w-32 rounded-full bg-accent/15 blur-3xl" />
-                <div className="absolute -bottom-12 left-10 h-40 w-40 rounded-full bg-gold-soft blur-3xl" />
-                <p className="text-sm font-semibold uppercase tracking-[0.24em] text-accent">
-                  {toolCopy.eyebrow}
-                </p>
-                <h1 className="display-font mt-4 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-                  {toolCopy.title}
-                </h1>
-                <p className="mt-4 max-w-2xl text-sm leading-7 text-muted sm:text-base">
-                  {toolCopy.description}
-                </p>
-                <div className="mt-8">
-                  <ToolComponent
-                    copy={toolCopy}
-                    shareCopy={copy.tools.share}
-                    language={lang}
-                  />
-                </div>
-              </article>
-            </Reveal>
+            <article className="glass-panel card-hover relative overflow-hidden rounded-[2rem] p-6 sm:p-8 lg:p-10">
+              <div className="float-orb absolute -right-14 top-6 h-32 w-32 rounded-full bg-accent/15 blur-3xl" />
+              <div className="absolute -bottom-12 left-10 h-40 w-40 rounded-full bg-gold-soft blur-3xl" />
+              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-accent">
+                {toolCopy.eyebrow}
+              </p>
+              <h1 className="display-font mt-4 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+                {toolCopy.title}
+              </h1>
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-muted sm:text-base">
+                {toolCopy.description}
+              </p>
+              <div className="mt-8">
+                <ToolComponent
+                  copy={toolCopy}
+                  shareCopy={copy.tools.share}
+                  language={lang}
+                />
+              </div>
+            </article>
 
             <Reveal from="right" delay={140}>
               <div className="grid gap-4">

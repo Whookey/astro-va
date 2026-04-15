@@ -1,12 +1,22 @@
-const baseUrl =
-  process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") || "http://localhost:3000";
+import { getBaseUrl } from "@/lib/seo";
 
 export default function robots() {
+  const baseUrl = getBaseUrl();
+
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-    },
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: [
+          "/api/",
+          "/en/login",
+          "/tr/login",
+          "/en/profile",
+          "/tr/profile",
+        ],
+      },
+    ],
     sitemap: `${baseUrl}/sitemap.xml`,
   };
 }

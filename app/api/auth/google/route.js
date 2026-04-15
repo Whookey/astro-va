@@ -5,20 +5,21 @@ import { NextResponse } from "next/server";
 import { googleOAuthCookieName } from "@/lib/auth";
 
 function getBaseUrl(request) {
-  return process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") || request.nextUrl.origin;
+  return request.nextUrl.origin;
 }
 
 export async function GET(request) {
   const clientId = process.env.GOOGLE_CLIENT_ID;
+  const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
+  const lang = request.nextUrl.searchParams.get("lang") === "tr" ? "tr" : "en";
 
-  if (!clientId) {
-    return NextResponse.json(
-      { message: "GOOGLE_CLIENT_ID is not configured." },
-      { status: 503 },
+  if (!clientId || !clientSecret) {
+    return NextResponse.redirect(
+      new URL(`/${lang}/login?error=google_unavailable`, getBaseUrl(request)),
+      303,
     );
   }
 
-  const lang = request.nextUrl.searchParams.get("lang") === "tr" ? "tr" : "en";
   const nonce = randomBytes(16).toString("hex");
   const state = Buffer.from(JSON.stringify({ lang, nonce })).toString("base64url");
   const redirectUri = `${getBaseUrl(request)}/api/auth/google/callback`;

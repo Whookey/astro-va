@@ -123,16 +123,15 @@ const enSite = {
   },
   login: {
     meta: {
-      title: "Email Login | Astro-va",
+      title: "Google Sign In | Astro-va",
       description:
-        "Create a lightweight email session to save your daily AI usage history and prepare for premium upgrades.",
+        "Continue with your Google account to connect your AI usage, profile, and premium-ready personal experience.",
     },
     eyebrow: "Simple access",
-    title: "Sign in with your email",
+    title: "Sign in with Google",
     description:
-      "This lightweight session system is intentionally simple and scalable, making it easy to extend later with OTP or magic links.",
-    emailLabel: "Email address",
-    submit: "Continue with email",
+      "Use your Google account to save your profile and keep personalized AI readings connected to you.",
+    googleSubmit: "Continue with Google",
     success: "You are signed in and your AI usage will now be tracked to your account.",
     alreadySignedIn: "You are already signed in.",
   },

@@ -7,7 +7,7 @@ import {
 } from "@/lib/auth";
 
 function getBaseUrl(request) {
-  return process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") || request.nextUrl.origin;
+  return request.nextUrl.origin;
 }
 
 function decodeState(state) {
@@ -24,9 +24,13 @@ export async function GET(request) {
   const storedNonce = request.cookies.get(googleOAuthCookieName)?.value;
   const lang = state?.lang === "tr" ? "tr" : "en";
   const redirectUrl = new URL(`/${lang}/profile`, getBaseUrl(request));
+  const loginErrorUrl = new URL(
+    `/${lang}/login?error=google_failed`,
+    getBaseUrl(request),
+  );
 
   if (!code || !state?.nonce || state.nonce !== storedNonce) {
-    return NextResponse.redirect(new URL(`/${lang}/login`, getBaseUrl(request)));
+    return NextResponse.redirect(loginErrorUrl);
   }
 
   try {
@@ -75,6 +79,6 @@ export async function GET(request) {
 
     return response;
   } catch {
-    return NextResponse.redirect(new URL(`/${lang}/login`, getBaseUrl(request)));
+    return NextResponse.redirect(loginErrorUrl);
   }
 }

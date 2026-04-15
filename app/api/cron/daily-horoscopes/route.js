@@ -11,6 +11,10 @@ function isAuthorized(request) {
     return true;
   }
 
+  if (!cronSecret) {
+    return false;
+  }
+
   const authHeader = request.headers.get("authorization") || "";
   const secretHeader = request.headers.get("x-cron-secret") || "";
 
