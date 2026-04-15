@@ -28,6 +28,13 @@ export async function GET(request) {
   );
 
   if (!code || !state?.nonce || state.nonce !== storedNonce) {
+    console.error("Google OAuth callback state validation failed", {
+      hasCode: Boolean(code),
+      hasStateNonce: Boolean(state?.nonce),
+      hasStoredNonce: Boolean(storedNonce),
+      nonceMatches: Boolean(state?.nonce && state.nonce === storedNonce),
+    });
+
     return NextResponse.redirect(loginErrorUrl);
   }
 
@@ -48,7 +55,11 @@ export async function GET(request) {
     const tokenData = await tokenResponse.json();
 
     if (!tokenResponse.ok || !tokenData.access_token) {
-      throw new Error("Unable to exchange Google authorization code.");
+      throw new Error(
+        tokenData?.error_description ||
+          tokenData?.error ||
+          "Unable to exchange Google authorization code.",
+      );
     }
 
     const profileResponse = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
@@ -76,7 +87,13 @@ export async function GET(request) {
     response.cookies.delete(googleOAuthCookieName);
 
     return response;
-  } catch {
+  } catch (error) {
+    console.error("Google OAuth callback failed", {
+      message: error?.message || error,
+      appOrigin,
+      redirectUri: getGoogleRedirectUri(request),
+    });
+
     return NextResponse.redirect(loginErrorUrl);
   }
 }

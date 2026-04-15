@@ -11,6 +11,11 @@ export async function GET(request) {
   const lang = request.nextUrl.searchParams.get("lang") === "tr" ? "tr" : "en";
 
   if (!clientId || !clientSecret) {
+    console.error("Google OAuth is not configured", {
+      hasClientId: Boolean(clientId),
+      hasClientSecret: Boolean(clientSecret),
+    });
+
     return NextResponse.redirect(
       new URL(`/${lang}/login?error=google_unavailable`, getAppOrigin(request)),
       303,
