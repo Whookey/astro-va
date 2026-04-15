@@ -5,17 +5,17 @@ import { useState } from "react";
 
 const profileCopy = {
   en: {
-    displayName: "What should Astro-va call you?",
+    displayName: "What should we call you?",
     birthDate: "Birth date",
     birthTime: "Birth time (optional)",
     relationshipStatus: "Relationship status",
-    focusArea: "What should today's reading focus on?",
-    tone: "Preferred reading tone",
-    submit: "Save my profile",
+    focusArea: "What should your readings focus on?",
+    tone: "Reading style",
+    submit: "Save and continue",
     saving: "Saving...",
-    success: "Your personal profile is ready.",
+    success: "Your profile is ready.",
     helper:
-      "These answers help Astro-va make your AI horoscope feel more personal.",
+      "These details help your personal readings feel more relevant.",
     options: {
       relationshipStatus: [
         ["single", "Single"],
@@ -40,17 +40,17 @@ const profileCopy = {
     },
   },
   tr: {
-    displayName: "Astro-va sana nasıl hitap etsin?",
+    displayName: "Sana nasıl hitap edelim?",
     birthDate: "Doğum tarihi",
     birthTime: "Doğum saati (isteğe bağlı)",
     relationshipStatus: "İlişki durumu",
-    focusArea: "Bugünkü yorum neye odaklansın?",
-    tone: "Yorum tonu",
-    submit: "Profilimi kaydet",
+    focusArea: "Yorumların neye odaklansın?",
+    tone: "Yorum tarzı",
+    submit: "Kaydet ve devam et",
     saving: "Kaydediliyor...",
-    success: "Kişisel profilin hazır.",
+    success: "Profilin hazır.",
     helper:
-      "Bu cevaplar Astro-va'nın AI burç yorumunu sana daha kişisel hazırlamasını sağlar.",
+      "Bu bilgiler kişisel yorumlarının sana daha yakın hissettirmesine yardımcı olur.",
     options: {
       relationshipStatus: [
         ["single", "Bekar"],

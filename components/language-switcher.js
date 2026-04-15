@@ -37,11 +37,11 @@ export function LanguageSwitcher({ currentLocale, label }) {
   const pathname = usePathname();
 
   return (
-    <div className="flex items-center gap-3">
-      <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
+    <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-start sm:gap-3">
+      <span className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
         {label}
       </span>
-      <nav className="flex items-center gap-2 rounded-full border border-line bg-surface-strong p-1 shadow-[0_1px_0_rgba(255,255,255,0.12)_inset]">
+      <nav className="flex min-w-0 flex-1 items-center gap-2 rounded-full border border-line bg-surface-strong p-1 shadow-[0_1px_0_rgba(255,255,255,0.12)_inset] sm:flex-none">
         {locales.map((locale) => {
           const isActive = locale === currentLocale;
           const href = buildSwitchHref(currentLocale, locale, pathname);
@@ -52,7 +52,7 @@ export function LanguageSwitcher({ currentLocale, label }) {
               href={href}
               hrefLang={locale}
               locale={false}
-              className={`focus-ring min-w-[88px] rounded-full px-3 py-2 text-center text-sm font-semibold transition ${
+              className={`focus-ring min-w-0 flex-1 rounded-full px-3 py-2 text-center text-sm font-semibold transition sm:min-w-[88px] ${
                 isActive
                   ? "bg-foreground/90 text-background shadow-sm"
                   : "text-foreground hover:bg-surface"

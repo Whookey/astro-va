@@ -1,11 +1,9 @@
 import Link from "next/link";
 
-import { getLocalizedToolPath } from "@/lib/tools";
-
 export function SiteFooter({ lang, copy }) {
-  const aiLabel = lang === "tr" ? "AI Burç" : "AI Horoscope";
-  const toolsLabel = lang === "tr" ? "Araçlar" : "Tools";
-  const premiumLabel = "Premium";
+  const homeLabel = lang === "tr" ? "Ana sayfa" : "Home";
+  const horoscopesLabel = lang === "tr" ? "Burçlar" : "Horoscopes";
+  const aiLabel = lang === "tr" ? "AI yorum" : "AI reading";
 
   return (
     <footer className="py-6">
@@ -17,26 +15,25 @@ export function SiteFooter({ lang, copy }) {
 
         <div className="flex flex-wrap gap-2">
           <Link
+            href={`/${lang}`}
+            className="focus-ring rounded-full border border-line bg-surface-strong px-4 py-2 text-sm text-foreground transition hover:bg-surface"
+          >
+            {homeLabel}
+          </Link>
+          <Link
+            href={`/${lang}/horoscopes`}
+            className="focus-ring rounded-full border border-line bg-surface-strong px-4 py-2 text-sm text-foreground transition hover:bg-surface"
+          >
+            {horoscopesLabel}
+          </Link>
+          <Link
             href={`/${lang}/ai-horoscope`}
             className="focus-ring rounded-full border border-line bg-surface-strong px-4 py-2 text-sm text-foreground transition hover:bg-surface"
           >
             {aiLabel}
-          </Link>
-          <Link
-            href={getLocalizedToolPath(lang, "compatibility")}
-            className="focus-ring rounded-full border border-line bg-surface-strong px-4 py-2 text-sm text-foreground transition hover:bg-surface"
-          >
-            {toolsLabel}
-          </Link>
-          <Link
-            href={`/${lang}/premium`}
-            className="focus-ring rounded-full border border-line bg-surface-strong px-4 py-2 text-sm text-foreground transition hover:bg-surface"
-          >
-            {premiumLabel}
           </Link>
         </div>
       </div>
     </footer>
   );
 }
-

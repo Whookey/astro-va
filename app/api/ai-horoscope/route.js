@@ -4,9 +4,13 @@ import { generateAiHoroscope } from "@/lib/ai-horoscope";
 import { getCurrentUser } from "@/lib/auth";
 import { dateFromKey, getTodayDateKey } from "@/lib/date";
 import { getDictionary } from "@/lib/i18n";
-import { openai } from "@/lib/openai";
 import { prisma } from "@/lib/prisma";
-import { getUserProfile, isValidBirthDate, isValidBirthTime } from "@/lib/profile";
+import {
+  getUserProfile,
+  isProfileComplete,
+  isValidBirthDate,
+  isValidBirthTime,
+} from "@/lib/profile";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { hashValue, getRequestIp } from "@/lib/request";
 import { freeDailyAiLimit, getDailyUsage, storeUsageResult } from "@/lib/usage";
@@ -32,6 +36,33 @@ export async function POST(request) {
   const copy = getDictionary(language);
   const user = await getCurrentUser();
   const profile = user ? await getUserProfile(user.id) : null;
+
+  if (!user) {
+    return NextResponse.json(
+      {
+        message:
+          language === "tr"
+            ? "Kişisel yorum oluşturmak için Google ile giriş yapmalısın."
+            : "Please sign in with Google to create a personal reading.",
+        loginRequired: true,
+      },
+      { status: 401 },
+    );
+  }
+
+  if (!isProfileComplete(profile)) {
+    return NextResponse.json(
+      {
+        message:
+          language === "tr"
+            ? "Kişisel yorum oluşturmadan önce profilini tamamlamalısın."
+            : "Please complete your profile before creating a personal reading.",
+        profileRequired: true,
+      },
+      { status: 409 },
+    );
+  }
+
   const birthDate = body?.birthDate?.trim() || profile?.birthDate;
   const birthTime = body?.birthTime?.trim() || profile?.birthTime || "";
   const ipHash = hashValue(getRequestIp(request));
@@ -66,15 +97,6 @@ export async function POST(request) {
             : "Please provide a valid birth date and time.",
       },
       { status: 400 },
-    );
-  }
-
-  if (!openai) {
-    return NextResponse.json(
-      {
-        message: copy.ai.unavailableDescription,
-      },
-      { status: 503 },
     );
   }
 
@@ -126,16 +148,15 @@ export async function POST(request) {
       },
     });
 
-    const resultText =
-      cachedResponse?.content ||
-      (
-        await generateAiHoroscope({
+    const generatedResponse = cachedResponse
+      ? null
+      : await generateAiHoroscope({
           birthDate,
           birthTime,
           language,
           profile,
-        })
-      ).text;
+        });
+    const resultText = cachedResponse?.content || generatedResponse.text;
 
     if (!cachedResponse) {
       await prisma.aiHoroscopeCache.upsert({
@@ -173,6 +194,9 @@ export async function POST(request) {
     return NextResponse.json({
       text: resultText,
       cached: Boolean(cachedResponse),
+      fallback: Boolean(generatedResponse?.fallback),
+      provider:
+        generatedResponse?.provider || (cachedResponse ? "cache" : "fallback"),
       remaining: isPremium ? null : Math.max(0, freeDailyAiLimit - nextCount),
     });
   } catch (error) {

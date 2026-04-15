@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import { redirect } from "next/navigation";
 
 import { AdSlot } from "@/components/ad-slot";
 import { PremiumLockedCard } from "@/components/premium-locked-card";
@@ -7,7 +8,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getCurrentUser } from "@/lib/auth";
 import { getDictionary } from "@/lib/i18n";
-import { getUserProfile } from "@/lib/profile";
+import { getUserProfile, isProfileComplete } from "@/lib/profile";
 import { buildLocaleMetadata } from "@/lib/seo";
 
 const AiHoroscopeForm = dynamic(
@@ -18,7 +19,7 @@ const AiHoroscopeForm = dynamic(
   {
     loading: () => (
       <div className="glass-panel rounded-[1.75rem] p-6 text-sm text-muted">
-        Loading personalized form...
+        Form hazırlanıyor...
       </div>
     ),
   },
@@ -40,7 +41,16 @@ export default async function AiHoroscopePage({ params }) {
   const { lang } = await params;
   const copy = getDictionary(lang);
   const user = await getCurrentUser();
+
+  if (!user) {
+    redirect(`/${lang}/login`);
+  }
+
   const profile = user ? await getUserProfile(user.id) : null;
+
+  if (!isProfileComplete(profile)) {
+    redirect(`/${lang}/profile`);
+  }
 
   return (
     <div className="page-shell min-h-screen">

@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export function AiHoroscopeForm({ lang, copy, viewerEmail, profile }) {
+  const router = useRouter();
   const [birthDate, setBirthDate] = useState(profile?.birthDate || "");
   const [birthTime, setBirthTime] = useState(profile?.birthTime || "");
   const [state, setState] = useState({
@@ -40,6 +42,16 @@ export function AiHoroscopeForm({ lang, copy, viewerEmail, profile }) {
       const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
+        if (data.loginRequired) {
+          router.push(`/${lang}/login`);
+          return;
+        }
+
+        if (data.profileRequired) {
+          router.push(`/${lang}/profile`);
+          return;
+        }
+
         setState({
           loading: false,
           error:

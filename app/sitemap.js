@@ -5,7 +5,7 @@ import { zodiacSigns } from "@/lib/zodiac";
 
 export default function sitemap() {
   const baseUrl = getBaseUrl();
-  const sharedLocalizedPages = ["ai-horoscope", "premium"];
+  const sharedLocalizedPages = ["horoscopes", "ai-horoscope", "premium"];
   const entries = [];
 
   for (const locale of locales) {

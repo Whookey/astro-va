@@ -15,7 +15,7 @@ const TextingTool = dynamic(
   {
     loading: () => (
       <div className="glass-panel rounded-[1.75rem] p-6 text-sm text-muted">
-        Loading tool...
+        Araç hazırlanıyor...
       </div>
     ),
   },
@@ -29,7 +29,7 @@ const CompatibilityTool = dynamic(
   {
     loading: () => (
       <div className="glass-panel rounded-[1.75rem] p-6 text-sm text-muted">
-        Loading tool...
+        Araç hazırlanıyor...
       </div>
     ),
   },
@@ -43,7 +43,7 @@ const LuckyNumberTool = dynamic(
   {
     loading: () => (
       <div className="glass-panel rounded-[1.75rem] p-6 text-sm text-muted">
-        Loading tool...
+        Araç hazırlanıyor...
       </div>
     ),
   },

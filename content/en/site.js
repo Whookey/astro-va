@@ -1,49 +1,49 @@
 const enSite = {
   meta: {
-    title: "Astro-va Horoscope Hub",
+    title: "Astro-va | Daily Horoscopes and Personal Astrology",
     description:
-      "Daily zodiac readings, AI-powered personalized horoscopes, fun viral tools, and bilingual astrology content built for speed and SEO.",
+      "Read today's horoscope, get a personal AI reading from your birth details, and try playful astrology tools.",
   },
   navigation: {
     links: [
-      { href: "/ai-horoscope", label: "AI Horoscope" },
-      { href: "/premium", label: "Premium" },
+      { href: "/horoscopes", label: "Horoscopes" },
+      { href: "/ai-horoscope", label: "AI" },
     ],
   },
   header: {
     brand: "Astro-va",
-    tagline: "Daily astrology, premium rituals, and viral tools",
+    tagline: "Daily horoscopes and personal astrology",
     languageLabel: "Language",
     signedInAs: "Signed in as",
     logout: "Logout",
-    login: "Sign in / Join",
+    login: "Sign in with Google",
   },
   home: {
     hero: {
-      eyebrow: "Daily Horoscope Platform",
-      title: "Modern daily horoscope experience built to feel personal and premium.",
+      eyebrow: "Today's energy",
+      title: "Daily horoscopes, without the noise.",
       description:
-        "Explore 12 zodiac signs, read today's horoscope in Turkish or English, unlock a personalized AI reading, and keep visitors engaged with playful shareable tools.",
-      primaryCta: "Read today's signs",
-      secondaryCta: "Try AI horoscope",
+        "Choose your sign for a quick daily reading, or get a short AI reading shaped by your birth details.",
+      primaryCta: "Horoscopes",
+      secondaryCta: "AI reading",
       highlights: [
         {
-          label: "Daily",
-          value: "12 zodiac pages",
+          label: "Today",
+          value: "12 signs",
           description:
-            "Every zodiac sign gets its own SEO-friendly route with dedicated metadata and fallback handling.",
+            "Read love, career, money, and surprise notes for your sign in one place.",
         },
         {
-          label: "AI",
-          value: "1 free reading",
+          label: "Personal",
+          value: "AI reading",
           description:
-            "Fast personalized horoscope generation with cache-aware request control and upgrade messaging.",
+            "Use your birth date, time, and profile preferences for a reading that feels closer to you.",
         },
         {
-          label: "Engagement",
-          value: "Shareable tools",
+          label: "Simple",
+          value: "Fast pages",
           description:
-            "Fun interactive tools are built to boost time-on-site and social sharing without requiring login.",
+            "Try love compatibility, lucky numbers, and message predictions you can share.",
         },
       ],
     },
@@ -52,34 +52,46 @@ const enSite = {
         eyebrow: "Zodiac signs",
         title: "Choose your sign and read today's energy",
         description:
-          "Each page is prepared for separate content per language and can display a fallback state if today's horoscope has not been published yet.",
+          "Short, easy-to-read guidance you can carry with you through the day.",
       },
       ai: {
-        eyebrow: "AI feature",
-        title: "Personalized horoscope with birth date and time",
+        eyebrow: "Personal reading",
+        title: "A daily reading shaped by your birth details",
         description:
-          "Visitors can request one short AI horoscope per day for free, with caching and upgrade prompts already built in.",
-        cta: "Open AI horoscope",
+          "Complete your profile so your focus area, relationship status, and preferred tone can be reflected in your reading.",
+        cta: "Get my personal reading",
       },
       tools: {
-        eyebrow: "Interactive tools",
-        title: "Viral experiences that keep people clicking",
+        eyebrow: "Mini tools",
+        title: "Quick, playful results made to share",
         description:
-          "Quick-result widgets create lightweight, shareable moments that feel playful instead of gimmicky.",
+          "Type a name, reveal the result, and share it with a friend or keep the little smile for yourself.",
       },
       premium: {
-        eyebrow: "Monetization",
-        title: "A premium layer ready for upsell",
+        eyebrow: "Premium",
+        title: "Deeper readings are coming soon",
         description:
-          "Locked cards, upgrade prompts, and subtle ad placeholders are woven into the layout without hurting readability.",
-        cta: "View premium preview",
+          "Longer daily readings, timing notes, and relationship insights are being prepared for Premium.",
+        cta: "Explore Premium",
       },
     },
+  },
+  horoscopes: {
+    meta: {
+      title: "Daily Horoscopes | Astro-va",
+      description:
+        "Choose your zodiac sign and read today's short love, career, money, and surprise horoscope.",
+    },
+    eyebrow: "Horoscopes",
+    title: "Choose your sign",
+    description:
+      "All daily horoscope pages are gathered here so the homepage can stay calm and focused.",
+    aiCta: "Get an AI reading",
   },
   horoscope: {
     fallbackTitle: "Today's horoscope is being prepared.",
     fallbackDescription:
-      "No fresh reading has been published for this sign yet. Check back later for today's love, career, money, and surprise insights.",
+      "A fresh reading has not been published for this sign yet. Check back soon for love, career, money, and surprise notes.",
     backToHome: "Back to homepage",
     sections: {
       love: "Love",
@@ -88,51 +100,52 @@ const enSite = {
       surprise: "Surprise",
     },
     todayLabel: "Today's horoscope",
-    premiumTitle: "Premium energy reading",
+    premiumTitle: "Want a deeper reading?",
     premiumDescription:
-      "Unlock deeper compatibility notes, favorable time windows, and an extended personal forecast.",
-    premiumCta: "See premium preview",
+      "Premium will bring richer timing, relationship, and focus notes for your day.",
+    premiumCta: "Explore Premium",
   },
   ai: {
     meta: {
-      title: "AI Horoscope | Astro-va",
+      title: "Personal AI Horoscope | Astro-va",
       description:
-        "Get a short personalized horoscope powered by OpenAI using your birth date and optional birth time.",
+        "Use your birth date and optional birth time to get a short personal daily horoscope.",
     },
-    eyebrow: "Personalized reading",
-    title: "Get your AI daily horoscope",
+    eyebrow: "Personal reading",
+    title: "Get today's personal reading",
     description:
-      "Enter your birth date and optional birth time to receive a short and engaging personalized horoscope.",
+      "Enter your birth details and receive one short paragraph about today's energy, focus, and direction.",
     form: {
       birthDate: "Birth date",
       birthTime: "Birth time (optional)",
-      submit: "Generate my horoscope",
-      helper: "Free users can request one AI horoscope per day.",
-      loading: "Generating your personalized reading...",
+      submit: "Create my reading",
+      helper: "You can get one free personal reading each day.",
+      loading: "Preparing your personal reading...",
     },
-    resultTitle: "Your personalized reading",
-    cachedBadge: "Served from cache",
-    loginPrompt: "Log in with email to carry your usage history across devices.",
-    limitTitle: "Free limit reached",
+    resultTitle: "Your personal reading",
+    cachedBadge: "Today's reading",
+    loginPrompt:
+      "Sign in with Google to save your profile and connect readings to your account.",
+    limitTitle: "Today's free reading is used",
     limitDescription:
-      "You already used your free AI reading for today. Upgrade to premium to unlock more daily personalized content.",
-    upgradeCta: "View premium options",
-    unavailableTitle: "AI setup needed",
+      "You already used today's free personal reading. Explore Premium for more personal guidance.",
+    upgradeCta: "Explore Premium",
+    unavailableTitle: "Personal readings are not ready right now",
     unavailableDescription:
-      "Add your OpenAI API key to enable personalized horoscope generation in production.",
+      "We could not create your reading at the moment. Please try again shortly.",
   },
   login: {
     meta: {
       title: "Google Sign In | Astro-va",
       description:
-        "Continue with your Google account to connect your AI usage, profile, and premium-ready personal experience.",
+        "Sign in with Google to save your profile and connect personal horoscope readings to your account.",
     },
     eyebrow: "Simple access",
     title: "Sign in with Google",
     description:
-      "Use your Google account to save your profile and keep personalized AI readings connected to you.",
+      "Continue with your Google account to save your profile and keep personal AI readings connected to you.",
     googleSubmit: "Continue with Google",
-    success: "You are signed in and your AI usage will now be tracked to your account.",
+    success: "You are signed in and your personal readings are connected to your account.",
     alreadySignedIn: "You are already signed in.",
   },
   tools: {
@@ -141,47 +154,47 @@ const enSite = {
         key: "texting",
         title: "Who will text you today?",
         description:
-          "A playful prediction tool that guesses who might pop into your messages.",
+          "Type your name and see who might pop into your messages today.",
       },
       {
         key: "compatibility",
         title: "Love compatibility calculator",
         description:
-          "Compare two names and get a dramatic score with a fun share-ready verdict.",
+          "Enter two names and reveal a playful compatibility score.",
       },
       {
         key: "lucky-number",
         title: "Lucky number generator",
         description:
-          "Generate your lucky numbers for the day with a small ritual-inspired explanation.",
+          "Find today's lucky number and a tiny cosmic note for your day.",
       },
     ],
     share: {
       button: "Copy share link",
-      copied: "Share link copied",
+      copied: "Link copied",
     },
     texting: {
       metaTitle: "Who Will Text You Today? | Astro-va",
       metaDescription:
-        "A playful daily prediction tool that guesses who is most likely to message you today.",
-      eyebrow: "Viral tool",
+        "Guess who is most likely to message you today with a playful astrology-inspired result.",
+      eyebrow: "Playful test",
       title: "Who will text you today?",
       description:
-        "Enter your name and we will generate a playful prediction you can share with friends.",
+        "Enter your name and let today's message energy do its thing.",
       fields: {
         name: "Your name",
       },
-      submit: "Reveal my result",
-      resultTitle: "Today's message magnet",
+      submit: "Reveal the prediction",
+      resultTitle: "Today's message energy",
     },
     compatibility: {
       metaTitle: "Love Compatibility Calculator | Astro-va",
       metaDescription:
-        "Check the playful compatibility score between two names and share the result.",
-      eyebrow: "Viral tool",
+        "Calculate a playful love compatibility score between two names and share the result.",
+      eyebrow: "Love test",
       title: "Love compatibility calculator",
       description:
-        "Compare two names for a fun compatibility percentage and a short relationship vibe.",
+        "Enter two names and see the relationship vibe as a fun percentage.",
       fields: {
         firstName: "First name",
         secondName: "Second name",
@@ -192,45 +205,45 @@ const enSite = {
     luckyNumber: {
       metaTitle: "Lucky Number Generator | Astro-va",
       metaDescription:
-        "Generate a daily lucky number with a fun shareable explanation.",
-      eyebrow: "Viral tool",
+        "Get today's lucky number and a short cosmic note.",
+      eyebrow: "Number of the day",
       title: "Lucky number generator",
       description:
-        "Use your name to generate a lucky number and a short cosmic note for today.",
+        "Enter your name and discover today's lucky number with a short note.",
       fields: {
         name: "Your name",
       },
-      submit: "Generate lucky number",
+      submit: "Show my lucky number",
       resultTitle: "Your lucky result",
     },
   },
   premium: {
     meta: {
-      title: "Premium Preview | Astro-va",
+      title: "Astro-va Premium | Coming Soon",
       description:
-        "See the locked premium astrology area with extended readings, rituals, and deeper compatibility content.",
+        "Explore Astro-va Premium for longer daily readings, personal rituals, and relationship insights.",
     },
     eyebrow: "Premium",
-    title: "Premium astrology designed for upgrades",
+    title: "A deeper and more personal astrology experience",
     description:
-      "This section previews how locked insights, deeper readings, and premium membership prompts will look in production.",
-    lockedTitle: "Locked premium content",
+      "Premium will help you read your day in more detail, spot useful timing windows, and plan small rituals around your energy.",
+    lockedTitle: "Premium is coming soon",
     lockedDescription:
-      "Premium members will unlock extended cosmic timing, relationship notes, and richer daily rituals.",
+      "We are preparing longer readings, relationship notes, and personal rituals for members.",
     bullets: [
-      "Extended daily horoscope commentary",
-      "Priority access to personalized AI readings",
-      "Premium compatibility and ritual content",
+      "More detailed daily horoscope readings",
+      "Personal focus and timing notes",
+      "Compatibility insights and mini rituals",
     ],
-    cta: "Upgrade coming soon",
+    cta: "Coming soon",
   },
   ads: {
-    label: "AdSense placeholder",
-    description: "Reserved space for non-intrusive monetization blocks.",
+    label: "Quick pause",
+    description: "A small breathing space before you continue your reading.",
   },
   footer: {
-    note: "Built for SEO, fast page loads, and premium-feeling engagement.",
-    stack: "Next.js 16 | Prisma ORM | OpenAI API | PostgreSQL",
+    note: "Short, clear, and playful astrology every day.",
+    stack: "Catch the day's energy with Astro-va.",
   },
 };
 

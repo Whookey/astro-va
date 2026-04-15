@@ -11,11 +11,13 @@ import { buildLocaleMetadata } from "@/lib/seo";
 export async function generateMetadata({ params }) {
   const { lang } = await params;
   const title =
-    lang === "tr" ? "Kişisel Burç Profili | Astro-va" : "Personal Zodiac Profile | Astro-va";
+    lang === "tr"
+      ? "Kişisel Burç Profili | Astro-va"
+      : "Personal Zodiac Profile | Astro-va";
   const description =
     lang === "tr"
-      ? "Astro-va AI burç yorumlarını kişiselleştirmek için doğum ve tercih bilgilerini kaydet."
-      : "Save your birth details and preferences to personalize Astro-va AI horoscope readings.";
+      ? "Kişisel burç yorumların için doğum ve tercih bilgilerini güvenle kaydet."
+      : "Save your birth details and preferences for more personal horoscope readings.";
 
   return buildLocaleMetadata({
     locale: lang,
@@ -48,26 +50,26 @@ export default async function ProfilePage({ params }) {
         <SiteHeader lang={lang} copy={copy.header} navigation={copy.navigation} />
         <main className="flex-1 py-6 sm:py-10">
           <article className="glass-panel card-hover relative overflow-hidden rounded-[2rem] p-6 sm:p-8 lg:p-10">
-              <div className="pointer-events-none absolute -right-14 top-6 h-32 w-32 rounded-full bg-accent/15 blur-3xl" />
-              <div className="pointer-events-none absolute -bottom-12 left-10 h-40 w-40 rounded-full bg-gold-soft blur-3xl" />
-              <div className="relative z-10">
-                <p className="text-sm font-semibold uppercase tracking-[0.24em] text-accent">
-                  {lang === "tr" ? "Kişisel profil" : "Personal profile"}
-                </p>
-                <h1 className="display-font mt-4 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-                  {lang === "tr"
-                    ? "Burç yorumunu sana göre hazırlayalım"
-                    : "Let's tailor your horoscope to you"}
-                </h1>
-                <p className="mt-4 max-w-2xl text-sm leading-7 text-muted sm:text-base">
-                  {lang === "tr"
-                    ? "Bu kısa sorular, AI yorumlarında doğum bilgilerini ve bugünkü önceliklerini dikkate almamızı sağlar."
-                    : "These short questions help AI readings use your birth details and today's priorities."}
-                </p>
-                <div className="mt-8">
-                  <ProfileForm lang={lang} profile={profile} />
-                </div>
+            <div className="pointer-events-none absolute -right-14 top-6 h-32 w-32 rounded-full bg-accent/15 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-12 left-10 h-40 w-40 rounded-full bg-gold-soft blur-3xl" />
+            <div className="relative z-10">
+              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-accent">
+                {lang === "tr" ? "Kişisel profil" : "Personal profile"}
+              </p>
+              <h1 className="display-font mt-4 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+                {lang === "tr"
+                  ? "Yorumlarını sana göre hazırlayalım"
+                  : "Let's make your readings feel more personal"}
+              </h1>
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-muted sm:text-base">
+                {lang === "tr"
+                  ? "Birkaç kısa bilgiyle doğum detaylarını, odak alanını ve istediğin yorum tarzını kaydedebilirsin."
+                  : "Add a few details so your birth information, focus area, and preferred tone can shape each reading."}
+              </p>
+              <div className="mt-8">
+                <ProfileForm lang={lang} profile={profile} />
               </div>
+            </div>
           </article>
         </main>
         <SiteFooter lang={lang} copy={copy.footer} />

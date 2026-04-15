@@ -1,15 +1,9 @@
 import Link from "next/link";
 
 export function HeroSection({ lang, copy }) {
-  const words = copy.title.split(" ").filter(Boolean);
-  const hasAccentSplit = words.length >= 7;
-  const start = hasAccentSplit ? words.slice(0, 3).join(" ") : copy.title;
-  const accent = hasAccentSplit ? words.slice(3, 5).join(" ") : "";
-  const end = hasAccentSplit ? words.slice(5).join(" ") : "";
-
   return (
-    <section className="grid gap-4 lg:grid-cols-[1.3fr_0.92fr]">
-      <div className="glass-panel card-hover relative overflow-hidden rounded-[2.25rem] p-7 sm:p-9 lg:p-12">
+    <section className="w-full">
+      <div className="glass-panel relative overflow-hidden rounded-[1.75rem] p-5 sm:rounded-[2rem] sm:p-8 lg:p-10">
         <div className="pointer-events-none absolute -right-14 top-6 h-32 w-32 rounded-full bg-accent/15 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-10 left-10 h-36 w-36 rounded-full bg-gold-soft blur-3xl" />
         <div className="pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(circle_at_top_left,black,transparent_55%)]">
@@ -21,54 +15,45 @@ export function HeroSection({ lang, copy }) {
             {copy.eyebrow}
           </p>
           <h1
-            className="display-font mt-5 max-w-3xl text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl"
+            className="display-font mt-5 max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-5xl"
           >
-            {start}
-            {hasAccentSplit ? (
-              <>
-                {" "}
-                <span className="serif-accent text-accent-strong">{accent}</span>{" "}
-                {end}
-              </>
-            ) : null}
+            {copy.title}
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-8 text-muted sm:text-lg">
+          <p className="mt-5 max-w-2xl text-sm leading-7 text-muted sm:text-lg sm:leading-8">
             {copy.description}
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
-              href="#zodiac-grid"
-              className="button-primary focus-ring px-7 py-3 text-sm"
+              href={`/${lang}/horoscopes`}
+              className="button-primary focus-ring px-7 py-3 text-sm sm:w-auto"
             >
               {copy.primaryCta}
             </Link>
             <Link
               href={`/${lang}/ai-horoscope`}
-              className="button-secondary focus-ring px-7 py-3 text-sm"
+              className="button-secondary focus-ring px-7 py-3 text-sm sm:w-auto"
             >
               {copy.secondaryCta}
             </Link>
           </div>
-        </div>
-      </div>
 
-      <div className="grid gap-4">
-        {copy.highlights.map((item, index) => (
-          <article
-            key={item.label}
-            className="glass-panel card-hover fade-up rounded-[1.75rem] p-6 sm:p-7"
-            data-delay={String(Math.min(index + 1, 4))}
-          >
-            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-accent">
-              {item.label}
-            </p>
-            <p className="display-font mt-3 text-2xl font-semibold text-foreground">
-              {item.value}
-            </p>
-            <p className="mt-3 text-sm leading-7 text-muted">{item.description}</p>
-          </article>
-        ))}
+          <div className="mt-8 grid gap-3 sm:grid-cols-3">
+            {copy.highlights.map((item) => (
+              <div
+                key={item.label}
+                className="rounded-[1rem] border border-line bg-surface-strong px-4 py-3"
+              >
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
+                  {item.label}
+                </p>
+                <p className="display-font mt-2 text-lg font-semibold text-foreground">
+                  {item.value}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

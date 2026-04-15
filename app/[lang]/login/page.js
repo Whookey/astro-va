@@ -13,7 +13,7 @@ const LoginForm = dynamic(
   {
     loading: () => (
       <div className="glass-panel rounded-[1.75rem] p-6 text-sm text-muted">
-        Loading login form...
+        Giriş hazırlanıyor...
       </div>
     ),
   },

@@ -1,49 +1,49 @@
 const trSite = {
   meta: {
-    title: "Astro-va Astro Merkezi",
+    title: "Astro-va | Günlük Burç Yorumları ve Kişisel Astroloji",
     description:
-      "Günlük burç yorumları, yapay zeka destekli kişisel yorumlar, eğlenceli viral araçlar ve hızlı SEO dostu iki dilli astroloji deneyimi.",
+      "Bugünün burç yorumunu oku, doğum bilgilerine göre kişisel AI yorumunu al ve eğlenceli astroloji araçlarını dene.",
   },
   navigation: {
     links: [
-      { href: "/ai-horoscope", label: "AI Burç" },
-      { href: "/premium", label: "Premium" },
+      { href: "/horoscopes", label: "Burçlar" },
+      { href: "/ai-horoscope", label: "AI" },
     ],
   },
   header: {
     brand: "Astro-va",
-    tagline: "Günlük astroloji, premium ritüeller ve viral araçlar",
+    tagline: "Günlük burç yorumları ve kişisel astroloji",
     languageLabel: "Dil",
     signedInAs: "Giriş yapılan hesap",
     logout: "Çıkış",
-    login: "Giriş / Kayıt",
+    login: "Google ile giriş",
   },
   home: {
     hero: {
-      eyebrow: "Günlük Burç Platformu",
-      title: "Kişisel ve premium hissettiren modern günlük burç deneyimi.",
+      eyebrow: "Bugünün enerjisi",
+      title: "Günlük burç yorumları, sade ve net.",
       description:
-        "12 burcun günlük yorumlarını Türkçe ve İngilizce okuyun, kişisel AI yorumunu deneyin ve paylaşılabilir eğlenceli araçlarla ziyaretçileri sitede tutun.",
-      primaryCta: "Bugünün burçlarını oku",
-      secondaryCta: "AI yorumu dene",
+        "Burcunu seçip kısa günlük yorumunu oku ya da doğum bilgilerinle sana özel AI yorumunu al.",
+      primaryCta: "Burçlar",
+      secondaryCta: "AI yorumu",
       highlights: [
         {
-          label: "Günlük",
-          value: "12 burç sayfası",
+          label: "Bugün",
+          value: "12 burç",
           description:
-            "Her burç için ayrı SEO dostu rota, metadata ve veri yoksa fallback durumu bulunur.",
+            "Burcunun aşk, kariyer, para ve günün sürprizi başlıklarını tek sayfada oku.",
         },
         {
-          label: "AI",
-          value: "Günlük 1 ücretsiz yorum",
+          label: "Kişisel",
+          value: "AI yorum",
           description:
-            "Kısa kişisel yorumlar cache ve limit kontrolü ile hızlı şekilde üretilir.",
+            "Doğum tarihin, saatin ve profil tercihlerinle daha sana yakın bir yorum al.",
         },
         {
-          label: "Etkileşim",
-          value: "Paylaşılabilir araçlar",
+          label: "Sade",
+          value: "Hızlı sayfalar",
           description:
-            "Giriş gerektirmeyen eğlenceli mini araçlar kullanıcının sitede kalma süresini artırır.",
+            "Aşk uyumu, şanslı sayı ve mesaj tahminini arkadaşlarınla paylaş.",
         },
       ],
     },
@@ -52,34 +52,46 @@ const trSite = {
         eyebrow: "Burçlar",
         title: "Burcunu seç ve bugünün enerjisini keşfet",
         description:
-          "Her sayfa dil bazlı ayrı içerik yapısına hazırlandı ve günlük veri yoksa fallback gösterebilir.",
+          "Kısa, okunması kolay ve gün içinde yanında taşıyabileceğin yorumlar.",
       },
       ai: {
-        eyebrow: "AI özelliği",
-        title: "Doğum tarihi ve saatiyle kişisel burç yorumu",
+        eyebrow: "Kişisel yorum",
+        title: "Doğum bilgilerinle sana özel günlük yorum",
         description:
-          "Ziyaretçiler günde bir kez ücretsiz kısa AI yorumu alabilir; cache ve upgrade akışı hazır durumda.",
-        cta: "AI burç sayfasını aç",
+          "Profilini tamamla; ilişki durumun, odak alanın ve istediğin yorum tonu hesaba katılsın.",
+        cta: "Kişisel yorumumu al",
       },
       tools: {
-        eyebrow: "Eğlenceli araçlar",
-        title: "Tıklamayı artıran viral deneyimler",
+        eyebrow: "Mini araçlar",
+        title: "Kısa, eğlenceli ve paylaşmalık sonuçlar",
         description:
-          "Hafif, hızlı ve paylaşılabilir sonuç üreten araçlar deneyimi eğlenceli tutar.",
+          "Bir isim yaz, sonucu gör, ister arkadaşlarınla paylaş ister sadece gülümseyip devam et.",
       },
       premium: {
-        eyebrow: "Gelir modeli",
-        title: "Yükseltmeye hazır premium katman",
+        eyebrow: "Premium",
+        title: "Daha derin yorumlar yakında",
         description:
-          "Kilitli kartlar, upgrade mesajları ve sade reklam alanları tasarıma zarar vermeden yerleştirildi.",
-        cta: "Premium önizlemeyi gör",
+          "Daha uzun günlük yorumlar, zamanlama notları ve ilişki içgörüleri için premium alan hazırlanıyor.",
+        cta: "Premium'u incele",
       },
     },
+  },
+  horoscopes: {
+    meta: {
+      title: "Günlük Burç Yorumları | Astro-va",
+      description:
+        "Burcunu seç ve bugünün aşk, kariyer, para ve sürpriz başlıklarındaki kısa yorumunu oku.",
+    },
+    eyebrow: "Burçlar",
+    title: "Burcunu seç",
+    description:
+      "Tüm günlük burç yorumları burada. Ana sayfa daha sade kalsın, yorumlara tek yerden ulaş.",
+    aiCta: "AI yorumunu al",
   },
   horoscope: {
     fallbackTitle: "Bugünün yorumu hazırlanıyor.",
     fallbackDescription:
-      "Bu burç için bugüne ait yeni yorum henüz yayınlanmadı. Aşk, kariyer, para ve sürpriz alanları için daha sonra tekrar kontrol edin.",
+      "Bu burç için bugüne ait yeni yorum henüz yayınlanmadı. Aşk, kariyer, para ve sürpriz başlıkları için biraz sonra tekrar kontrol edebilirsin.",
     backToHome: "Ana sayfaya dön",
     sections: {
       love: "Aşk",
@@ -88,52 +100,52 @@ const trSite = {
       surprise: "Sürpriz",
     },
     todayLabel: "Bugünün yorumu",
-    premiumTitle: "Premium enerji yorumu",
+    premiumTitle: "Daha derin bir yorum ister misin?",
     premiumDescription:
-      "Daha derin uyum notları, avantajlı zaman aralıkları ve uzatılmış kişisel tahminler premium alanda açılır.",
-    premiumCta: "Premium önizlemeyi gör",
+      "Ayrıntılı zamanlama, ilişki ve odak notları premium alanda seni bekliyor.",
+    premiumCta: "Premium'u incele",
   },
   ai: {
     meta: {
-      title: "AI Burç Yorumu | Astro-va",
+      title: "Kişisel AI Burç Yorumu | Astro-va",
       description:
-        "Doğum tarihin ve isteğe bağlı doğum saatin ile OpenAI destekli kısa bir kişisel burç yorumu al.",
+        "Doğum tarihin ve isteğe bağlı doğum saatinle sana özel kısa bir günlük burç yorumu al.",
     },
     eyebrow: "Kişisel yorum",
-    title: "AI günlük burç yorumunu al",
+    title: "Bugünkü kişisel yorumunu al",
     description:
-      "Doğum tarihi ve isteğe bağlı doğum saati girerek sana özel kısa ve etkileyici bir yorum oluştur.",
+      "Doğum bilgilerini gir; günün enerjisini, odak alanını ve küçük bir yön hissini tek paragrafta oku.",
     form: {
       birthDate: "Doğum tarihi",
       birthTime: "Doğum saati (isteğe bağlı)",
-      submit: "Burç yorumumu oluştur",
-      helper: "Ücretsiz kullanıcılar günde bir AI yorumu alabilir.",
+      submit: "Yorumumu oluştur",
+      helper: "Günde bir kez ücretsiz kişisel yorum alabilirsin.",
       loading: "Sana özel yorum hazırlanıyor...",
     },
     resultTitle: "Kişisel yorumun",
-    cachedBadge: "Cache kullanıldı",
+    cachedBadge: "Bugünkü yorum",
     loginPrompt:
-      "Kullanım geçmişini cihazlar arasında taşımak için e-posta ile giriş yap.",
-    limitTitle: "Ücretsiz limit doldu",
+      "Profilini kaydedip yorumlarını hesabına bağlamak için Google ile giriş yap.",
+    limitTitle: "Bugünkü ücretsiz hakkın doldu",
     limitDescription:
-      "Bugün için ücretsiz AI yorum hakkını kullandın. Daha fazla kişisel içerik için premium plana geçiş yap.",
-    upgradeCta: "Premium seçenekleri gör",
-    unavailableTitle: "AI ayarı gerekli",
+      "Bugün için ücretsiz kişisel yorum hakkını kullandın. Daha fazla yorum için premium seçenekleri inceleyebilirsin.",
+    upgradeCta: "Premium'u incele",
+    unavailableTitle: "Kişisel yorum şu an hazır değil",
     unavailableDescription:
-      "Üretim ortamında kişisel yorumlar için OpenAI API anahtarını eklemeniz gerekir.",
+      "Şu anda yorum oluşturulamıyor. Lütfen biraz sonra tekrar dene.",
   },
   login: {
     meta: {
       title: "Google ile Giriş | Astro-va",
       description:
-        "Google hesabınla giriş yaparak AI kullanımını, profilini ve premium yükseltmeye hazır kişisel deneyimini hesabına bağla.",
+        "Google hesabınla giriş yap, profilini kaydet ve kişisel burç yorumlarını hesabına bağla.",
     },
     eyebrow: "Basit erişim",
     title: "Google ile giriş yap",
     description:
       "Profilini kaydetmek ve kişisel AI yorumlarını hesabına bağlamak için Google hesabınla devam et.",
     googleSubmit: "Google ile devam et",
-    success: "Giriş yapıldı. AI kullanım geçmişin artık hesabına bağlanacak.",
+    success: "Giriş yapıldı. Kişisel yorumların artık hesabına bağlanacak.",
     alreadySignedIn: "Zaten giriş yaptın.",
   },
   tools: {
@@ -142,47 +154,47 @@ const trSite = {
         key: "texting",
         title: "Bugün sana kim yazacak?",
         description:
-          "Mesaj kutuna kimin düşme ihtimali olduğunu eğlenceli şekilde tahmin eden mini araç.",
+          "Bugün kimden mesaj gelebilir? İsmini yaz, eğlenceli tahmini gör.",
       },
       {
         key: "compatibility",
         title: "Aşk uyumu hesaplayıcı",
         description:
-          "İki ismi karşılaştır, dramatik bir yüzde ve eğlenceli bir sonuç elde et.",
+          "İki isim yaz, aranızdaki eğlenceli uyum yüzdesini öğren.",
       },
       {
         key: "lucky-number",
         title: "Şanslı sayı üretici",
         description:
-          "Gününe eşlik edecek şanslı sayıyı kısa bir kozmik not ile öğren.",
+          "Bugünün şanslı sayısını ve küçük kozmik notunu keşfet.",
       },
     ],
     share: {
       button: "Paylaşım linkini kopyala",
-      copied: "Paylaşım linki kopyalandı",
+      copied: "Link kopyalandı",
     },
     texting: {
       metaTitle: "Bugün Sana Kim Yazacak? | Astro-va",
       metaDescription:
-        "Bugün sana mesaj atma ihtimali en yüksek kişiyi eğlenceli biçimde tahmin eden viral araç.",
-      eyebrow: "Viral araç",
+        "Bugün sana mesaj atma ihtimali en yüksek kişiyi eğlenceli biçimde tahmin et.",
+      eyebrow: "Eğlenceli test",
       title: "Bugün sana kim yazacak?",
       description:
-        "İsmini gir, sonra paylaşabileceğin eğlenceli bir tahmin oluşturalım.",
+        "İsmini gir, bugünün mesaj enerjisini birlikte yoklayalım.",
       fields: {
         name: "İsmin",
       },
-      submit: "Sonucu göster",
-      resultTitle: "Bugünün mesaj çeken enerjisi",
+      submit: "Tahmini göster",
+      resultTitle: "Bugünün mesaj enerjisi",
     },
     compatibility: {
       metaTitle: "Aşk Uyumu Hesaplayıcı | Astro-va",
       metaDescription:
         "İki isim arasındaki eğlenceli aşk uyumu yüzdesini hesapla ve sonucu paylaş.",
-      eyebrow: "Viral araç",
+      eyebrow: "Aşk testi",
       title: "Aşk uyumu hesaplayıcı",
       description:
-        "İki ismi gir ve ilişki enerjisini yüzde ile birlikte gör.",
+        "İki isim gir, aranızdaki enerjiyi eğlenceli bir yüzdeyle gör.",
       fields: {
         firstName: "Birinci isim",
         secondName: "İkinci isim",
@@ -193,45 +205,45 @@ const trSite = {
     luckyNumber: {
       metaTitle: "Şanslı Sayı Üretici | Astro-va",
       metaDescription:
-        "Günlük şanslı sayını ve kısa bir yorumunu elde et.",
-      eyebrow: "Viral araç",
+        "Günlük şanslı sayını ve kısa kozmik notunu öğren.",
+      eyebrow: "Günün sayısı",
       title: "Şanslı sayı üretici",
       description:
-        "İsmini gir ve bugünün şanslı sayısını kısa bir kozmik notla öğren.",
+        "İsmini gir ve bugünün şanslı sayısını kısa bir notla keşfet.",
       fields: {
         name: "İsmin",
       },
-      submit: "Şanslı sayıyı üret",
+      submit: "Şanslı sayımı göster",
       resultTitle: "Şanslı sonucun",
     },
   },
   premium: {
     meta: {
-      title: "Premium Önizleme | Astro-va",
+      title: "Astro-va Premium | Yakında",
       description:
-        "Kilitli premium astroloji alanını, uzatılmış yorumları ve derin uyum içeriğini gör.",
+        "Daha uzun günlük yorumlar, kişisel ritüeller ve ilişki içgörüleri için Astro-va Premium'u keşfet.",
     },
     eyebrow: "Premium",
-    title: "Yükseltme odaklı premium astroloji alanı",
+    title: "Daha derin ve kişisel astroloji deneyimi",
     description:
-      "Bu bölüm, kilitli içeriklerin, derin yorumların ve premium üyelik mesajlarının üründe nasıl görüneceğini gösterir.",
-    lockedTitle: "Kilitli premium içerik",
+      "Premium ile günlük yorumunu daha ayrıntılı okuyabilir, uygun zaman aralıklarını görebilir ve kişisel ritüellerle gününü planlayabilirsin.",
+    lockedTitle: "Premium yakında açılıyor",
     lockedDescription:
-      "Premium üyeler daha uzun günlük yorumlar, ilişki notları ve kişisel ritüellere erişebilir.",
+      "Daha uzun yorumlar, ilişki notları ve sana özel ritüeller için hazırlık yapıyoruz.",
     bullets: [
-      "Uzatılmış günlük burç yorumu",
-      "Öncelikli kişisel AI yorumları",
-      "Premium uyum ve ritüel içerikleri",
+      "Daha ayrıntılı günlük burç yorumu",
+      "Kişisel odak ve zamanlama notları",
+      "İlişki uyumu ve mini ritüeller",
     ],
-    cta: "Yükseltme yakında",
+    cta: "Yakında",
   },
   ads: {
-    label: "AdSense alanı",
-    description: "Sade ve dikkat dağıtmayan reklam yerleştirmeleri için ayrılan alan.",
+    label: "Kısa mola",
+    description: "Burç yorumuna devam etmeden önce küçük bir nefes alanı.",
   },
   footer: {
-    note: "SEO, hızlı açılış ve premium his için optimize edildi.",
-    stack: "Next.js 16 | Prisma ORM | OpenAI API | PostgreSQL",
+    note: "Her gün kısa, net ve eğlenceli astroloji.",
+    stack: "Astro-va ile günün enerjisini yakala.",
   },
 };
 
