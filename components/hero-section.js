@@ -1,6 +1,12 @@
 import Link from "next/link";
 
 export function HeroSection({ lang, copy }) {
+  const highlightLinks = [
+    `/${lang}/horoscopes`,
+    `/${lang}/ai-horoscope`,
+    `/${lang}/horoscopes`,
+  ];
+
   return (
     <section className="w-full">
       <div className="glass-panel relative overflow-hidden rounded-[1.75rem] p-5 sm:rounded-[2rem] sm:p-8 lg:p-10">
@@ -39,18 +45,19 @@ export function HeroSection({ lang, copy }) {
           </div>
 
           <div className="mt-8 grid gap-3 sm:grid-cols-3">
-            {copy.highlights.map((item) => (
-              <div
+            {copy.highlights.map((item, index) => (
+              <Link
                 key={item.label}
-                className="rounded-[1rem] border border-line bg-surface-strong px-4 py-3"
+                href={highlightLinks[index] || `/${lang}`}
+                className="focus-ring group rounded-[1rem] border border-line bg-surface-strong px-4 py-3 transition hover:-translate-y-0.5 hover:border-accent/40 hover:bg-surface"
               >
                 <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
                   {item.label}
                 </p>
-                <p className="display-font mt-2 text-lg font-semibold text-foreground">
+                <p className="display-font mt-2 text-lg font-semibold text-foreground transition group-hover:text-accent">
                   {item.value}
                 </p>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
