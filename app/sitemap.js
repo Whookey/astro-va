@@ -1,0 +1,49 @@
+import { locales } from "@/lib/i18n";
+import { toolDefinitions } from "@/lib/tools";
+import { zodiacSigns } from "@/lib/zodiac";
+
+const baseUrl =
+  process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") || "http://localhost:3000";
+
+export default function sitemap() {
+  const sharedLocalizedPages = ["ai-horoscope", "login", "premium"];
+  const entries = [];
+
+  for (const locale of locales) {
+    entries.push({
+      url: `${baseUrl}/${locale}`,
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 1,
+    });
+
+    for (const page of sharedLocalizedPages) {
+      entries.push({
+        url: `${baseUrl}/${locale}/${page}`,
+        lastModified: new Date(),
+        changeFrequency: "weekly",
+        priority: 0.8,
+      });
+    }
+
+    for (const zodiac of zodiacSigns) {
+      entries.push({
+        url: `${baseUrl}/${locale}/${zodiac.slugs[locale]}`,
+        lastModified: new Date(),
+        changeFrequency: "daily",
+        priority: 0.9,
+      });
+    }
+
+    for (const tool of toolDefinitions) {
+      entries.push({
+        url: `${baseUrl}/${locale}/tools/${tool.slugs[locale]}`,
+        lastModified: new Date(),
+        changeFrequency: "weekly",
+        priority: 0.7,
+      });
+    }
+  }
+
+  return entries;
+}
