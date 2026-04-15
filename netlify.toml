@@ -1,0 +1,5 @@
+[[redirects]]
+from = "/"
+to = "/tr"
+status = 302
+force = true
