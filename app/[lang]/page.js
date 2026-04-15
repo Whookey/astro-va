@@ -1,4 +1,5 @@
 import { EmailSignup } from "@/components/email-signup";
+import { AdSlot } from "@/components/ad-slot";
 import { HeroSection } from "@/components/hero-section";
 import { HomeZodiacGrid } from "@/components/home-zodiac-grid";
 import { JsonLd } from "@/components/json-ld";
@@ -8,7 +9,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ToolsShowcase } from "@/components/tools-showcase";
 import { getDictionary } from "@/lib/i18n";
-import { buildWebsiteJsonLd } from "@/lib/seo";
+import { buildOrganizationJsonLd, buildWebsiteJsonLd } from "@/lib/seo";
 
 export default async function LocalizedHomePage({ params }) {
   const { lang } = await params;
@@ -17,11 +18,14 @@ export default async function LocalizedHomePage({ params }) {
   return (
     <div className="page-shell min-h-screen">
       <JsonLd
-        data={buildWebsiteJsonLd({
-          locale: lang,
-          title: copy.meta.title,
-          description: copy.meta.description,
-        })}
+        data={[
+          buildOrganizationJsonLd(),
+          buildWebsiteJsonLd({
+            locale: lang,
+            title: copy.meta.title,
+            description: copy.meta.description,
+          }),
+        ]}
       />
       <div className="mx-auto flex min-h-screen w-full max-w-7xl flex-col px-4 py-4 sm:px-6 lg:px-8">
         <SiteHeader lang={lang} copy={copy.header} navigation={copy.navigation} />
@@ -36,6 +40,9 @@ export default async function LocalizedHomePage({ params }) {
             copy={copy.home.sections.tools}
             items={copy.tools.overview}
           />
+          <div className="scroll-reveal mt-8">
+            <AdSlot copy={copy.ads} placement="home-between-tools-and-guide" />
+          </div>
           <PremiumPreview
             lang={lang}
             sectionCopy={copy.home.sections.premium}

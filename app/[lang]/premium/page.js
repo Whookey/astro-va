@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 
 import { AdSlot } from "@/components/ad-slot";
 import { SiteFooter } from "@/components/site-footer";
@@ -36,9 +36,9 @@ export default async function PremiumPage({ params }) {
   const timing =
     lang === "tr"
       ? [
-          ["Sabah", "En net iÅŸi seÃ§ ve gÃ¼nÃ¼n geri kalanÄ± iÃ§in Ã§Ä±tayÄ± sadeleÅŸtir."],
-          ["Ã–ÄŸleden sonra", "Ä°letiÅŸim trafiÄŸini toparla; yarÄ±m kalan tek konuÅŸmayÄ± kapat."],
-          ["AkÅŸam", "Bedenini ve zihnini sakinleÅŸtiren kÃ¼Ã§Ã¼k bir ritÃ¼ele alan aÃ§."],
+          ["Sabah", "En net işi seç ve günün geri kalanı için çıtayı sadeleştir."],
+          ["Öğleden sonra", "İletişim trafiğini toparla; yarım kalan tek konuşmayı kapat."],
+          ["Akşam", "Bedenini ve zihnini sakinleştiren küçük bir ritüele alan aç."],
         ]
       : [
           ["Morning", "Choose the clearest task and simplify the standard for the rest of the day."],
@@ -52,7 +52,7 @@ export default async function PremiumPage({ params }) {
         <SiteHeader lang={lang} copy={copy.header} navigation={copy.navigation} />
         <main id="main-content" className="flex-1 py-6 sm:py-10">
           <section className="grid gap-4 lg:grid-cols-[1.05fr_0.95fr]">
-            <article className="glass-panel card-hover p-6 sm:p-8 lg:p-10">
+            <article className="glass-panel reveal card-hover p-6 sm:p-8 lg:p-10">
               <p className="eyebrow">{copy.premium.eyebrow}</p>
               <h1 className="display-font mt-4 text-4xl font-semibold text-foreground sm:text-5xl">
                 {copy.premium.title}
@@ -73,22 +73,24 @@ export default async function PremiumPage({ params }) {
               <Link prefetch={false}
                 href={`/${lang}/ai-horoscope`}
                 className="button-primary focus-ring mt-6 inline-flex px-6 py-3 text-sm"
+                data-analytics-event="deep_guide_personal_reading"
+                data-analytics-label={lang}
               >
-                {lang === "tr" ? "KiÅŸisel yorum oluÅŸtur" : "Create a personal reading"}
+                {lang === "tr" ? "Kişisel yorum oluştur" : "Create a personal reading"}
               </Link>
             </article>
 
             <div className="grid content-start gap-4">
-              <AdSlot copy={copy.ads} />
-              <GuideBlock title={lang === "tr" ? "GÃ¼nÃ¼n ritÃ¼eli" : "Daily ritual"}>
+              <AdSlot copy={copy.ads} placement="deep-guide-sidebar" />
+              <GuideBlock title={lang === "tr" ? "Günün ritüeli" : "Daily ritual"}>
                 {lang === "tr"
-                  ? "ÃœÃ§ dakika ayÄ±r: omuzlarÄ±nÄ± gevÅŸet, bir niyet cÃ¼mlesi yaz ve bugÃ¼n enerjini en Ã§ok daÄŸÄ±tan tek ÅŸeyi azalt."
+                  ? "Üç dakika ayır: omuzlarını gevşet, bir niyet cümlesi yaz ve bugün enerjini en çok dağıtan tek şeyi azalt."
                   : "Take three minutes: relax your shoulders, write one intention, and reduce the one thing that scatters your energy most today."}
               </GuideBlock>
             </div>
           </section>
 
-          <section className="mt-8 grid gap-4 md:grid-cols-3">
+          <section className="scroll-reveal mt-8 grid gap-4 md:grid-cols-3">
             {timing.map(([label, text]) => (
               <article key={label} className="glass-panel p-5">
                 <p className="eyebrow text-gold">{label}</p>
@@ -97,15 +99,15 @@ export default async function PremiumPage({ params }) {
             ))}
           </section>
 
-          <div className="mt-8 grid gap-4 lg:grid-cols-2">
-            <GuideBlock title={lang === "tr" ? "Ä°liÅŸki yansÄ±masÄ±" : "Relationship reflection"}>
+          <div className="scroll-reveal mt-8 grid gap-4 lg:grid-cols-2">
+            <GuideBlock title={lang === "tr" ? "İlişki yansıması" : "Relationship reflection"}>
               {lang === "tr"
-                ? "Bir iliÅŸkide gerilim varsa Ã¶nce kanÄ±tÄ±, sonra hikayeyi ayÄ±r. GerÃ§ekten ne oldu, sen buna hangi anlamÄ± verdin ve hangi nazik soru konuÅŸmayÄ± aÃ§ar?"
+                ? "Bir ilişkide gerilim varsa önce kanıtı, sonra hikayeyi ayır. Gerçekten ne oldu, sen buna hangi anlamı verdin ve hangi nazik soru konuşmayı açar?"
                 : "If there is tension in a relationship, separate the evidence from the story. What actually happened, what meaning did you attach to it, and what gentle question opens the conversation?"}
             </GuideBlock>
-            <GuideBlock title={lang === "tr" ? "Dikkat pusulasÄ±" : "Attention compass"}>
+            <GuideBlock title={lang === "tr" ? "Dikkat pusulası" : "Attention compass"}>
               {lang === "tr"
-                ? "BugÃ¼n her ÅŸeyi Ã§Ã¶zmek yerine tek bir alanÄ± temizle: mesaj kutusu, masa, bÃ¼tÃ§e notu veya duygusal bir cÃ¼mle. Netlik kÃ¼Ã§Ã¼k yerden bÃ¼yÃ¼r."
+                ? "Bugün her şeyi çözmek yerine tek bir alanı temizle: mesaj kutusu, masa, bütçe notu veya duygusal bir cümle. Netlik küçük yerden büyür."
                 : "Instead of solving everything today, clean one area: inbox, desk, budget note, or one emotional sentence. Clarity grows from the small place."}
             </GuideBlock>
           </div>

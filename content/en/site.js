@@ -90,13 +90,15 @@ const enSite = {
   horoscope: {
     fallbackTitle: "Today's reading",
     fallbackDescription:
-      "Today's guidance is available in the sections below, with practical notes for love, career, money, and energy.",
+      "Today's guidance is available in the sections below, with practical notes for overview, love, career, money, wellness, and luck.",
     backToHome: "Back to homepage",
     sections: {
+      overview: "Overview",
       love: "Love",
       career: "Career",
       money: "Money",
-      surprise: "Energy",
+      wellness: "Wellness",
+      surprise: "Luck",
     },
     todayLabel: "Today's horoscope",
     premiumTitle: "Want to go deeper?",
@@ -108,6 +110,7 @@ const enSite = {
     growthHeading: "Growth edges",
     compatibilityHeading: "Compatibility",
     dailyFocusHeading: "Today's focus",
+    relatedHeading: "Suggested next readings",
   },
   ai: {
     meta: {
@@ -242,15 +245,21 @@ const enSite = {
     cta: "Open the guide",
   },
   ads: {
-    label: "Reader note",
+    ariaLabel: "Reserved advertising space",
+    label: "Sponsor space",
     description:
-      "Astrology content is for entertainment and reflection. For health, legal, financial, or mental health decisions, use qualified professional support.",
+      "Reserved for a clearly labeled ad placement. Space is kept stable so reading does not shift when ads are enabled.",
   },
   footer: {
     note: "Clear daily astrology, useful zodiac profiles, and private browser-based tools.",
     stack: "Built static-first for fast, low-cost reading.",
     legalLabel: "Legal",
     languageLabel: "Language",
+    trust: [
+      "No account required",
+      "Optional analytics only after consent",
+      "Astrology is entertainment, not professional advice",
+    ],
   },
 };
 

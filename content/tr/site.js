@@ -90,13 +90,15 @@ const trSite = {
   horoscope: {
     fallbackTitle: "Bugünün yorumu",
     fallbackDescription:
-      "Bugünün aşk, kariyer, para ve enerji başlıkları aşağıdaki bölümlerde okunabilir.",
+      "Bugünün genel bakış, aşk, kariyer, para, iyi oluş ve şans başlıkları aşağıdaki bölümlerde okunabilir.",
     backToHome: "Ana sayfaya dön",
     sections: {
+      overview: "Genel bakış",
       love: "Aşk",
       career: "Kariyer",
       money: "Para",
-      surprise: "Enerji",
+      wellness: "İyi oluş",
+      surprise: "Şans",
     },
     todayLabel: "Bugünün yorumu",
     premiumTitle: "Daha derine inmek ister misin?",
@@ -108,6 +110,7 @@ const trSite = {
     growthHeading: "Gelişim alanları",
     compatibilityHeading: "Uyum",
     dailyFocusHeading: "Günün odağı",
+    relatedHeading: "Sıradaki önerilen okumalar",
   },
   ai: {
     meta: {
@@ -242,15 +245,21 @@ const trSite = {
     cta: "Rehberi aç",
   },
   ads: {
-    label: "Okur notu",
+    ariaLabel: "Ayrılmış reklam alanı",
+    label: "Sponsor alanı",
     description:
-      "Astroloji içerikleri eğlence ve yansıma amaçlıdır. Sağlık, hukuk, finans veya ruh sağlığı kararlarında yetkin profesyonel destek alın.",
+      "Açıkça işaretlenecek reklam yerleşimi için ayrılmış alan. Reklam etkinleştiğinde okuma düzeni kaymasın diye boşluk korunur.",
   },
   footer: {
     note: "Net günlük astroloji, kullanışlı burç profilleri ve tarayıcıda çalışan kişisel araçlar.",
     stack: "Hızlı ve düşük maliyetli okuma için statik öncelikli geliştirildi.",
     legalLabel: "Yasal",
     languageLabel: "Dil",
+    trust: [
+      "Hesap gerekmez",
+      "İsteğe bağlı analiz yalnızca onaydan sonra",
+      "Astroloji eğlencedir, profesyonel tavsiye değildir",
+    ],
   },
 };
 

@@ -13,6 +13,7 @@ export default function sitemap() {
     "premium",
     "about",
     "privacy",
+    "cookies",
     "terms",
     "disclaimer",
     "contact",

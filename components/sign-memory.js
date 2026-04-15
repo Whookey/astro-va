@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -24,15 +24,15 @@ function getYesterdayKey() {
 function getCopy(lang) {
   if (lang === "tr") {
     return {
-      title: "Burcunu hatÄ±rlayalÄ±m",
+      title: "Burcunu hatırlayalım",
       description:
-        "Bir kez seÃ§, sonraki ziyaretinde gÃ¼nlÃ¼k yorumuna daha hÄ±zlÄ± dÃ¶n.",
+        "Bir kez seç, sonraki ziyaretinde günlük yorumuna daha hızlı dön.",
       label: "Burcum",
       save: "Kaydet",
       saved: "Kaydedildi",
       read: "Yorumuma git",
       streak: "ziyaret serisi",
-      empty: "Burcunu seÃ§",
+      empty: "Burcunu seç",
     };
   }
 

@@ -1,14 +1,14 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 
 export function SiteFooter({ lang, copy }) {
   const mainLinks =
     lang === "tr"
       ? [
           ["Ana sayfa", `/${lang}`],
-          ["BurÃ§lar", `/${lang}/horoscopes`],
-          ["KiÅŸisel yorum", `/${lang}/ai-horoscope`],
+          ["Burçlar", `/${lang}/horoscopes`],
+          ["Kişisel yorum", `/${lang}/ai-horoscope`],
           ["Derin rehber", `/${lang}/premium`],
-          ["Ä°letiÅŸim", `/${lang}/contact`],
+          ["İletişim", `/${lang}/contact`],
         ]
       : [
           ["Home", `/${lang}`],
@@ -21,11 +21,13 @@ export function SiteFooter({ lang, copy }) {
     lang === "tr"
       ? [
           ["Gizlilik", `/${lang}/privacy`],
-          ["KullanÄ±m ÅŸartlarÄ±", `/${lang}/terms`],
+          ["Çerezler", `/${lang}/cookies`],
+          ["Kullanım şartları", `/${lang}/terms`],
           ["Sorumluluk reddi", `/${lang}/disclaimer`],
         ]
       : [
           ["Privacy", `/${lang}/privacy`],
+          ["Cookies", `/${lang}/cookies`],
           ["Terms", `/${lang}/terms`],
           ["Disclaimer", `/${lang}/disclaimer`],
         ];
@@ -37,12 +39,21 @@ export function SiteFooter({ lang, copy }) {
           <p className="font-semibold text-foreground">{copy.note}</p>
           <p className="mt-2">{copy.stack}</p>
           <p className="mt-4 text-xs">
-            Â© {new Date().getFullYear()} Astro-va. {lang === "tr" ? "TÃ¼m haklarÄ± saklÄ±dÄ±r." : "All rights reserved."}
+            © {new Date().getFullYear()} Astro-va. {lang === "tr" ? "Tüm hakları saklıdır." : "All rights reserved."}
           </p>
+          {copy.trust?.length ? (
+            <div className="mt-4 grid gap-2">
+              {copy.trust.map((item) => (
+                <p key={item} className="text-xs leading-5 text-muted">
+                  {item}
+                </p>
+              ))}
+            </div>
+          ) : null}
         </div>
 
         <div className="grid gap-4 sm:grid-cols-3">
-          <nav className="grid gap-2" aria-label={lang === "tr" ? "Alt menÃ¼" : "Footer"}>
+          <nav className="grid gap-2" aria-label={lang === "tr" ? "Alt menü" : "Footer"}>
             {mainLinks.map(([label, href]) => (
               <Link prefetch={false}
                 key={href}
@@ -66,7 +77,7 @@ export function SiteFooter({ lang, copy }) {
           </nav>
           <nav className="grid content-start gap-2" aria-label={copy.languageLabel}>
             <Link prefetch={false} href="/tr" hrefLang="tr" className="focus-ring inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-foreground transition hover:bg-surface-strong">
-              TÃ¼rkÃ§e
+              Türkçe
             </Link>
             <Link prefetch={false} href="/en" hrefLang="en" className="focus-ring inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-foreground transition hover:bg-surface-strong">
               English

@@ -8,6 +8,7 @@ Astro-va is a static-first bilingual astrology and horoscope site for:
 - Browser-based personal horoscope generation with no account, database, or API runtime
 - Netlify Forms contact and newsletter submissions
 - Technical SEO with sitemap, robots, canonical, hreflang, Open Graph, Twitter cards, and JSON-LD
+- Optional consent-gated Google Analytics and Search Console verification via environment variables
 
 ## Stack
 
@@ -39,6 +40,8 @@ Astro-va is a static-first bilingual astrology and horoscope site for:
 /tr/contact
 /en/privacy
 /tr/privacy
+/en/cookies
+/tr/cookies
 /en/terms
 /tr/terms
 /en/disclaimer
@@ -54,6 +57,8 @@ Only public site metadata is required for normal static builds:
 ```env
 NEXT_PUBLIC_APP_URL="https://astro-va.com"
 APP_TIME_ZONE="Europe/Istanbul"
+NEXT_PUBLIC_GA_MEASUREMENT_ID=""
+NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=""
 ```
 
 ## Commands
@@ -76,7 +81,10 @@ PowerShell may block `npm.ps1` on some Windows machines, so `npm.cmd` is the saf
 - Root redirect: `/` to `/tr`
 - Legacy redirects away from removed login/profile routes
 - Long-lived cache headers for `_next/static/*` and `/images/*`
+- Short-lived cache headers for `sitemap.xml` and `robots.txt`
 - Basic security headers
+
+Analytics is optional and consent-gated. If `NEXT_PUBLIC_GA_MEASUREMENT_ID` is empty, no analytics banner or Google script is rendered.
 
 Netlify Forms are used for:
 

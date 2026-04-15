@@ -118,7 +118,7 @@ export default async function ToolPage({ params }) {
             </article>
 
             <div className="grid content-start gap-4">
-              <AdSlot copy={copy.ads} />
+              <AdSlot copy={copy.ads} placement={`tool-${toolDefinition.key}-sidebar`} />
               <article className="glass-panel p-6">
                 <h2 className="display-font text-2xl font-semibold text-foreground">
                   {lang === "tr" ? "Hafif tut" : "Keep it light"}

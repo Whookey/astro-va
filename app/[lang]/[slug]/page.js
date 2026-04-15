@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { AdSlot } from "@/components/ad-slot";
@@ -19,9 +19,9 @@ import {
 } from "@/lib/seo";
 import {
   getLocalizedZodiacPath,
-  getZodiacByKey,
   getZodiacBySlug,
   getZodiacStaticParams,
+  zodiacSigns,
 } from "@/lib/zodiac";
 
 export const dynamicParams = false;
@@ -45,13 +45,13 @@ export async function generateMetadata({ params }) {
 
   const title =
     lang === "tr"
-      ? `${zodiac.names.tr} GÃ¼nlÃ¼k BurÃ§ Yorumu | Astro-va`
+      ? `${zodiac.names.tr} Günlük Burç Yorumu | Astro-va`
       : `${zodiac.names.en} Daily Horoscope | Astro-va`;
 
   const description =
     lang === "tr"
-      ? `${zodiac.names.tr} burcu iÃ§in bugÃ¼nÃ¼n aÅŸk, kariyer, para ve enerji yorumunu; element, gezegen ve uyum notlarÄ±yla oku.`
-      : `Read today's love, career, money, and energy horoscope for ${zodiac.names.en}, with element, planet, and compatibility notes.`;
+      ? `${zodiac.names.tr} burcu için bugünün aşk, kariyer, para, iyi oluş ve şans yorumunu; element ve uyum notlarıyla oku.`
+      : `Read today's love, career, money, wellness, and luck horoscope for ${zodiac.names.en}, with element and compatibility notes.`;
 
   return buildLocaleMetadata({
     locale: lang,
@@ -71,11 +71,31 @@ function ProfileList({ title, items }) {
       <h3 className="display-font text-lg font-semibold text-foreground">{title}</h3>
       <ul className="mt-3 grid gap-2 text-sm leading-6 text-muted">
         {items.map((item) => (
-          <li key={item}>â€¢ {item}</li>
+          <li key={item}>• {item}</li>
         ))}
       </ul>
     </div>
   );
+}
+
+function getRelatedSigns(currentKey) {
+  const currentIndex = zodiacSigns.findIndex((sign) => sign.key === currentKey);
+
+  if (currentIndex < 0) {
+    return zodiacSigns.slice(0, 3);
+  }
+
+  const previous = zodiacSigns[(currentIndex - 1 + zodiacSigns.length) % zodiacSigns.length];
+  const next = zodiacSigns[(currentIndex + 1) % zodiacSigns.length];
+  const sameElement = zodiacSigns.find(
+    (sign) =>
+      sign.key !== currentKey &&
+      sign.key !== previous.key &&
+      sign.key !== next.key &&
+      sign.element.en === zodiacSigns[currentIndex].element.en,
+  );
+
+  return [previous, next, sameElement].filter(Boolean);
 }
 
 export default async function HoroscopePage({ params }) {
@@ -100,12 +120,13 @@ export default async function HoroscopePage({ params }) {
   const pageUrl = `${getBaseUrl()}/${lang}/${slug}`;
   const pageTitle =
     lang === "tr"
-      ? `${zodiac.names.tr} GÃ¼nlÃ¼k BurÃ§ Yorumu`
+      ? `${zodiac.names.tr} Günlük Burç Yorumu`
       : `${zodiac.names.en} Daily Horoscope`;
   const pageDescription =
     lang === "tr"
-      ? `${zodiac.names.tr} burcu iÃ§in bugÃ¼nÃ¼n aÅŸk, kariyer, para ve enerji yorumlarÄ±.`
-      : `Today's love, career, money, and energy horoscope for ${zodiac.names.en}.`;
+      ? `${zodiac.names.tr} burcu için bugünün aşk, kariyer, para, iyi oluş ve şans yorumları.`
+      : `Today's love, career, money, wellness, and luck horoscope for ${zodiac.names.en}.`;
+  const relatedSigns = getRelatedSigns(zodiac.key);
 
   return (
     <div className="page-shell min-h-screen">
@@ -117,7 +138,7 @@ export default async function HoroscopePage({ params }) {
               url: `${getBaseUrl()}/${lang}`,
             },
             {
-              name: lang === "tr" ? "BurÃ§lar" : "Horoscopes",
+              name: lang === "tr" ? "Burçlar" : "Horoscopes",
               url: `${getBaseUrl()}/${lang}/horoscopes`,
             },
             {
@@ -139,7 +160,7 @@ export default async function HoroscopePage({ params }) {
         <SiteHeader lang={lang} copy={copy.header} navigation={copy.navigation} />
         <main id="main-content" className="flex-1 py-6 sm:py-10">
           <section className="grid gap-4 lg:grid-cols-[1.18fr_0.82fr]">
-            <article className="glass-panel card-hover p-6 sm:p-8 lg:p-10">
+            <article className="glass-panel reveal card-hover p-6 sm:p-8 lg:p-10">
               <div className="flex flex-wrap items-center gap-3">
                 <span className="rounded-lg bg-accent-soft px-3 py-1 text-xs font-semibold uppercase text-accent-strong">
                   {copy.horoscope.todayLabel}
@@ -150,7 +171,7 @@ export default async function HoroscopePage({ params }) {
                 {pageTitle}
               </h1>
               <p className="mt-3 text-sm leading-7 text-muted sm:text-base">
-                {zodiac.dateRange[lang]} Â· {zodiac.element[lang]} Â· {zodiac.rulingPlanet[lang]}
+                {zodiac.dateRange[lang]} · {zodiac.element[lang]} · {zodiac.rulingPlanet[lang]}
               </p>
               <p className="mt-5 max-w-3xl text-base leading-8 text-muted">
                 {zodiac.profile[lang]}
@@ -159,14 +180,16 @@ export default async function HoroscopePage({ params }) {
                 <Link prefetch={false}
                   href={`/${lang}/ai-horoscope`}
                   className="button-primary focus-ring px-6 py-3 text-sm"
+                  data-analytics-event="daily_personal_reading"
+                  data-analytics-label={zodiac.key}
                 >
-                  {lang === "tr" ? "KiÅŸisel yorum oluÅŸtur" : "Create personal reading"}
+                  {lang === "tr" ? "Kişisel yorum oluştur" : "Create personal reading"}
                 </Link>
                 <Link prefetch={false}
                   href={`/${lang}/horoscopes`}
                   className="button-secondary focus-ring px-6 py-3 text-sm"
                 >
-                  {lang === "tr" ? "TÃ¼m burÃ§lar" : "All signs"}
+                  {lang === "tr" ? "Tüm burçlar" : "All signs"}
                 </Link>
               </div>
             </article>
@@ -183,11 +206,11 @@ export default async function HoroscopePage({ params }) {
             />
           </div>
 
-          <section className="mt-8 glass-panel p-6 sm:p-8">
+          <section className="scroll-reveal mt-8 glass-panel p-6 sm:p-8">
             <p className="eyebrow">{copy.horoscope.profileHeading}</p>
             <h2 className="display-font mt-3 text-2xl font-semibold text-foreground sm:text-3xl">
               {lang === "tr"
-                ? `${zodiac.names.tr} burcunu daha yakÄ±ndan oku`
+                ? `${zodiac.names.tr} burcunu daha yakından oku`
                 : `Understand ${zodiac.names.en} more deeply`}
             </h2>
             <div className="meta-grid mt-6">
@@ -205,7 +228,7 @@ export default async function HoroscopePage({ params }) {
               </div>
               <div className="meta-item">
                 <p className="text-xs font-semibold uppercase text-muted">
-                  {lang === "tr" ? "YÃ¶netici gezegen" : "Ruling planet"}
+                  {lang === "tr" ? "Yönetici gezegen" : "Ruling planet"}
                 </p>
                 <p className="mt-2 text-lg font-semibold text-foreground">{zodiac.rulingPlanet[lang]}</p>
               </div>
@@ -223,21 +246,19 @@ export default async function HoroscopePage({ params }) {
           </section>
 
           <div className="mt-8 grid gap-4 lg:grid-cols-[0.95fr_1.05fr]">
-            <AdSlot copy={copy.ads} />
+            <AdSlot copy={copy.ads} placement={`${zodiac.key}-daily-inline`} />
             <article className="glass-panel card-hover p-6 sm:p-8">
               <h2 className="display-font text-2xl font-semibold text-foreground sm:text-3xl">
-                {lang === "tr" ? "DiÄŸer burÃ§lara da bak" : "Explore more zodiac pages"}
+                {copy.horoscope.relatedHeading}
               </h2>
               <div className="mt-5 flex flex-wrap gap-2">
-                {["aries", "leo", "scorpio", "aquarius"]
-                  .filter((key) => key !== zodiac.key)
-                  .map((key) => (
+                {relatedSigns.map((sign) => (
                     <Link prefetch={false}
-                      key={key}
-                      href={getLocalizedZodiacPath(lang, key)}
+                      key={sign.key}
+                      href={getLocalizedZodiacPath(lang, sign.key)}
                       className="focus-ring inline-flex min-h-11 items-center rounded-lg border border-line bg-surface-strong px-4 py-2 text-sm font-medium text-foreground transition hover:bg-surface"
                     >
-                      {getZodiacByKey(key)?.names[lang]}
+                      {sign.names[lang]}
                     </Link>
                   ))}
               </div>

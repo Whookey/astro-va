@@ -161,6 +161,8 @@ export function ContactForm({ lang }) {
         type="submit"
         disabled={status === "loading"}
         className="button-primary focus-ring px-6 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+        data-analytics-event="contact_submit"
+        data-analytics-label={form.topic}
       >
         {status === "loading" ? copy.sending : copy.submit}
       </button>

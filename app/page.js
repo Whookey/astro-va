@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 
 export default function RootPage() {
   return (
@@ -13,7 +13,7 @@ export default function RootPage() {
         </p>
         <div className="mt-8 grid gap-3 sm:grid-cols-2">
           <Link prefetch={false} href="/tr" className="button-primary focus-ring px-6 py-3 text-sm">
-            TÃ¼rkÃ§e
+            Türkçe
           </Link>
           <Link prefetch={false} href="/en" className="button-secondary focus-ring px-6 py-3 text-sm">
             English

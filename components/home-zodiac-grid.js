@@ -4,7 +4,7 @@ import { getLocalizedZodiacPath, zodiacSigns } from "@/lib/zodiac";
 
 export function HomeZodiacGrid({ lang, copy }) {
   return (
-    <section id="zodiac-grid" className="mt-10 sm:mt-14">
+    <section id="zodiac-grid" className="scroll-reveal mt-10 sm:mt-14">
       <div className="mb-7 max-w-2xl">
         <p className="eyebrow">{copy.eyebrow}</p>
         <h2 className="display-font mt-3 text-2xl font-semibold text-foreground sm:text-3xl">

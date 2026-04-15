@@ -1,4 +1,6 @@
 import { Manrope, Space_Grotesk } from "next/font/google";
+import { Analytics } from "@/components/analytics";
+import { CookieConsent } from "@/components/cookie-consent";
 import { getBaseUrl, siteName } from "@/lib/seo";
 import "./globals.css";
 
@@ -42,6 +44,9 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+  const googleAnalyticsId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+  const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+
   return (
     <html
       lang="en"
@@ -49,15 +54,14 @@ export default function RootLayout({ children }) {
       className={`${manrope.variable} ${spaceGrotesk.variable} h-full scroll-smooth`}
     >
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "document.documentElement.lang=location.pathname.indexOf('/tr')===0?'tr':'en';",
-          }}
-        />
+        {googleSiteVerification ? (
+          <meta name="google-site-verification" content={googleSiteVerification} />
+        ) : null}
       </head>
       <body className="min-h-full bg-background text-foreground antialiased">
         {children}
+        <Analytics measurementId={googleAnalyticsId} />
+        <CookieConsent enabled={Boolean(googleAnalyticsId)} />
       </body>
     </html>
   );

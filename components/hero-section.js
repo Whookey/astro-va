@@ -11,7 +11,7 @@ export function HeroSection({ lang, copy }) {
   return (
     <section className="w-full">
       <div className="grid gap-5 lg:grid-cols-[1.04fr_0.96fr] lg:items-stretch">
-        <article className="glass-panel flex min-h-full flex-col justify-between p-5 sm:p-8 lg:p-10">
+        <article className="glass-panel reveal flex min-h-full flex-col justify-between p-5 sm:p-8 lg:p-10">
           <div>
             <p className="eyebrow">{copy.eyebrow}</p>
             <h1 className="display-font mt-5 max-w-3xl text-3xl font-semibold leading-tight text-foreground sm:text-5xl">
@@ -25,12 +25,16 @@ export function HeroSection({ lang, copy }) {
               <Link prefetch={false}
                 href={`/${lang}/horoscopes`}
                 className="button-primary focus-ring px-7 py-3 text-sm sm:w-auto"
+                data-analytics-event="hero_choose_sign"
+                data-analytics-label={copy.primaryCta}
               >
                 {copy.primaryCta}
               </Link>
               <Link prefetch={false}
                 href={`/${lang}/ai-horoscope`}
                 className="button-secondary focus-ring px-7 py-3 text-sm sm:w-auto"
+                data-analytics-event="hero_personal_reading"
+                data-analytics-label={copy.secondaryCta}
               >
                 {copy.secondaryCta}
               </Link>
@@ -54,7 +58,7 @@ export function HeroSection({ lang, copy }) {
           </div>
         </article>
 
-        <aside className="glass-panel overflow-hidden">
+        <aside className="glass-panel reveal reveal-delay-1 overflow-hidden">
           <Image
             src="/images/orion-star-field.jpg"
             alt={copy.imageAlt}

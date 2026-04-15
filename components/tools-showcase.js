@@ -1,10 +1,10 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 
 import { getLocalizedToolPath } from "@/lib/tools";
 
 export function ToolsShowcase({ lang, copy, items }) {
   return (
-    <section className="mt-8 sm:mt-12">
+    <section className="scroll-reveal mt-8 sm:mt-12">
       <div className="mb-6 max-w-2xl">
         <p className="eyebrow">{copy.eyebrow}</p>
         <h2 className="display-font mt-3 text-2xl font-semibold text-foreground sm:text-3xl">
@@ -21,17 +21,19 @@ export function ToolsShowcase({ lang, copy, items }) {
             key={item.key}
             href={getLocalizedToolPath(lang, item.key)}
             className="glass-panel card-hover block h-full p-5 sm:p-6"
+            data-analytics-event="tool_card_open"
+            data-analytics-label={item.key}
           >
             <div>
               <p className="eyebrow text-[11px] text-muted">
-                {lang === "tr" ? "AraÃ§" : "Tool"}
+                {lang === "tr" ? "Araç" : "Tool"}
               </p>
               <h3 className="display-font mt-4 text-xl font-semibold text-foreground">
                 {item.title}
               </h3>
               <p className="mt-3 text-sm leading-7 text-muted">{item.description}</p>
               <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-foreground/90">
-                {lang === "tr" ? "Sonucu gÃ¶r" : "View result"}
+                {lang === "tr" ? "Sonucu gör" : "View result"}
                 <span aria-hidden="true" className="text-muted">
                   {"->"}
                 </span>

@@ -79,7 +79,7 @@ export function EmailSignup({ lang }) {
   }
 
   return (
-    <section className="glass-panel p-5 sm:p-6">
+    <section className="scroll-reveal glass-panel p-5 sm:p-6">
       <div className="grid gap-5 lg:grid-cols-[1fr_0.9fr] lg:items-end">
         <div>
           <p className="eyebrow text-xs">{copy.eyebrow}</p>
@@ -122,6 +122,8 @@ export function EmailSignup({ lang }) {
             type="submit"
             disabled={status === "loading"}
             className="button-primary focus-ring px-6 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-70"
+            data-analytics-event="newsletter_submit"
+            data-analytics-label={lang}
           >
             {status === "loading" ? copy.sending : copy.submit}
           </button>
