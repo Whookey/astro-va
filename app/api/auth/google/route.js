@@ -3,10 +3,7 @@ import { randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 
 import { googleOAuthCookieName } from "@/lib/auth";
-
-function getBaseUrl(request) {
-  return request.nextUrl.origin;
-}
+import { getAppOrigin, getGoogleRedirectUri } from "@/lib/oauth";
 
 export async function GET(request) {
   const clientId = process.env.GOOGLE_CLIENT_ID;
@@ -15,14 +12,14 @@ export async function GET(request) {
 
   if (!clientId || !clientSecret) {
     return NextResponse.redirect(
-      new URL(`/${lang}/login?error=google_unavailable`, getBaseUrl(request)),
+      new URL(`/${lang}/login?error=google_unavailable`, getAppOrigin(request)),
       303,
     );
   }
 
   const nonce = randomBytes(16).toString("hex");
   const state = Buffer.from(JSON.stringify({ lang, nonce })).toString("base64url");
-  const redirectUri = `${getBaseUrl(request)}/api/auth/google/callback`;
+  const redirectUri = getGoogleRedirectUri(request);
   const authUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
 
   authUrl.searchParams.set("client_id", clientId);

@@ -5,10 +5,7 @@ import {
   googleOAuthCookieName,
   sessionCookieName,
 } from "@/lib/auth";
-
-function getBaseUrl(request) {
-  return request.nextUrl.origin;
-}
+import { getAppOrigin, getGoogleRedirectUri } from "@/lib/oauth";
 
 function decodeState(state) {
   try {
@@ -23,10 +20,11 @@ export async function GET(request) {
   const state = decodeState(request.nextUrl.searchParams.get("state") || "");
   const storedNonce = request.cookies.get(googleOAuthCookieName)?.value;
   const lang = state?.lang === "tr" ? "tr" : "en";
-  const redirectUrl = new URL(`/${lang}/profile`, getBaseUrl(request));
+  const appOrigin = getAppOrigin(request);
+  const redirectUrl = new URL(`/${lang}/profile`, appOrigin);
   const loginErrorUrl = new URL(
     `/${lang}/login?error=google_failed`,
-    getBaseUrl(request),
+    appOrigin,
   );
 
   if (!code || !state?.nonce || state.nonce !== storedNonce) {
@@ -44,7 +42,7 @@ export async function GET(request) {
         client_secret: process.env.GOOGLE_CLIENT_SECRET || "",
         code,
         grant_type: "authorization_code",
-        redirect_uri: `${getBaseUrl(request)}/api/auth/google/callback`,
+        redirect_uri: getGoogleRedirectUri(request),
       }),
     });
     const tokenData = await tokenResponse.json();
