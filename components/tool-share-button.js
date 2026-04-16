@@ -3,15 +3,16 @@
 import { useState } from "react";
 
 export function ToolShareButton({ copy }) {
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState("idle");
 
   async function handleCopy() {
     try {
       await navigator.clipboard.writeText(window.location.href);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
+      setStatus("copied");
+      window.setTimeout(() => setStatus("idle"), 1800);
     } catch {
-      setCopied(false);
+      setStatus("error");
+      window.setTimeout(() => setStatus("idle"), 1800);
     }
   }
 
@@ -20,8 +21,9 @@ export function ToolShareButton({ copy }) {
       type="button"
       onClick={handleCopy}
       className="button-secondary focus-ring px-5 py-2.5 text-sm"
+      aria-live="polite"
     >
-      {copied ? copy.copied : copy.button}
+      {status === "copied" ? copy.copied : status === "error" ? copy.error || copy.button : copy.button}
     </button>
   );
 }

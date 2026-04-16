@@ -1,4 +1,15 @@
 export function AdSlot({ copy, placement = "inline", className = "" }) {
+  const client = process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim();
+  const slot = process.env.NEXT_PUBLIC_ADSENSE_SLOT?.trim();
+  const adsEnabled =
+    process.env.NEXT_PUBLIC_ENABLE_AD_SLOTS === "true" &&
+    Boolean(client) &&
+    Boolean(slot);
+
+  if (!adsEnabled) {
+    return null;
+  }
+
   const slotId = `ad-${placement}`;
 
   return (
@@ -8,11 +19,15 @@ export function AdSlot({ copy, placement = "inline", className = "" }) {
       aria-label={copy.ariaLabel || copy.label}
       data-ad-placement={placement}
     >
-      {/* astro-va-ad-slot */}
-      <p className="eyebrow text-[11px] text-muted">
-        {copy.label}
-      </p>
-      <p className="mt-2 text-sm leading-7 text-muted">{copy.description}</p>
+      <p className="sr-only">{copy.label}</p>
+      <ins
+        className="adsbygoogle"
+        style={{ display: "block" }}
+        data-ad-client={client}
+        data-ad-slot={slot}
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      />
     </aside>
   );
 }

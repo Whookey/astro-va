@@ -6,6 +6,19 @@ import { useState } from "react";
 import { ToolShareButton } from "@/components/tool-share-button";
 import { getTextingResult, getTodayShareKey } from "@/lib/tool-results";
 
+const helperCopy = {
+  en: {
+    placeholder: "Name or nickname",
+    empty: "Enter a name to reveal a playful message prediction for today.",
+    error: "Enter at least two characters.",
+  },
+  tr: {
+    placeholder: "İsim veya takma ad",
+    empty: "Bugünün eğlenceli mesaj tahminini görmek için bir isim yaz.",
+    error: "En az iki karakter gir.",
+  },
+};
+
 export function TextingTool({ copy, shareCopy, language }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -13,6 +26,8 @@ export function TextingTool({ copy, shareCopy, language }) {
   const initialName = searchParams.get("name") || "";
   const initialDate = searchParams.get("d") || getTodayShareKey();
   const [name, setName] = useState(initialName);
+  const [error, setError] = useState("");
+  const helper = helperCopy[language] || helperCopy.en;
 
   const result = initialName
     ? getTextingResult(initialName, language, initialDate)
@@ -20,8 +35,16 @@ export function TextingTool({ copy, shareCopy, language }) {
 
   function handleSubmit(event) {
     event.preventDefault();
+    const trimmedName = name.trim();
+
+    if (trimmedName.length < 2) {
+      setError(helper.error);
+      return;
+    }
+
+    setError("");
     const params = new URLSearchParams(searchParams.toString());
-    params.set("name", name);
+    params.set("name", trimmedName);
     params.set("d", getTodayShareKey());
     router.replace(`${pathname}?${params.toString()}`, { scroll: false });
   }
@@ -34,8 +57,11 @@ export function TextingTool({ copy, shareCopy, language }) {
           <input
             type="text"
             required
+            minLength={2}
+            maxLength={40}
             value={name}
             onChange={(event) => setName(event.target.value)}
+            placeholder={helper.placeholder}
             className="input-field"
           />
         </label>
@@ -46,6 +72,12 @@ export function TextingTool({ copy, shareCopy, language }) {
           {copy.submit}
         </button>
       </form>
+
+      {error ? (
+        <p className="text-sm text-rose-200" role="alert">
+          {error}
+        </p>
+      ) : null}
 
       {result ? (
         <div className="rounded-lg border border-line bg-surface-strong p-5">
@@ -60,7 +92,11 @@ export function TextingTool({ copy, shareCopy, language }) {
           </p>
           <p className="mt-3 text-sm leading-7 text-muted">{result.description}</p>
         </div>
-      ) : null}
+      ) : (
+        <p className="rounded-lg border border-line bg-surface-strong px-4 py-3 text-sm leading-7 text-muted">
+          {helper.empty}
+        </p>
+      )}
     </div>
   );
 }

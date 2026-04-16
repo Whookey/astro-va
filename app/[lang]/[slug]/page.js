@@ -1,22 +1,26 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { AdSlot } from "@/components/ad-slot";
+import { DeepGuideCard } from "@/components/deep-guide-card";
 import { EmailSignup } from "@/components/email-signup";
 import { HoroscopeDisplay } from "@/components/horoscope-display";
 import { JsonLd } from "@/components/json-ld";
-import { PremiumLockedCard } from "@/components/premium-locked-card";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { formatDisplayDate } from "@/lib/date";
+import { editorialLastUpdated, getDailyReadingContent } from "@/lib/editorial";
 import { getTodaysHoroscope } from "@/lib/horoscopes";
 import { getDictionary, isSupportedLocale } from "@/lib/i18n";
+import { getDeepGuidePath } from "@/lib/routes";
 import {
   buildArticleJsonLd,
   buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
   buildLocaleMetadata,
+  buildWebPageJsonLd,
   getBaseUrl,
 } from "@/lib/seo";
+import { getLocalizedToolPath } from "@/lib/tools";
 import {
   getLocalizedZodiacPath,
   getZodiacBySlug,
@@ -25,6 +29,7 @@ import {
 } from "@/lib/zodiac";
 
 export const dynamicParams = false;
+export const revalidate = 21600;
 
 export function generateStaticParams() {
   return getZodiacStaticParams();
@@ -127,6 +132,7 @@ export default async function HoroscopePage({ params }) {
       ? `${zodiac.names.tr} burcu için bugünün aşk, kariyer, para, iyi oluş ve şans yorumları.`
       : `Today's love, career, money, wellness, and luck horoscope for ${zodiac.names.en}.`;
   const relatedSigns = getRelatedSigns(zodiac.key);
+  const dailyContent = getDailyReadingContent(zodiac, lang);
 
   return (
     <div className="page-shell min-h-screen">
@@ -154,6 +160,13 @@ export default async function HoroscopePage({ params }) {
             datePublished: horoscope?.createdAt || new Date(),
             dateModified: horoscope?.updatedAt || new Date(),
           }),
+          buildWebPageJsonLd({
+            locale: lang,
+            title: pageTitle,
+            description: pageDescription,
+            url: pageUrl,
+          }),
+          buildFaqJsonLd(dailyContent.faq),
         ]}
       />
       <div className="mx-auto flex min-h-screen w-full max-w-7xl flex-col px-4 py-4 sm:px-6 lg:px-8">
@@ -172,6 +185,9 @@ export default async function HoroscopePage({ params }) {
               </h1>
               <p className="mt-3 text-sm leading-7 text-muted sm:text-base">
                 {zodiac.dateRange[lang]} · {zodiac.element[lang]} · {zodiac.rulingPlanet[lang]}
+              </p>
+              <p className="mt-2 text-xs leading-6 text-muted">
+                {dailyContent.lastUpdatedLabel}: {formatDisplayDate(new Date(editorialLastUpdated), lang)}
               </p>
               <p className="mt-5 max-w-3xl text-base leading-8 text-muted">
                 {zodiac.profile[lang]}
@@ -194,7 +210,7 @@ export default async function HoroscopePage({ params }) {
               </div>
             </article>
 
-            <PremiumLockedCard lang={lang} copy={copy.horoscope} />
+            <DeepGuideCard lang={lang} copy={copy.horoscope} />
           </section>
 
           <div className="mt-8">
@@ -205,6 +221,57 @@ export default async function HoroscopePage({ params }) {
               fallbackDescription={copy.horoscope.fallbackDescription}
             />
           </div>
+
+          <section className="scroll-reveal mt-8 grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
+            <article className="glass-panel p-6 sm:p-8">
+              <p className="eyebrow">{copy.horoscope.dailyFocusHeading}</p>
+              <h2 className="display-font mt-3 text-2xl font-semibold text-foreground sm:text-3xl">
+                {dailyContent.useTitle}
+              </h2>
+              <p className="mt-4 text-sm leading-7 text-muted sm:text-base">
+                {dailyContent.useBody}
+              </p>
+              <div className="mt-5 grid gap-3">
+                <div className="rounded-lg border border-line bg-surface-strong px-4 py-3">
+                  <h3 className="text-sm font-bold text-foreground">
+                    {lang === "tr" ? "Bugünün pratik adımı" : "Today's practical action"}
+                  </h3>
+                  <p className="mt-2 text-sm leading-7 text-muted">
+                    {dailyContent.practicalAction}
+                  </p>
+                </div>
+                <div className="rounded-lg border border-line bg-surface-strong px-4 py-3">
+                  <h3 className="text-sm font-bold text-foreground">
+                    {lang === "tr" ? "Bugün kaçın" : "What to avoid today"}
+                  </h3>
+                  <p className="mt-2 text-sm leading-7 text-muted">{dailyContent.avoid}</p>
+                </div>
+              </div>
+            </article>
+
+            <article className="glass-panel p-6 sm:p-8">
+              <p className="eyebrow">{zodiac.element[lang]}</p>
+              <h2 className="display-font mt-3 text-2xl font-semibold text-foreground sm:text-3xl">
+                {lang === "tr"
+                  ? `${zodiac.names.tr} için bugünün alanları`
+                  : `Today's areas for ${zodiac.names.en}`}
+              </h2>
+              <p className="mt-4 text-sm leading-7 text-muted sm:text-base">
+                {dailyContent.elementInsight}
+              </p>
+              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                {dailyContent.lenses.map((lens) => (
+                  <section
+                    key={lens.title}
+                    className="rounded-lg border border-line bg-surface-strong px-4 py-4"
+                  >
+                    <h3 className="text-sm font-bold text-foreground">{lens.title}</h3>
+                    <p className="mt-2 text-sm leading-7 text-muted">{lens.text}</p>
+                  </section>
+                ))}
+              </div>
+            </article>
+          </section>
 
           <section className="scroll-reveal mt-8 glass-panel p-6 sm:p-8">
             <p className="eyebrow">{copy.horoscope.profileHeading}</p>
@@ -245,9 +312,37 @@ export default async function HoroscopePage({ params }) {
             </div>
           </section>
 
-          <div className="mt-8 grid gap-4 lg:grid-cols-[0.95fr_1.05fr]">
-            <AdSlot copy={copy.ads} placement={`${zodiac.key}-daily-inline`} />
-            <article className="glass-panel card-hover p-6 sm:p-8">
+          <section className="scroll-reveal mt-8 glass-panel p-6 sm:p-8">
+            <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+              <article>
+                <p className="eyebrow">{copy.horoscope.compatibilityHeading}</p>
+                <h2 className="display-font mt-3 text-2xl font-semibold text-foreground sm:text-3xl">
+                  {lang === "tr" ? "Bugünün uyum notu" : "Today's compatibility note"}
+                </h2>
+                <p className="mt-4 text-sm leading-7 text-muted sm:text-base">
+                  {dailyContent.compatibility}
+                </p>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <Link
+                    prefetch={false}
+                    href={getLocalizedToolPath(lang, "compatibility")}
+                    className="button-primary focus-ring px-5 py-3 text-sm"
+                    data-analytics-event="daily_compatibility_tool"
+                    data-analytics-label={zodiac.key}
+                  >
+                    {lang === "tr" ? "Aşk uyumunu dene" : "Try love compatibility"}
+                  </Link>
+                  <Link
+                    prefetch={false}
+                    href={getDeepGuidePath(lang)}
+                    className="button-secondary focus-ring px-5 py-3 text-sm"
+                  >
+                    {copy.horoscope.premiumCta}
+                  </Link>
+                </div>
+              </article>
+
+              <article>
               <h2 className="display-font text-2xl font-semibold text-foreground sm:text-3xl">
                 {copy.horoscope.relatedHeading}
               </h2>
@@ -262,8 +357,28 @@ export default async function HoroscopePage({ params }) {
                     </Link>
                   ))}
               </div>
-            </article>
-          </div>
+              </article>
+            </div>
+          </section>
+
+          <section className="scroll-reveal mt-8 glass-panel p-6 sm:p-8">
+            <h2 className="display-font text-2xl font-semibold text-foreground sm:text-3xl">
+              {lang === "tr" ? "Sık sorulanlar" : "Frequently asked questions"}
+            </h2>
+            <div className="mt-5 grid gap-3">
+              {dailyContent.faq.map((item) => (
+                <details
+                  key={item.question}
+                  className="rounded-lg border border-line bg-surface-strong px-4 py-3"
+                >
+                  <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-foreground">
+                    {item.question}
+                  </summary>
+                  <p className="mt-3 text-sm leading-7 text-muted">{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
 
           <div className="mt-8">
             <EmailSignup lang={lang} />

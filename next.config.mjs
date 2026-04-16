@@ -8,6 +8,20 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  async redirects() {
+    return [
+      {
+        source: "/en/premium",
+        destination: "/en/deep-guide",
+        permanent: true,
+      },
+      {
+        source: "/tr/premium",
+        destination: "/tr/derin-rehber",
+        permanent: true,
+      },
+    ];
+  },
   turbopack: {
     root: currentDirectory,
   },

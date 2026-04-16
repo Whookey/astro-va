@@ -1,22 +1,47 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-import { AdSlot } from "@/components/ad-slot";
 import { CompatibilityTool } from "@/components/compatibility-tool";
 import { JsonLd } from "@/components/json-ld";
 import { LuckyNumberTool } from "@/components/lucky-number-tool";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { TextingTool } from "@/components/texting-tool";
+import { getToolPageContent } from "@/lib/editorial";
 import { getDictionary, isSupportedLocale } from "@/lib/i18n";
-import { buildBreadcrumbJsonLd, buildLocaleMetadata, getBaseUrl } from "@/lib/seo";
-import { getToolBySlug, getToolStaticParams } from "@/lib/tools";
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildLocaleMetadata,
+  buildWebApplicationJsonLd,
+  buildWebPageJsonLd,
+  getBaseUrl,
+} from "@/lib/seo";
+import { getLocalizedToolPath, getToolBySlug, getToolStaticParams, toolDefinitions } from "@/lib/tools";
+import { getLocalizedZodiacPath, getZodiacByKey } from "@/lib/zodiac";
 
 const toolComponentMap = {
   texting: TextingTool,
   compatibility: CompatibilityTool,
   "lucky-number": LuckyNumberTool,
 };
+
+function ToolStaticFallback({ copy, language }) {
+  return (
+    <div className="grid gap-4 rounded-lg border border-line bg-surface-strong p-5">
+      <p className="text-sm leading-7 text-muted">
+        {language === "tr"
+          ? "Araç hazırlanırken sayfadaki kullanım notlarını okuyabilirsin. Form birkaç saniye içinde etkileşime açılır."
+          : "While the tool becomes interactive, you can read the usage notes on this page. The form becomes ready in a moment."}
+      </p>
+      <label className="grid gap-2 text-sm font-medium text-foreground">
+        {Object.values(copy.fields)[0]}
+        <input className="input-field" disabled placeholder={language === "tr" ? "Hazırlanıyor" : "Preparing"} />
+      </label>
+    </div>
+  );
+}
 
 export const dynamicParams = false;
 
@@ -79,14 +104,35 @@ export default async function ToolPage({ params }) {
         ? copy.tools.compatibility
         : copy.tools.luckyNumber;
   const pageUrl = `${getBaseUrl()}/${lang}/tools/${tool}`;
+  const toolContent = getToolPageContent(toolDefinition.key, lang);
+  const relatedTools = toolDefinitions.filter((item) => item.key !== toolDefinition.key);
+
+  if (!toolContent) {
+    notFound();
+  }
 
   return (
     <div className="page-shell min-h-screen">
       <JsonLd
-        data={buildBreadcrumbJsonLd([
-          { name: lang === "tr" ? "Ana sayfa" : "Home", url: `${getBaseUrl()}/${lang}` },
-          { name: toolCopy.title, url: pageUrl },
-        ])}
+        data={[
+          buildBreadcrumbJsonLd([
+            { name: lang === "tr" ? "Ana sayfa" : "Home", url: `${getBaseUrl()}/${lang}` },
+            { name: toolCopy.title, url: pageUrl },
+          ]),
+          buildWebPageJsonLd({
+            locale: lang,
+            title: toolCopy.metaTitle,
+            description: toolCopy.metaDescription,
+            url: pageUrl,
+          }),
+          buildWebApplicationJsonLd({
+            locale: lang,
+            name: toolCopy.title,
+            description: toolCopy.metaDescription,
+            url: pageUrl,
+          }),
+          buildFaqJsonLd(toolContent.faq),
+        ]}
       />
       <div className="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-4 py-4 sm:px-6 lg:px-8">
         <SiteHeader lang={lang} copy={copy.header} navigation={copy.navigation} />
@@ -100,13 +146,12 @@ export default async function ToolPage({ params }) {
               <p className="mt-4 max-w-2xl text-sm leading-7 text-muted sm:text-base">
                 {toolCopy.description}
               </p>
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-muted">
+                {toolContent.what}
+              </p>
               <div className="mt-8">
                 <Suspense
-                  fallback={
-                    <div className="rounded-lg border border-line bg-surface-strong p-5 text-sm text-muted">
-                      {lang === "tr" ? "Araç yükleniyor..." : "Loading tool..."}
-                    </div>
-                  }
+                  fallback={<ToolStaticFallback copy={toolCopy} language={lang} />}
                 >
                   <ToolComponent
                     copy={toolCopy}
@@ -118,17 +163,101 @@ export default async function ToolPage({ params }) {
             </article>
 
             <div className="grid content-start gap-4">
-              <AdSlot copy={copy.ads} placement={`tool-${toolDefinition.key}-sidebar`} />
+              <article className="glass-panel p-6">
+                <h2 className="display-font text-2xl font-semibold text-foreground">
+                  {lang === "tr" ? "Nasıl kullanılır?" : "How to use it"}
+                </h2>
+                <ol className="mt-4 grid gap-3 text-sm leading-7 text-muted">
+                  {toolContent.how.map((step) => (
+                    <li key={step} className="rounded-lg border border-line bg-surface-strong px-4 py-3">
+                      {step}
+                    </li>
+                  ))}
+                </ol>
+              </article>
+              <article className="glass-panel p-6">
+                <h2 className="display-font text-2xl font-semibold text-foreground">
+                  {toolContent.exampleTitle}
+                </h2>
+                <p className="mt-4 text-sm leading-7 text-muted">{toolContent.example}</p>
+              </article>
               <article className="glass-panel p-6">
                 <h2 className="display-font text-2xl font-semibold text-foreground">
                   {lang === "tr" ? "Hafif tut" : "Keep it light"}
                 </h2>
-                <p className="mt-4 text-sm leading-7 text-muted">
-                  {lang === "tr"
-                    ? "Bu araçlar eğlence içindir. Sonucu paylaşabilir, gülebilir ve sonra gerçek konuşmayı kendi sezginle sürdürebilirsin."
-                    : "These tools are for entertainment. Share the result, smile at it, and let real conversations stay guided by your own judgment."}
-                </p>
+                <p className="mt-4 text-sm leading-7 text-muted">{toolContent.disclaimer}</p>
               </article>
+            </div>
+          </section>
+
+          <section className="scroll-reveal mt-8 grid gap-4 lg:grid-cols-[1fr_0.9fr]">
+            <article className="glass-panel p-6 sm:p-8">
+              <h2 className="display-font text-2xl font-semibold text-foreground sm:text-3xl">
+                {lang === "tr" ? "İlgili burç okumaları" : "Related sign readings"}
+              </h2>
+              <p className="mt-3 text-sm leading-7 text-muted">
+                {lang === "tr"
+                  ? "Sonucu eğlenceli tut, sonra günlük burç sayfalarından daha sakin bir bağlam al."
+                  : "Keep the result playful, then use daily sign pages for calmer context."}
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {toolContent.relatedSigns.map((key) => {
+                  const sign = getZodiacByKey(key);
+
+                  return sign ? (
+                    <Link
+                      prefetch={false}
+                      key={key}
+                      href={getLocalizedZodiacPath(lang, key)}
+                      className="focus-ring inline-flex min-h-11 items-center rounded-lg border border-line bg-surface-strong px-4 py-2 text-sm font-semibold text-foreground transition hover:bg-surface"
+                    >
+                      {sign.names[lang]}
+                    </Link>
+                  ) : null;
+                })}
+              </div>
+            </article>
+
+            <article className="glass-panel p-6 sm:p-8">
+              <h2 className="display-font text-2xl font-semibold text-foreground sm:text-3xl">
+                {lang === "tr" ? "Diğer mini araçlar" : "Other mini tools"}
+              </h2>
+              <div className="mt-5 grid gap-3">
+                {relatedTools.map((item) => {
+                  const overview = copy.tools.overview.find((entry) => entry.key === item.key);
+
+                  return (
+                    <Link
+                      prefetch={false}
+                      key={item.key}
+                      href={getLocalizedToolPath(lang, item.key)}
+                      className="focus-ring rounded-lg border border-line bg-surface-strong px-4 py-3 transition hover:bg-surface"
+                    >
+                      <h3 className="text-sm font-bold text-foreground">{overview?.title}</h3>
+                      <p className="mt-2 text-sm leading-6 text-muted">{overview?.description}</p>
+                    </Link>
+                  );
+                })}
+              </div>
+            </article>
+          </section>
+
+          <section className="scroll-reveal mt-8 glass-panel p-6 sm:p-8">
+            <h2 className="display-font text-2xl font-semibold text-foreground sm:text-3xl">
+              {lang === "tr" ? "Sık sorulanlar" : "Frequently asked questions"}
+            </h2>
+            <div className="mt-5 grid gap-3">
+              {toolContent.faq.map((item) => (
+                <details
+                  key={item.question}
+                  className="rounded-lg border border-line bg-surface-strong px-4 py-3"
+                >
+                  <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-foreground">
+                    {item.question}
+                  </summary>
+                  <p className="mt-3 text-sm leading-7 text-muted">{item.answer}</p>
+                </details>
+              ))}
             </div>
           </section>
         </main>

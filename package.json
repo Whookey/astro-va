@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "next typegen",
+    "test": "node scripts/smoke.mjs",
+    "test:local": "node scripts/local-smoke.mjs"
   },
   "dependencies": {
     "next": "16.2.3",

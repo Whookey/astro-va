@@ -6,13 +6,30 @@ import { useState } from "react";
 import { ToolShareButton } from "@/components/tool-share-button";
 import { getCompatibilityResult, getTodayShareKey } from "@/lib/tool-results";
 
+const helperCopy = {
+  en: {
+    firstPlaceholder: "First name",
+    secondPlaceholder: "Second name",
+    empty: "Enter two names to reveal a playful compatibility note.",
+    error: "Enter at least two characters for both names.",
+  },
+  tr: {
+    firstPlaceholder: "Birinci isim",
+    secondPlaceholder: "İkinci isim",
+    empty: "Eğlenceli uyum notunu görmek için iki isim yaz.",
+    error: "İki isim için de en az iki karakter gir.",
+  },
+};
+
 export function CompatibilityTool({ copy, shareCopy, language }) {
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
   const [firstName, setFirstName] = useState(searchParams.get("a") || "");
   const [secondName, setSecondName] = useState(searchParams.get("b") || "");
+  const [error, setError] = useState("");
   const resultDate = searchParams.get("d") || getTodayShareKey();
+  const helper = helperCopy[language] || helperCopy.en;
 
   const result =
     searchParams.get("a") && searchParams.get("b")
@@ -26,9 +43,18 @@ export function CompatibilityTool({ copy, shareCopy, language }) {
 
   function handleSubmit(event) {
     event.preventDefault();
+    const trimmedFirstName = firstName.trim();
+    const trimmedSecondName = secondName.trim();
+
+    if (trimmedFirstName.length < 2 || trimmedSecondName.length < 2) {
+      setError(helper.error);
+      return;
+    }
+
+    setError("");
     const params = new URLSearchParams(searchParams.toString());
-    params.set("a", firstName);
-    params.set("b", secondName);
+    params.set("a", trimmedFirstName);
+    params.set("b", trimmedSecondName);
     params.set("d", getTodayShareKey());
     router.replace(`${pathname}?${params.toString()}`, { scroll: false });
   }
@@ -41,8 +67,11 @@ export function CompatibilityTool({ copy, shareCopy, language }) {
           <input
             type="text"
             required
+            minLength={2}
+            maxLength={40}
             value={firstName}
             onChange={(event) => setFirstName(event.target.value)}
+            placeholder={helper.firstPlaceholder}
             className="input-field"
           />
         </label>
@@ -51,8 +80,11 @@ export function CompatibilityTool({ copy, shareCopy, language }) {
           <input
             type="text"
             required
+            minLength={2}
+            maxLength={40}
             value={secondName}
             onChange={(event) => setSecondName(event.target.value)}
+            placeholder={helper.secondPlaceholder}
             className="input-field"
           />
         </label>
@@ -63,6 +95,12 @@ export function CompatibilityTool({ copy, shareCopy, language }) {
           {copy.submit}
         </button>
       </form>
+
+      {error ? (
+        <p className="text-sm text-rose-200" role="alert">
+          {error}
+        </p>
+      ) : null}
 
       {result ? (
         <div className="rounded-lg border border-line bg-surface-strong p-5">
@@ -77,7 +115,11 @@ export function CompatibilityTool({ copy, shareCopy, language }) {
           </p>
           <p className="mt-3 text-sm leading-7 text-muted">{result.description}</p>
         </div>
-      ) : null}
+      ) : (
+        <p className="rounded-lg border border-line bg-surface-strong px-4 py-3 text-sm leading-7 text-muted">
+          {helper.empty}
+        </p>
+      )}
     </div>
   );
 }

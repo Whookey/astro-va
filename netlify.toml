@@ -8,6 +8,18 @@ to = "/tr"
 status = 302
 force = true
 
+[[redirects]]
+from = "/en/premium"
+to = "/en/deep-guide"
+status = 301
+force = true
+
+[[redirects]]
+from = "/tr/premium"
+to = "/tr/derin-rehber"
+status = 301
+force = true
+
 [[headers]]
 for = "/_next/static/*"
 [headers.values]

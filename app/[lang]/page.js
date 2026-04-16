@@ -1,11 +1,10 @@
 import { EmailSignup } from "@/components/email-signup";
-import { AdSlot } from "@/components/ad-slot";
 import { HeroSection } from "@/components/hero-section";
 import { HomeContentTabs } from "@/components/home-content-tabs";
 import { HomeZodiacGrid } from "@/components/home-zodiac-grid";
 import { JsonLd } from "@/components/json-ld";
 import { PersonalHomePanel } from "@/components/personal-home-panel";
-import { PremiumPreview } from "@/components/premium-preview";
+import { DeepGuidePreview } from "@/components/deep-guide-preview";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ToolsShowcase } from "@/components/tools-showcase";
@@ -44,13 +43,12 @@ export default async function LocalizedHomePage({ params }) {
                   items={copy.tools.overview}
                   compact
                 />
-                <PremiumPreview
+                <DeepGuidePreview
                   lang={lang}
                   sectionCopy={copy.home.sections.premium}
-                  premiumCopy={copy.premium}
+                  guideCopy={copy.premium}
                   compact
                 />
-                <AdSlot copy={copy.ads} placement="home-discover-sponsored-space" />
               </div>
             }
           />

@@ -1,4 +1,6 @@
 import { ContactForm } from "@/components/contact-form";
+import { formatDisplayDate } from "@/lib/date";
+import { editorialLastUpdated } from "@/lib/editorial";
 
 export function StaticContentPage({ lang, page, contact = false }) {
   return (
@@ -7,6 +9,10 @@ export function StaticContentPage({ lang, page, contact = false }) {
       <h1 className="display-font mt-4 text-3xl font-semibold text-foreground sm:text-5xl">
         {page.title}
       </h1>
+      <p className="mt-3 text-xs leading-6 text-muted">
+        {lang === "tr" ? "Son gözden geçirme" : "Last reviewed"}:{" "}
+        {formatDisplayDate(new Date(page.lastUpdated || editorialLastUpdated), lang)}
+      </p>
       <div className="mt-6 grid gap-4 text-sm leading-7 text-muted sm:text-base">
         {page.body.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { getLocaleLabel, locales } from "@/lib/i18n";
+import { getLocalizedStaticPath, getStaticRouteKeyFromPath } from "@/lib/routes";
 import { getToolBySlug, getLocalizedToolPath } from "@/lib/tools";
 import { getLocalizedZodiacPath, getZodiacBySlug } from "@/lib/zodiac";
 
@@ -20,6 +21,12 @@ function buildSwitchHref(currentLocale, nextLocale, pathname) {
 
   if (zodiac) {
     return getLocalizedZodiacPath(nextLocale, zodiac.key);
+  }
+
+  const staticRouteKey = getStaticRouteKeyFromPath(currentLocale, pathname);
+
+  if (staticRouteKey) {
+    return `/${nextLocale}${getLocalizedStaticPath(nextLocale, staticRouteKey)}`;
   }
 
   if (segments[1] === "tools" && toolSlug) {

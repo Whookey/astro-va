@@ -8,7 +8,7 @@ const enSite = {
     links: [
       { href: "/horoscopes", label: "Horoscopes" },
       { href: "/ai-horoscope", label: "Personal" },
-      { href: "/premium", label: "Deep Guide" },
+      { href: "/deep-guide", label: "Deep Guide" },
       { href: "/about", label: "About" },
       { href: "/contact", label: "Contact" },
     ],
@@ -68,7 +68,7 @@ const enSite = {
       },
       premium: {
         eyebrow: "Deep guide",
-        title: "Use the deeper reading guide when one paragraph is not enough",
+        title: "Use the deep reading guide when one paragraph is not enough",
         description:
           "A free, structured guide helps you read timing, relationships, attention, and small rituals without a paywall or fake checkout.",
         cta: "Open the deep guide",
@@ -99,6 +99,8 @@ const enSite = {
       money: "Money",
       wellness: "Wellness",
       surprise: "Luck",
+      action: "Practical action",
+      avoid: "What to avoid",
     },
     todayLabel: "Today's horoscope",
     premiumTitle: "Want to go deeper?",
@@ -176,6 +178,7 @@ const enSite = {
     share: {
       button: "Copy share link",
       copied: "Link copied",
+      error: "Copy failed",
     },
     texting: {
       metaTitle: "Who Will Text You Today? | Astro-va",
@@ -225,15 +228,15 @@ const enSite = {
     meta: {
       title: "Deep Horoscope Reading Guide | Astro-va",
       description:
-        "Use Astro-va's deeper astrology guide for timing prompts, compatibility reflection, and daily ritual ideas.",
+        "Use Astro-va's practical deep astrology guide for timing prompts, relationship reflection, grounded rituals, and responsible daily journaling.",
     },
     eyebrow: "Deep guide",
-    title: "A deeper astrology guide you can use today",
+    title: "A deeper astrology guide you can actually use today",
     description:
-      "Premium-style guidance is available as a practical free guide: read the day's timing, notice relationship patterns, and choose a small ritual that fits your energy.",
+      "Use this free editorial guide to turn a daily horoscope into a calmer check-in: read the day's timing, notice relationship patterns, make one practical choice, and keep the mystical parts light.",
     lockedTitle: "Deep reading guide",
     lockedDescription:
-      "Use a fuller structure for timing, relationships, attention, and grounded reflection.",
+      "Use a fuller structure for timing, relationships, attention, journaling, and grounded reflection.",
     premiumTitle: "Deep reading guide",
     premiumDescription:
       "A free framework for reading today's energy with more intention and less noise.",
@@ -241,6 +244,7 @@ const enSite = {
       "Read timing as morning, afternoon, and evening prompts",
       "Translate relationship tension into a clear next action",
       "Choose a short grounding ritual that does not interrupt the day",
+      "Use astrology as a reflection tool, not a rulebook",
     ],
     cta: "Open the guide",
   },

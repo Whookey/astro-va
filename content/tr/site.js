@@ -8,7 +8,7 @@ const trSite = {
     links: [
       { href: "/horoscopes", label: "Burçlar" },
       { href: "/ai-horoscope", label: "Kişisel" },
-      { href: "/premium", label: "Derin Rehber" },
+      { href: "/derin-rehber", label: "Derin Rehber" },
       { href: "/about", label: "Hakkında" },
       { href: "/contact", label: "İletişim" },
     ],
@@ -99,6 +99,8 @@ const trSite = {
       money: "Para",
       wellness: "İyi oluş",
       surprise: "Şans",
+      action: "Pratik adım",
+      avoid: "Bugün kaçın",
     },
     todayLabel: "Bugünün yorumu",
     premiumTitle: "Daha derine inmek ister misin?",
@@ -176,6 +178,7 @@ const trSite = {
     share: {
       button: "Paylaşım linkini kopyala",
       copied: "Link kopyalandı",
+      error: "Kopyalanamadı",
     },
     texting: {
       metaTitle: "Bugün Sana Kim Yazacak? | Astro-va",
@@ -225,15 +228,15 @@ const trSite = {
     meta: {
       title: "Derin Burç Okuma Rehberi | Astro-va",
       description:
-        "Zamanlama ipuçları, uyum yansımaları ve günlük ritüel fikirleri için Astro-va derin okuma rehberini kullan.",
+        "Zamanlama ipuçları, ilişki yansımaları, sakin ritüeller ve sorumlu günlük notlar için Astro-va derin okuma rehberini kullan.",
     },
     eyebrow: "Derin rehber",
-    title: "Bugün kullanabileceğin daha derin bir astroloji rehberi",
+    title: "Bugün gerçekten kullanabileceğin daha derin bir astroloji rehberi",
     description:
-      "Premium tarzı rehberlik pratik ve ücretsiz bir yapı olarak sunulur: günün zamanlamasını oku, ilişki örüntülerini fark et ve enerjine uygun küçük bir ritüel seç.",
+      "Bu ücretsiz editoryal rehber, günlük burç yorumunu daha sakin bir kontrole çevirir: günün zamanlamasını oku, ilişki örüntülerini fark et, tek pratik seçim yap ve mistik kısmı hafif tut.",
     lockedTitle: "Derin okuma rehberi",
     lockedDescription:
-      "Zamanlama, ilişkiler, dikkat ve sakin yansıma için daha geniş bir yapı kullan.",
+      "Zamanlama, ilişkiler, dikkat, günlük notlar ve sakin yansıma için daha geniş bir yapı kullan.",
     premiumTitle: "Derin okuma rehberi",
     premiumDescription:
       "Bugünün enerjisini daha niyetli ve daha sade okumak için ücretsiz bir çerçeve.",
@@ -241,6 +244,7 @@ const trSite = {
       "Zamanlamayı sabah, öğleden sonra ve akşam ipuçlarıyla oku",
       "İlişki gerilimini net bir sonraki adıma çevir",
       "Günü bölmeden uygulanabilecek kısa bir sakinleşme ritüeli seç",
+      "Astrolojiyi kural kitabı değil, yansıtıcı bir araç olarak kullan",
     ],
     cta: "Rehberi aç",
   },

@@ -46,6 +46,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   const googleAnalyticsId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
   const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+  const adsenseClient =
+    process.env.NEXT_PUBLIC_ENABLE_AD_SLOTS === "true"
+      ? process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim()
+      : "";
 
   return (
     <html
@@ -62,6 +66,15 @@ export default function RootLayout({ children }) {
         />
         {googleSiteVerification ? (
           <meta name="google-site-verification" content={googleSiteVerification} />
+        ) : null}
+        {adsenseClient ? (
+          <script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(
+              adsenseClient,
+            )}`}
+            crossOrigin="anonymous"
+          />
         ) : null}
       </head>
       <body className="min-h-full bg-background text-foreground antialiased">

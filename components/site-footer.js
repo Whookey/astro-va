@@ -1,5 +1,8 @@
 import Link from "next/link";
 
+import { getDeepGuidePath } from "@/lib/routes";
+import { getLocalizedToolPath } from "@/lib/tools";
+
 export function SiteFooter({ lang, copy }) {
   const mainLinks =
     lang === "tr"
@@ -8,7 +11,8 @@ export function SiteFooter({ lang, copy }) {
           ["Burçlar", `/${lang}/horoscopes`],
           ["Kişisel yorum", `/${lang}/ai-horoscope`],
           ["Hesabım", `/${lang}/profile`],
-          ["Derin rehber", `/${lang}/premium`],
+          ["Derin rehber", getDeepGuidePath(lang)],
+          ["Aşk uyumu", getLocalizedToolPath(lang, "compatibility")],
           ["İletişim", `/${lang}/contact`],
         ]
       : [
@@ -16,7 +20,8 @@ export function SiteFooter({ lang, copy }) {
           ["Horoscopes", `/${lang}/horoscopes`],
           ["Personal reading", `/${lang}/ai-horoscope`],
           ["My profile", `/${lang}/profile`],
-          ["Deep guide", `/${lang}/premium`],
+          ["Deep guide", getDeepGuidePath(lang)],
+          ["Love compatibility", getLocalizedToolPath(lang, "compatibility")],
           ["Contact", `/${lang}/contact`],
         ];
   const legalLinks =

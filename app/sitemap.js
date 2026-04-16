@@ -1,4 +1,5 @@
 import { locales } from "@/lib/i18n";
+import { getLocalizedStaticPath } from "@/lib/routes";
 import { getBaseUrl } from "@/lib/seo";
 import { toolDefinitions } from "@/lib/tools";
 import { zodiacSigns } from "@/lib/zodiac";
@@ -10,7 +11,6 @@ export default function sitemap() {
   const sharedLocalizedPages = [
     "horoscopes",
     "ai-horoscope",
-    "premium",
     "about",
     "privacy",
     "cookies",
@@ -26,6 +26,13 @@ export default function sitemap() {
       lastModified: new Date(),
       changeFrequency: "daily",
       priority: 1,
+    });
+
+    entries.push({
+      url: `${baseUrl}/${locale}${getLocalizedStaticPath(locale, "deepGuide")}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.85,
     });
 
     for (const page of sharedLocalizedPages) {

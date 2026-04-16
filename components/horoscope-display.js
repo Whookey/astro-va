@@ -19,6 +19,8 @@ export function HoroscopeDisplay({ copy, horoscope, fallbackTitle, fallbackDescr
     { key: "money", label: copy.sections.money },
     { key: "wellness", label: copy.sections.wellness },
     { key: "surprise", label: copy.sections.surprise },
+    { key: "action", label: copy.sections.action },
+    { key: "avoid", label: copy.sections.avoid },
   ].filter((section) => horoscope.normalizedContent[section.key]);
 
   if (!sections.length) {

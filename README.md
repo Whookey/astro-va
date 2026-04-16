@@ -7,6 +7,7 @@ Astro-va is a static-first bilingual astrology and horoscope site for:
 - Complete zodiac profiles with element, modality, ruling planet, strengths, growth areas, and compatibility notes
 - Optional email/password and Google sign-in for saved zodiac personalization
 - Browser-based personal horoscope generation that still works without an account
+- A full deep reading guide at localized URLs (`/en/deep-guide`, `/tr/derin-rehber`)
 - Netlify Forms contact and newsletter submissions
 - Technical SEO with sitemap, robots, canonical, hreflang, Open Graph, Twitter cards, and JSON-LD
 - Optional consent-gated Google Analytics and Search Console verification via environment variables
@@ -35,8 +36,10 @@ Astro-va is a static-first bilingual astrology and horoscope site for:
 /tr/login
 /en/profile
 /tr/profile
-/en/premium
-/tr/premium
+/en/deep-guide
+/tr/derin-rehber
+/en/premium -> /en/deep-guide
+/tr/premium -> /tr/derin-rehber
 /en/tools/[tool]
 /tr/tools/[tool]
 /en/about
@@ -64,6 +67,9 @@ NEXT_PUBLIC_APP_URL="https://astro-va.com"
 APP_TIME_ZONE="Europe/Istanbul"
 NEXT_PUBLIC_GA_MEASUREMENT_ID=""
 NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=""
+NEXT_PUBLIC_ENABLE_AD_SLOTS="false"
+NEXT_PUBLIC_ADSENSE_CLIENT=""
+NEXT_PUBLIC_ADSENSE_SLOT=""
 DATABASE_URL=""
 DATABASE_SSL="true"
 AUTH_SECRET=""
@@ -79,6 +85,8 @@ npm.cmd install
 npm.cmd run dev
 npm.cmd run build
 npm.cmd run lint
+npm.cmd run typecheck
+npm.cmd test
 ```
 
 PowerShell may block `npm.ps1` on some Windows machines, so `npm.cmd` is the safest command form in this workspace.
@@ -90,12 +98,15 @@ PowerShell may block `npm.ps1` on some Windows machines, so `npm.cmd` is the saf
 - Build command: `npm run build`
 - Publish directory: `.next`
 - Root redirect: `/` to `/tr`
+- Legacy deep-guide redirects from `/en/premium` and `/tr/premium`
 - Long-lived cache headers for `_next/static/*` and `/images/*`
 - Short-lived cache headers for `sitemap.xml` and `robots.txt`
 - `no-store` cache headers for `/api/*`
 - Basic security headers
 
 Analytics is optional and consent-gated. If `NEXT_PUBLIC_GA_MEASUREMENT_ID` is empty, no analytics banner or Google script is rendered.
+
+AdSense is opt-in. Empty ad placeholders are not rendered. Ad slots and the AdSense script load only when `NEXT_PUBLIC_ENABLE_AD_SLOTS="true"` and both AdSense environment variables are configured.
 
 Netlify Forms are used for:
 
