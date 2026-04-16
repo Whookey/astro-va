@@ -57,11 +57,12 @@ export function EmailSignup({ lang }) {
     setStatus("loading");
 
     try {
-      const response = await fetch("/", {
+      const response = await fetch("/__forms.html", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: encodeForm({
           "form-name": "newsletter",
+          "bot-field": "",
           language: lang,
           email: email.trim(),
         }),
@@ -92,9 +93,8 @@ export function EmailSignup({ lang }) {
 
         <form
           name="newsletter"
+          action="/__forms.html"
           method="POST"
-          data-netlify="true"
-          netlify-honeypot="bot-field"
           onSubmit={handleSubmit}
           className="grid gap-3"
         >

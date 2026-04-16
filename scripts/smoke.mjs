@@ -54,5 +54,10 @@ assert.match(toolPageSource, /buildFaqJsonLd/);
 assert.match(toolPageSource, /buildWebApplicationJsonLd/);
 assert.match(toolPageSource, /getToolPageContent/);
 
-console.log("Smoke checks passed: localized routes, content structure, gated ads, tools, and sitemap.");
+const formsSource = read("public/__forms.html");
+assert.match(formsSource, /name="newsletter" data-netlify="true"/);
+assert.match(formsSource, /name="contact" data-netlify="true"/);
+assert.match(read("components/email-signup.js"), /fetch\("\/__forms\.html"/);
+assert.match(read("components/contact-form.js"), /fetch\("\/__forms\.html"/);
 
+console.log("Smoke checks passed: localized routes, content structure, gated ads, tools, and sitemap.");

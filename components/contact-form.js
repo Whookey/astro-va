@@ -63,11 +63,12 @@ export function ContactForm({ lang }) {
     setStatus("loading");
 
     try {
-      const response = await fetch("/", {
+      const response = await fetch("/__forms.html", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: encodeForm({
           "form-name": "contact",
+          "bot-field": "",
           language: lang,
           ...form,
         }),
@@ -87,9 +88,8 @@ export function ContactForm({ lang }) {
   return (
     <form
       name="contact"
+      action="/__forms.html"
       method="POST"
-      data-netlify="true"
-      netlify-honeypot="bot-field"
       onSubmit={handleSubmit}
       className="mt-8 grid gap-4"
     >

@@ -113,6 +113,8 @@ Netlify Forms are used for:
 - `contact`
 - `newsletter`
 
+The hidden detection file at `/public/__forms.html` is required by Netlify's Next.js Runtime v5. Client forms post to `/__forms.html` so Netlify can recognize form and field names during deploy.
+
 Configure form notifications in the Netlify dashboard if email alerts are needed.
 
 ## Architecture Notes

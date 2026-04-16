@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Astro-va Netlify form definitions</title>
+  </head>
+  <body>
+    <form name="newsletter" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="newsletter" />
+      <input name="bot-field" type="text" />
+      <input name="language" type="text" />
+      <input name="email" type="email" />
+    </form>
+
+    <form name="contact" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="contact" />
+      <input name="bot-field" type="text" />
+      <input name="language" type="text" />
+      <input name="name" type="text" />
+      <input name="email" type="email" />
+      <input name="topic" type="text" />
+      <textarea name="message"></textarea>
+    </form>
+  </body>
+</html>
+
