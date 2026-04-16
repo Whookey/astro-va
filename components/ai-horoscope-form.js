@@ -231,7 +231,7 @@ export function AiHoroscopeForm({ lang, copy }) {
 
       <div aria-live="polite">
         {status.mode === "loading" ? (
-          <section className="rounded-lg border border-line bg-surface-strong p-5" role="status">
+          <section className="cosmic-card p-5" role="status">
             <h2 className="display-font text-2xl font-semibold text-foreground">
               {copy.resultTitle}
             </h2>
@@ -246,13 +246,13 @@ export function AiHoroscopeForm({ lang, copy }) {
             {status.error}
           </p>
         ) : status.text ? (
-          <section className="rounded-lg border border-line bg-surface-strong p-5" role="status">
+          <section className="cosmic-card p-5" role="status">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="display-font text-2xl font-semibold text-foreground">
                 {copy.resultTitle}
               </h2>
               {zodiac ? (
-                <span className="rounded-lg bg-accent-soft px-3 py-1 text-sm font-semibold text-accent-strong">
+                <span className="rounded-lg border border-accent/25 bg-accent-soft px-3 py-1 text-sm font-semibold text-accent-strong">
                   {zodiac.names[lang]}
                 </span>
               ) : null}
@@ -269,7 +269,7 @@ export function AiHoroscopeForm({ lang, copy }) {
             </button>
           </section>
         ) : (
-          <section className="rounded-lg border border-line bg-surface-strong p-5">
+          <section className="cosmic-card p-5">
             <h2 className="display-font text-xl font-semibold text-foreground">
               {helper.emptyTitle}
             </h2>

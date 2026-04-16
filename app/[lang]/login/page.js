@@ -36,7 +36,7 @@ export default async function LoginPage({ params }) {
         <main id="main-content" className="flex-1 py-6 sm:py-10">
           <section className="auth-panel grid gap-6 p-5 sm:p-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
             <article>
-              <p className="eyebrow">{copy.eyebrow}</p>
+              <p className="eyebrow cosmic-kicker">{copy.eyebrow}</p>
               <h1 className="display-font mt-4 text-4xl font-semibold text-foreground sm:text-5xl">
                 {copy.title}
               </h1>
@@ -79,12 +79,12 @@ export default async function LoginPage({ params }) {
           </section>
 
           <section className="scroll-reveal mt-8 glass-panel p-6 sm:p-8">
-            <p className="eyebrow">{copy.trustTitle}</p>
+            <p className="eyebrow cosmic-kicker">{copy.trustTitle}</p>
             <div className="mt-4 grid gap-3 md:grid-cols-3">
               {copy.trustItems.map((item) => (
                 <p
                   key={item}
-                  className="rounded-lg border border-line bg-surface-strong px-4 py-4 text-sm leading-7 text-muted"
+                  className="cosmic-card px-4 py-4 text-sm leading-7 text-muted"
                 >
                   {item}
                 </p>

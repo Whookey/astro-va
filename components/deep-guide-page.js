@@ -33,7 +33,7 @@ export function generateDeepGuideMetadata(lang) {
 
 function GuideBlock({ title, children }) {
   return (
-    <section className="glass-panel p-5 sm:p-6">
+    <section className="glass-panel card-hover p-5 sm:p-6">
       <h2 className="display-font text-2xl font-semibold text-foreground">
         {title}
       </h2>
@@ -79,7 +79,7 @@ export function DeepGuidePage({ lang }) {
         <main id="main-content" className="flex-1 py-6 sm:py-10">
           <section className="grid gap-4 lg:grid-cols-[1.05fr_0.95fr]">
             <article className="glass-panel reveal card-hover p-6 sm:p-8 lg:p-10">
-              <p className="eyebrow">{copy.premium.eyebrow}</p>
+              <p className="eyebrow cosmic-kicker">{copy.premium.eyebrow}</p>
               <h1 className="display-font mt-4 text-4xl font-semibold text-foreground sm:text-5xl">
                 {copy.premium.title}
               </h1>
@@ -93,7 +93,7 @@ export function DeepGuidePage({ lang }) {
                 {copy.premium.bullets.map((bullet) => (
                   <div
                     key={bullet}
-                    className="rounded-lg border border-line bg-surface-strong px-4 py-3 text-sm text-foreground"
+                    className="cosmic-card px-4 py-3 text-sm text-foreground"
                   >
                     {bullet}
                   </div>
@@ -120,7 +120,7 @@ export function DeepGuidePage({ lang }) {
             </article>
 
             <aside className="glass-panel p-6 sm:p-8">
-              <p className="eyebrow">{lang === "tr" ? "Kullanım çerçevesi" : "Use it this way"}</p>
+              <p className="eyebrow cosmic-kicker">{lang === "tr" ? "Kullanım çerçevesi" : "Use it this way"}</p>
               <p className="mt-4 text-sm leading-7 text-muted sm:text-base">
                 {guide.heroNote}
               </p>
@@ -128,7 +128,7 @@ export function DeepGuidePage({ lang }) {
                 {guide.journalPrompts.slice(0, 3).map((prompt) => (
                   <p
                     key={prompt}
-                    className="rounded-lg border border-line bg-surface-strong px-4 py-3 text-sm leading-6 text-foreground"
+                    className="cosmic-card px-4 py-3 text-sm leading-6 text-foreground"
                   >
                     {prompt}
                   </p>
@@ -146,7 +146,7 @@ export function DeepGuidePage({ lang }) {
           </section>
 
           <section className="scroll-reveal mt-8 glass-panel p-6 sm:p-8">
-            <p className="eyebrow">{lang === "tr" ? "Günlük notlar" : "Journal prompts"}</p>
+            <p className="eyebrow cosmic-kicker">{lang === "tr" ? "Günlük notlar" : "Journal prompts"}</p>
             <h2 className="display-font mt-3 text-2xl font-semibold text-foreground sm:text-3xl">
               {lang === "tr" ? "Okumayı yazıya çevir" : "Turn the reading into writing"}
             </h2>
@@ -154,7 +154,7 @@ export function DeepGuidePage({ lang }) {
               {guide.journalPrompts.map((prompt) => (
                 <div
                   key={prompt}
-                  className="rounded-lg border border-line bg-surface-strong px-4 py-4 text-sm leading-7 text-muted"
+                  className="cosmic-card px-4 py-4 text-sm leading-7 text-muted"
                 >
                   {prompt}
                 </div>
@@ -163,7 +163,7 @@ export function DeepGuidePage({ lang }) {
           </section>
 
           <section className="scroll-reveal mt-8 glass-panel p-6 sm:p-8">
-            <p className="eyebrow">{lang === "tr" ? "Burçlara bağlan" : "Continue by sign"}</p>
+            <p className="eyebrow cosmic-kicker">{lang === "tr" ? "Burçlara bağlan" : "Continue by sign"}</p>
             <h2 className="display-font mt-3 text-2xl font-semibold text-foreground sm:text-3xl">
               {lang === "tr" ? "Rehberi günlük burcunla birlikte kullan" : "Use the guide with your daily sign"}
             </h2>
@@ -178,7 +178,7 @@ export function DeepGuidePage({ lang }) {
                   prefetch={false}
                   key={sign.key}
                   href={getLocalizedZodiacPath(lang, sign.key)}
-                  className="focus-ring inline-flex min-h-11 items-center rounded-lg border border-line bg-surface-strong px-4 py-2 text-sm font-semibold text-foreground transition hover:bg-surface"
+                  className="focus-ring cosmic-chip inline-flex min-h-11 items-center px-4 py-2 text-sm font-semibold transition hover:border-gold/60"
                 >
                   {sign.names[lang]}
                 </Link>
@@ -212,7 +212,7 @@ export function DeepGuidePage({ lang }) {
               {guide.faq.map((item) => (
                 <details
                   key={item.question}
-                  className="rounded-lg border border-line bg-surface-strong px-4 py-3"
+                  className="cosmic-card px-4 py-3"
                 >
                   <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-foreground">
                     {item.question}

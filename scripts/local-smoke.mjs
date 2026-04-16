@@ -125,8 +125,8 @@ try {
   await waitForServer();
 
   const checks = [
-    ["/en", "Start free, personalize only when it helps"],
-    ["/tr", "Ücretsiz başla, yalnızca işine yararsa kişiselleştir"],
+    ["/en", "Choose your sign"],
+    ["/tr", "Burcunu seç"],
     ["/en/horoscopes", "How to use the daily horoscope pages"],
     ["/tr/horoscopes", "Günlük burç sayfaları nasıl kullanılır?"],
     ["/en/aries-daily-horoscope", "How to read today's Aries horoscope"],

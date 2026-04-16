@@ -262,7 +262,7 @@ export function ProfilePanel({ lang }) {
   if (status === "loading") {
     return (
       <section className="auth-panel mx-auto max-w-3xl p-5 sm:p-8" aria-live="polite">
-        <p className="eyebrow">{copy.zodiacTitle}</p>
+        <p className="eyebrow cosmic-kicker">{copy.zodiacTitle}</p>
         <h1 className="display-font mt-3 text-3xl font-semibold text-foreground">
           {copy.loading}
         </h1>
@@ -282,7 +282,7 @@ export function ProfilePanel({ lang }) {
   if (status === "error") {
     return (
       <section className="auth-panel mx-auto max-w-3xl p-5 sm:p-8">
-        <p className="eyebrow">{copy.zodiacTitle}</p>
+        <p className="eyebrow cosmic-kicker">{copy.zodiacTitle}</p>
         <h1 className="display-font mt-3 text-3xl font-semibold text-foreground">
           {copy.title}
         </h1>
@@ -345,7 +345,7 @@ export function ProfilePanel({ lang }) {
   return (
     <section className="auth-panel mx-auto grid max-w-5xl gap-6 p-5 sm:p-8 lg:grid-cols-[0.9fr_1.1fr]">
       <div>
-        <p className="eyebrow">{copy.zodiacTitle}</p>
+        <p className="eyebrow cosmic-kicker">{copy.zodiacTitle}</p>
         <h1 className="display-font mt-3 text-3xl font-semibold text-foreground sm:text-4xl">
           {user?.birthDate ? copy.title : copy.completeTitle}
         </h1>

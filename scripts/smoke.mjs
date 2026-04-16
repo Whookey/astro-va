@@ -16,12 +16,14 @@ function exists(relativePath) {
   return existsSync(join(root, relativePath));
 }
 
-assert.equal(enSite.navigation.links.some((link) => link.href === "/deep-guide"), true);
-assert.equal(trSite.navigation.links.some((link) => link.href === "/derin-rehber"), true);
 assert.equal(enSite.navigation.links.some((link) => link.href === "/guides/weekly-horoscopes"), true);
 assert.equal(trSite.navigation.links.some((link) => link.href === "/rehber/haftalik-burc-yorumlari"), true);
+assert.equal(enSite.navigation.links.some((link) => link.href === "/deep-guide"), false);
+assert.equal(trSite.navigation.links.some((link) => link.href === "/derin-rehber"), false);
 assert.equal(enSite.navigation.links.some((link) => link.href === "/premium"), false);
 assert.equal(trSite.navigation.links.some((link) => link.href === "/premium"), false);
+assert.equal(enSite.navigation.links.length, 3);
+assert.equal(trSite.navigation.links.length, 3);
 
 for (const route of [
   "app/[lang]/deep-guide/page.js",

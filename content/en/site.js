@@ -7,11 +7,8 @@ const enSite = {
   navigation: {
     links: [
       { href: "/horoscopes", label: "Horoscopes" },
-      { href: "/ai-horoscope", label: "Personal" },
+      { href: "/ai-horoscope", label: "Personal reading" },
       { href: "/guides/weekly-horoscopes", label: "Guides" },
-      { href: "/deep-guide", label: "Deep Guide" },
-      { href: "/about", label: "About" },
-      { href: "/contact", label: "Contact" },
     ],
   },
   header: {
@@ -22,11 +19,11 @@ const enSite = {
   home: {
     hero: {
       eyebrow: "Daily astrology",
-      title: "A calmer daily horoscope you can actually return to.",
+      title: "Find today’s energy through your sign.",
       description:
-        "Read your sign in under a minute, then go deeper when you want context for love, work, money, energy, and the small choice that makes the day easier.",
-      primaryCta: "Read today's signs",
-      secondaryCta: "Save my sign",
+        "Choose your sign, read the daily rhythm, and go deeper with a personal birth-date reflection when you want more context.",
+      primaryCta: "Choose your sign",
+      secondaryCta: "Get a personal reading",
       imageAlt: "A dark Orion constellation star field photographed through a telescope",
       highlights: [
         {
@@ -77,37 +74,30 @@ const enSite = {
     },
     valueLadder: {
       eyebrow: "How Astro-va works",
-      title: "Start free, personalize only when it helps",
+      title: "Get to today’s reading in three steps",
       description:
-        "The product path is intentionally simple: public daily reading first, optional saved profile second, deeper reflection when you want it, and a weekly note for return visits.",
+        "Do not hunt through the site first. Choose a sign, read the daily rhythm, then add a personal reflection only when it helps.",
       steps: [
         {
-          title: "Public daily reading",
+          title: "Choose your sign",
           description:
-            "Choose any sign and read the full daily horoscope without signing in.",
+            "Open any zodiac sign and get straight to today’s main energy.",
           href: "/horoscopes",
-          cta: "Browse signs",
+          cta: "Open signs",
         },
         {
-          title: "Optional personalization",
+          title: "Read the daily rhythm",
           description:
-            "Create a free profile only if you want your sign, age, and quick reading ready on the homepage.",
-          href: "/login?mode=register",
-          cta: "Create profile",
-        },
-        {
-          title: "Deeper context",
-          description:
-            "Use guides and the deep reading page to turn a quick paragraph into a calmer check-in.",
+            "Use love, work, money, energy, and one practical step to make the day easier to read.",
           href: "/deep-guide",
-          cta: "Open guide",
+          cta: "Open deep guide",
         },
         {
-          title: "Future membership interest",
+          title: "Create a personal reading",
           description:
-            "There is nothing to buy today. The email list is where future member updates will be announced.",
-          href: "#newsletter",
-          cta: "Join weekly note",
+            "Enter your birth date and focus area for a short reflection prepared in your browser.",
+          href: "/ai-horoscope",
+          cta: "Create reading",
         },
       ],
     },

@@ -5,7 +5,7 @@ import { getDeepGuidePath } from "@/lib/routes";
 export function DeepGuideCard({ lang, copy }) {
   return (
     <aside className="glass-panel card-hover p-6 sm:p-8">
-      <p className="eyebrow">{lang === "tr" ? "Derin rehber" : "Deep guide"}</p>
+      <p className="eyebrow cosmic-kicker">{lang === "tr" ? "Derin rehber" : "Deep guide"}</p>
       <h3 className="display-font mt-4 text-2xl font-semibold text-foreground">
         {copy.premiumTitle || copy.lockedTitle}
       </h3>
@@ -22,4 +22,3 @@ export function DeepGuideCard({ lang, copy }) {
     </aside>
   );
 }
-

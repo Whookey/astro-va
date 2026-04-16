@@ -117,7 +117,7 @@ export default async function AiHoroscopePage({ params }) {
         <main id="main-content" className="flex-1 py-6 sm:py-10">
           <section className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
             <article className="glass-panel card-hover p-6 sm:p-8 lg:p-10">
-              <p className="eyebrow">{copy.ai.eyebrow}</p>
+              <p className="eyebrow cosmic-kicker">{copy.ai.eyebrow}</p>
               <h1 className="display-font mt-4 text-4xl font-semibold text-foreground sm:text-5xl">
                 {copy.ai.title}
               </h1>
@@ -183,7 +183,7 @@ export default async function AiHoroscopePage({ params }) {
                 {pageContent.faq.map((item) => (
                   <details
                     key={item.question}
-                    className="rounded-lg border border-line bg-surface-strong px-4 py-3"
+                    className="cosmic-card px-4 py-3"
                   >
                     <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-foreground">
                       {item.question}

@@ -33,32 +33,22 @@ export default async function LocalizedHomePage({ params }) {
         <main id="main-content" className="flex-1 py-6 sm:py-10">
           <HeroSection lang={lang} copy={copy.home.hero} />
           <ValueLadder lang={lang} copy={copy.home.valueLadder} />
+          <HomeZodiacGrid lang={lang} copy={copy.home.sections.zodiac} />
           <div className="mt-8">
             <PersonalHomePanel lang={lang} />
           </div>
-          <HomeZodiacGrid lang={lang} copy={copy.home.sections.zodiac} />
-          <ToolsShowcase
-            lang={lang}
-            copy={copy.home.sections.tools}
-            items={copy.tools.overview}
-          />
-          <DeepGuidePreview
-            lang={lang}
-            sectionCopy={copy.home.sections.premium}
-            guideCopy={copy.premium}
-          />
           <div className="mt-8">
             <GuideLinks
               lang={lang}
               title={
                 lang === "tr"
-                  ? "Günlük yorumdan sonra bağlamı genişlet"
-                  : "Add context after the daily reading"
+                  ? "Öne çıkan rehberlerle bağlamı genişlet"
+                  : "Expand the context with featured guides"
               }
               description={
                 lang === "tr"
-                  ? "Haftalık ve aylık okuma ritmini, burç özelliklerini ve uyum notlarını kısa rehberlerle birbirine bağla."
-                  : "Connect weekly and monthly reading rhythms with sign traits and compatibility notes."
+                  ? "Haftalık ritim, burç özellikleri ve uyum notlarını tek yerde topla."
+                  : "Bring weekly rhythm, sign traits, and compatibility notes into one clear path."
               }
               keys={[
                 "weeklyHoroscopes",
@@ -68,6 +58,16 @@ export default async function LocalizedHomePage({ params }) {
               ]}
             />
           </div>
+          <DeepGuidePreview
+            lang={lang}
+            sectionCopy={copy.home.sections.premium}
+            guideCopy={copy.premium}
+          />
+          <ToolsShowcase
+            lang={lang}
+            copy={copy.home.sections.tools}
+            items={copy.tools.overview}
+          />
           <div className="mt-8">
             <EmailSignup lang={lang} />
           </div>

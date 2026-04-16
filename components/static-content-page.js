@@ -5,7 +5,7 @@ import { editorialLastUpdated } from "@/lib/editorial";
 export function StaticContentPage({ lang, page, contact = false }) {
   return (
     <article className="glass-panel p-6 sm:p-8 lg:p-10">
-      <p className="eyebrow">{page.eyebrow}</p>
+      <p className="eyebrow cosmic-kicker">{page.eyebrow}</p>
       <h1 className="display-font mt-4 text-3xl font-semibold text-foreground sm:text-5xl">
         {page.title}
       </h1>
@@ -22,7 +22,7 @@ export function StaticContentPage({ lang, page, contact = false }) {
       {page.sections?.length ? (
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {page.sections.map((section) => (
-            <section key={section.title} className="meta-item">
+            <section key={section.title} className="meta-item cosmic-card">
               <h2 className="display-font text-xl font-semibold text-foreground">
                 {section.title}
               </h2>
@@ -45,7 +45,7 @@ export function StaticContentPage({ lang, page, contact = false }) {
             {page.faq.map((item) => (
               <details
                 key={item.question}
-                className="rounded-lg border border-line bg-surface-strong px-4 py-3"
+                className="cosmic-card px-4 py-3"
               >
                 <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-foreground">
                   {item.question}

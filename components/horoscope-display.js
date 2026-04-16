@@ -45,7 +45,7 @@ export function HoroscopeDisplay({ copy, horoscope, fallbackTitle, fallbackDescr
             section.featured ? "md:col-span-2" : ""
           }`.trim()}
         >
-          <p className="eyebrow">
+          <p className="eyebrow cosmic-kicker">
             {section.label}
           </p>
           <p className="mt-4 text-sm leading-7 text-foreground sm:text-base">

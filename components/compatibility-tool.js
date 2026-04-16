@@ -167,14 +167,14 @@ export function CompatibilityTool({ copy, shareCopy, language }) {
 
       <div aria-live="polite">
         {status === "loading" ? (
-          <div className="rounded-lg border border-line bg-surface-strong p-5" role="status">
+          <div className="cosmic-card p-5" role="status">
             <h3 className="display-font text-2xl font-semibold text-foreground">
               {copy.resultTitle}
             </h3>
             <p className="mt-3 text-sm leading-7 text-muted">{helper.loading}</p>
           </div>
         ) : result ? (
-          <div className="rounded-lg border border-line bg-surface-strong p-5">
+          <div className="cosmic-card p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h3 className="display-font text-2xl font-semibold text-foreground">
                 {copy.resultTitle}
@@ -187,7 +187,7 @@ export function CompatibilityTool({ copy, shareCopy, language }) {
             <p className="mt-3 text-sm leading-7 text-muted">{result.description}</p>
           </div>
         ) : (
-          <div className="rounded-lg border border-line bg-surface-strong p-5">
+          <div className="cosmic-card p-5">
             <h3 className="display-font text-xl font-semibold text-foreground">
               {helper.emptyTitle}
             </h3>

@@ -58,7 +58,7 @@ export default async function HoroscopesPage({ params }) {
         <main id="main-content" className="flex-1 py-6 sm:py-10">
           <section className="glass-panel reveal p-5 sm:p-8 lg:p-10">
             <div>
-              <p className="eyebrow">{copy.horoscopes.eyebrow}</p>
+              <p className="eyebrow cosmic-kicker">{copy.horoscopes.eyebrow}</p>
               <h1 className="display-font mt-4 max-w-3xl text-3xl font-semibold leading-tight text-foreground sm:text-5xl">
                 {copy.horoscopes.title}
               </h1>
@@ -86,7 +86,7 @@ export default async function HoroscopesPage({ params }) {
           <HomeZodiacGrid lang={lang} copy={copy.home.sections.zodiac} />
 
           <section className="scroll-reveal mt-8 glass-panel p-6 sm:p-8">
-            <p className="eyebrow">{lang === "tr" ? "Okuma rehberi" : "Reading guide"}</p>
+            <p className="eyebrow cosmic-kicker">{lang === "tr" ? "Okuma rehberi" : "Reading guide"}</p>
             <h2 className="display-font mt-3 text-2xl font-semibold text-foreground sm:text-3xl">
               {hubContent.introTitle}
             </h2>
@@ -95,7 +95,7 @@ export default async function HoroscopesPage({ params }) {
             </p>
             <div className="mt-6 grid gap-4 md:grid-cols-3">
               {hubContent.sections.map((section) => (
-                <article key={section.title} className="meta-item">
+                <article key={section.title} className="meta-item cosmic-card">
                   <h3 className="display-font text-lg font-semibold text-foreground">
                     {section.title}
                   </h3>
@@ -121,7 +121,7 @@ export default async function HoroscopesPage({ params }) {
                         prefetch={false}
                         key={key}
                         href={getLocalizedZodiacPath(lang, key)}
-                        className="focus-ring inline-flex min-h-11 items-center rounded-lg border border-line bg-surface-strong px-4 py-2 text-sm font-semibold text-foreground transition hover:bg-surface"
+                        className="focus-ring cosmic-chip inline-flex min-h-11 items-center px-4 py-2 text-sm font-semibold transition hover:border-gold/60"
                       >
                         {sign.names[lang]}
                       </Link>
@@ -140,7 +140,7 @@ export default async function HoroscopesPage({ params }) {
               {hubContent.faq.map((item) => (
                 <details
                   key={item.question}
-                  className="rounded-lg border border-line bg-surface-strong px-4 py-3"
+                  className="cosmic-card px-4 py-3"
                 >
                   <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-foreground">
                     {item.question}

@@ -172,14 +172,14 @@ export function LoginPanel({
   return (
     <section className="glass-panel p-5 sm:p-6" aria-labelledby="auth-panel-title">
       <div>
-        <p className="eyebrow">{isRegister ? copy.registerTab : copy.loginTab}</p>
+        <p className="eyebrow cosmic-kicker">{isRegister ? copy.registerTab : copy.loginTab}</p>
         <h2 id="auth-panel-title" className="display-font mt-3 text-2xl font-semibold text-foreground">
           {copy.panelTitle}
         </h2>
         <p className="mt-3 text-sm leading-7 text-muted">{modeHelper}</p>
       </div>
 
-      <div className="mt-5 grid grid-cols-2 gap-2 rounded-lg border border-line bg-surface-strong p-1" role="tablist" aria-label={copy.panelTitle}>
+      <div className="mt-5 grid grid-cols-2 gap-2 rounded-lg border border-white/12 bg-white/5 p-1" role="tablist" aria-label={copy.panelTitle}>
         {[
           ["login", copy.loginTab],
           ["register", copy.registerTab],
@@ -199,7 +199,7 @@ export function LoginPanel({
               setStatus("idle");
             }}
             className={`focus-ring min-h-11 rounded-lg px-3 py-2 text-sm font-bold transition ${
-              mode === id ? "bg-foreground text-background" : "text-foreground hover:bg-surface"
+              mode === id ? "bg-foreground text-background" : "text-foreground hover:bg-white/10"
             }`}
           >
             {label}
@@ -215,7 +215,7 @@ export function LoginPanel({
           {copy.google}
         </Link>
       ) : (
-        <p className="mt-4 rounded-lg border border-line bg-surface-strong px-4 py-3 text-sm leading-6 text-muted">
+        <p className="mt-4 cosmic-card px-4 py-3 text-sm leading-6 text-muted">
           {copy.errors.google_config}
         </p>
       )}
@@ -375,12 +375,12 @@ export function LoginPanel({
         ) : null}
       </form>
 
-      <div className="mt-4 rounded-lg border border-line bg-surface-strong px-4 py-3">
+      <div className="mt-4 cosmic-card px-4 py-3">
         <h3 className="text-sm font-bold text-foreground">{copy.helpTitle}</h3>
         <p className="mt-2 text-sm leading-6 text-muted">{copy.help}</p>
       </div>
 
-      <div className="mt-3 rounded-lg border border-line bg-surface-strong px-4 py-3">
+      <div className="mt-3 cosmic-card px-4 py-3">
         <h3 className="text-sm font-bold text-foreground">{copy.recoveryTitle}</h3>
         <p className="mt-2 text-sm leading-6 text-muted">{copy.recovery}</p>
         <Link

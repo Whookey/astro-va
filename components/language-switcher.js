@@ -61,7 +61,7 @@ export function LanguageSwitcher({ currentLocale, label }) {
       <span className="shrink-0 text-[11px] font-semibold uppercase text-muted">
         {label}
       </span>
-      <nav className="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-line bg-surface-strong p-1 sm:flex-none">
+      <nav className="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-white/12 bg-white/5 p-1 sm:flex-none">
         {locales.map((locale) => {
           const isActive = locale === currentLocale;
           const href = buildSwitchHref(currentLocale, locale, pathname);
@@ -75,8 +75,8 @@ export function LanguageSwitcher({ currentLocale, label }) {
               onClick={() => rememberLocale(locale)}
               className={`focus-ring inline-flex min-h-11 min-w-0 flex-1 items-center justify-center rounded-lg px-3 py-2 text-center text-sm font-semibold transition sm:min-w-[88px] ${
                 isActive
-                  ? "bg-foreground/90 text-background shadow-sm"
-                  : "text-foreground hover:bg-surface"
+                  ? "bg-foreground text-background shadow-sm"
+                  : "text-foreground hover:bg-white/10"
               }`}
             >
               {getLocaleLabel(locale)}

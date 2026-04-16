@@ -6,7 +6,7 @@ export function DeepGuidePreview({ lang, sectionCopy, guideCopy, compact = false
   return (
     <section className={`${compact ? "" : "scroll-reveal mt-8 lg:mt-12"} grid gap-5 lg:grid-cols-[1.05fr_0.95fr]`}>
       <article className="glass-panel card-hover h-full p-5 sm:p-8">
-        <p className="eyebrow">{sectionCopy.eyebrow}</p>
+        <p className="eyebrow cosmic-kicker">{sectionCopy.eyebrow}</p>
         <h2 className="display-font mt-4 text-2xl font-semibold text-foreground sm:text-3xl">
           {sectionCopy.title}
         </h2>
@@ -33,7 +33,7 @@ export function DeepGuidePreview({ lang, sectionCopy, guideCopy, compact = false
           {guideCopy.bullets.map((bullet) => (
             <div
               key={bullet}
-              className="rounded-lg border border-line bg-surface-strong px-4 py-3 text-sm text-foreground"
+              className="cosmic-card px-4 py-3 text-sm text-foreground"
             >
               {bullet}
             </div>
@@ -43,4 +43,3 @@ export function DeepGuidePreview({ lang, sectionCopy, guideCopy, compact = false
     </section>
   );
 }
-

@@ -7,11 +7,8 @@ const trSite = {
   navigation: {
     links: [
       { href: "/horoscopes", label: "Burçlar" },
-      { href: "/ai-horoscope", label: "Kişisel" },
+      { href: "/ai-horoscope", label: "Kişisel yorum" },
       { href: "/rehber/haftalik-burc-yorumlari", label: "Rehberler" },
-      { href: "/derin-rehber", label: "Derin Rehber" },
-      { href: "/about", label: "Hakkında" },
-      { href: "/contact", label: "İletişim" },
     ],
   },
   header: {
@@ -22,11 +19,11 @@ const trSite = {
   home: {
     hero: {
       eyebrow: "Günlük astroloji",
-      title: "Her gün geri dönmesi kolay, daha sakin bir burç yorumu.",
+      title: "Bugünün enerjisini burcuna göre netleştir.",
       description:
-        "Burcunu bir dakikadan kısa sürede oku; istersen aşk, iş, para, enerji ve günü kolaylaştıran küçük seçim için daha derin bağlama geç.",
-      primaryCta: "Bugünün burçlarını oku",
-      secondaryCta: "Burcumu kaydet",
+        "Burcunu seç, günlük yorumu hızlıca oku ve istersen doğum tarihine göre kişisel bir yorumla günün temasını daha sakin bir çerçeveye oturt.",
+      primaryCta: "Burcunu seç",
+      secondaryCta: "Kişisel yorum al",
       imageAlt: "Teleskopla görüntülenmiş karanlık Orion takımyıldızı yıldız alanı",
       highlights: [
         {
@@ -77,37 +74,30 @@ const trSite = {
     },
     valueLadder: {
       eyebrow: "Astro-va nasıl çalışır?",
-      title: "Ücretsiz başla, yalnızca işine yararsa kişiselleştir",
+      title: "Üç adımda bugünün okumasına geç",
       description:
-        "Ürün yolu bilerek sade: önce herkese açık günlük okuma, sonra isteğe bağlı kayıtlı profil, ihtiyaç duyduğunda daha derin bağlam ve geri dönüş için haftalık not.",
+        "İlk ekranda kaybolma: önce burcunu seç, sonra günlük ritmi oku, ihtiyacın varsa kişisel yorumla bağlamı derinleştir.",
       steps: [
         {
-          title: "Herkese açık günlük okuma",
+          title: "Burcunu seç",
           description:
-            "İstediğin burcu seç ve tam günlük yorumu giriş yapmadan oku.",
+            "Koçtan Balık'a kadar istediğin burcu aç ve bugünün ana enerjisine hemen gir.",
           href: "/horoscopes",
-          cta: "Burçlara bak",
+          cta: "Burçları aç",
         },
         {
-          title: "İsteğe bağlı kişiselleştirme",
+          title: "Günlük ritmi oku",
           description:
-            "Burcun, yaşın ve kısa yorumun ana ekranda hazır olsun istiyorsan ücretsiz profil oluştur.",
-          href: "/login?mode=register",
-          cta: "Profil oluştur",
-        },
-        {
-          title: "Daha derin bağlam",
-          description:
-            "Rehberleri ve derin okuma sayfasını kullanarak kısa yorumu sakin bir kontrole çevir.",
+            "Aşk, iş, para, enerji ve tek pratik adım başlıklarıyla günü daha okunur hale getir.",
           href: "/derin-rehber",
-          cta: "Rehberi aç",
+          cta: "Derin rehbere geç",
         },
         {
-          title: "Gelecek üyelik ilgisi",
+          title: "Kişisel yorum al",
           description:
-            "Bugün satın alınacak bir şey yok. Gelecek üye güncellemeleri e-posta listesinde paylaşılacak.",
-          href: "#newsletter",
-          cta: "Haftalık nota katıl",
+            "Doğum tarihini ve odak alanını gir; tarayıcıda hazırlanan kısa kişisel yansımayı kullan.",
+          href: "/ai-horoscope",
+          cta: "Yorum oluştur",
         },
       ],
     },

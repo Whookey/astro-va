@@ -75,7 +75,7 @@ export async function generateMetadata({ params }) {
 
 function ProfileList({ title, items }) {
   return (
-    <div className="meta-item">
+    <div className="meta-item cosmic-card">
       <h3 className="display-font text-lg font-semibold text-foreground">{title}</h3>
       <ul className="mt-3 grid list-disc gap-2 pl-5 text-sm leading-6 text-muted">
         {items.map((item) => (
@@ -179,7 +179,7 @@ export default async function HoroscopePage({ params }) {
           <section className="grid gap-4 lg:grid-cols-[1.18fr_0.82fr]">
             <article className="glass-panel reveal card-hover p-6 sm:p-8 lg:p-10">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="rounded-lg bg-accent-soft px-3 py-1 text-xs font-semibold uppercase text-accent-strong">
+                <span className="rounded-lg border border-accent/25 bg-accent-soft px-3 py-1 text-xs font-semibold uppercase text-accent-strong">
                   {copy.horoscope.todayLabel}
                 </span>
                 <span className="text-sm text-muted">{displayDate}</span>
@@ -228,7 +228,7 @@ export default async function HoroscopePage({ params }) {
 
           <section className="scroll-reveal mt-8 grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
             <article className="glass-panel p-6 sm:p-8">
-              <p className="eyebrow">{copy.horoscope.dailyFocusHeading}</p>
+              <p className="eyebrow cosmic-kicker">{copy.horoscope.dailyFocusHeading}</p>
               <h2 className="display-font mt-3 text-2xl font-semibold text-foreground sm:text-3xl">
                 {dailyContent.useTitle}
               </h2>
@@ -236,7 +236,7 @@ export default async function HoroscopePage({ params }) {
                 {dailyContent.useBody}
               </p>
               <div className="mt-5 grid gap-3">
-                <div className="rounded-lg border border-line bg-surface-strong px-4 py-3">
+                <div className="cosmic-card px-4 py-3">
                   <h3 className="text-sm font-bold text-foreground">
                     {lang === "tr" ? "Bugünün pratik adımı" : "Today's practical action"}
                   </h3>
@@ -244,7 +244,7 @@ export default async function HoroscopePage({ params }) {
                     {dailyContent.practicalAction}
                   </p>
                 </div>
-                <div className="rounded-lg border border-line bg-surface-strong px-4 py-3">
+                <div className="cosmic-card px-4 py-3">
                   <h3 className="text-sm font-bold text-foreground">
                     {lang === "tr" ? "Bugün kaçın" : "What to avoid today"}
                   </h3>
@@ -254,7 +254,7 @@ export default async function HoroscopePage({ params }) {
             </article>
 
             <article className="glass-panel p-6 sm:p-8">
-              <p className="eyebrow">{zodiac.element[lang]}</p>
+              <p className="eyebrow cosmic-kicker">{zodiac.element[lang]}</p>
               <h2 className="display-font mt-3 text-2xl font-semibold text-foreground sm:text-3xl">
                 {lang === "tr"
                   ? `${zodiac.names.tr} için bugünün alanları`
@@ -267,7 +267,7 @@ export default async function HoroscopePage({ params }) {
                 {dailyContent.lenses.map((lens) => (
                   <section
                     key={lens.title}
-                    className="rounded-lg border border-line bg-surface-strong px-4 py-4"
+                    className="cosmic-card px-4 py-4"
                   >
                     <h3 className="text-sm font-bold text-foreground">{lens.title}</h3>
                     <p className="mt-2 text-sm leading-7 text-muted">{lens.text}</p>
@@ -278,26 +278,26 @@ export default async function HoroscopePage({ params }) {
           </section>
 
           <section className="scroll-reveal mt-8 glass-panel p-6 sm:p-8">
-            <p className="eyebrow">{copy.horoscope.profileHeading}</p>
+            <p className="eyebrow cosmic-kicker">{copy.horoscope.profileHeading}</p>
             <h2 className="display-font mt-3 text-2xl font-semibold text-foreground sm:text-3xl">
               {lang === "tr"
                 ? `${zodiac.names.tr} burcunu daha yakından oku`
                 : `Understand ${zodiac.names.en} more deeply`}
             </h2>
             <div className="meta-grid mt-6">
-              <div className="meta-item">
+              <div className="meta-item cosmic-card">
                 <p className="text-xs font-semibold uppercase text-muted">
                   {lang === "tr" ? "Element" : "Element"}
                 </p>
                 <p className="mt-2 text-lg font-semibold text-foreground">{zodiac.element[lang]}</p>
               </div>
-              <div className="meta-item">
+              <div className="meta-item cosmic-card">
                 <p className="text-xs font-semibold uppercase text-muted">
                   {lang === "tr" ? "Nitelik" : "Modality"}
                 </p>
                 <p className="mt-2 text-lg font-semibold text-foreground">{zodiac.modality[lang]}</p>
               </div>
-              <div className="meta-item">
+              <div className="meta-item cosmic-card">
                 <p className="text-xs font-semibold uppercase text-muted">
                   {lang === "tr" ? "Yönetici gezegen" : "Ruling planet"}
                 </p>
@@ -307,7 +307,7 @@ export default async function HoroscopePage({ params }) {
             <div className="mt-5 grid gap-4 md:grid-cols-3">
               <ProfileList title={copy.horoscope.strengthsHeading} items={zodiac.strengths[lang]} />
               <ProfileList title={copy.horoscope.growthHeading} items={zodiac.growthEdges[lang]} />
-              <div className="meta-item">
+              <div className="meta-item cosmic-card">
                 <h3 className="display-font text-lg font-semibold text-foreground">
                   {copy.horoscope.compatibilityHeading}
                 </h3>
@@ -319,7 +319,7 @@ export default async function HoroscopePage({ params }) {
           <section className="scroll-reveal mt-8 glass-panel p-6 sm:p-8">
             <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
               <article>
-                <p className="eyebrow">{copy.horoscope.compatibilityHeading}</p>
+                <p className="eyebrow cosmic-kicker">{copy.horoscope.compatibilityHeading}</p>
                 <h2 className="display-font mt-3 text-2xl font-semibold text-foreground sm:text-3xl">
                   {lang === "tr" ? "Bugünün uyum notu" : "Today's compatibility note"}
                 </h2>
@@ -355,7 +355,7 @@ export default async function HoroscopePage({ params }) {
                     <Link prefetch={false}
                       key={sign.key}
                       href={getLocalizedZodiacPath(lang, sign.key)}
-                      className="focus-ring inline-flex min-h-11 items-center rounded-lg border border-line bg-surface-strong px-4 py-2 text-sm font-medium text-foreground transition hover:bg-surface"
+                      className="focus-ring cosmic-chip inline-flex min-h-11 items-center px-4 py-2 text-sm font-medium transition hover:border-gold/60"
                     >
                       {sign.names[lang]}
                     </Link>
@@ -412,7 +412,7 @@ export default async function HoroscopePage({ params }) {
               {dailyContent.faq.map((item) => (
                 <details
                   key={item.question}
-                  className="rounded-lg border border-line bg-surface-strong px-4 py-3"
+                  className="cosmic-card px-4 py-3"
                 >
                   <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-foreground">
                     {item.question}

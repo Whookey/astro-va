@@ -151,7 +151,7 @@ export function PersonalHomePanel({ lang }) {
   if (status === "loading" && !user) {
     return (
       <section className="personal-panel grid gap-3 p-5 sm:p-6" aria-live="polite">
-        <p className="eyebrow">{copy.eyebrow}</p>
+        <p className="eyebrow cosmic-kicker">{copy.eyebrow}</p>
         <p className="text-sm leading-7 text-muted">{copy.loading}</p>
       </section>
     );
@@ -160,7 +160,7 @@ export function PersonalHomePanel({ lang }) {
   if (user?.id && !user.zodiac) {
     return (
       <section className="personal-panel grid gap-4 p-5 sm:p-6">
-        <p className="eyebrow">{copy.eyebrow}</p>
+        <p className="eyebrow cosmic-kicker">{copy.eyebrow}</p>
         <div>
           <h2 className="display-font text-2xl font-semibold text-foreground">
             {copy.completeTitle}
@@ -181,7 +181,7 @@ export function PersonalHomePanel({ lang }) {
       <section className="personal-panel grid gap-5 p-5 sm:p-6">
         <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-start">
           <div>
-            <p className="eyebrow">{copy.eyebrow}</p>
+            <p className="eyebrow cosmic-kicker">{copy.eyebrow}</p>
             <h2 className="display-font mt-2 text-2xl font-semibold text-foreground sm:text-3xl">
               {copy.welcome}, {user.name}. {user.zodiac.name} {user.zodiac.glyph}
             </h2>
@@ -204,7 +204,7 @@ export function PersonalHomePanel({ lang }) {
           <p className="text-sm font-bold text-foreground">{copy.today}</p>
           <div className="mt-3 grid gap-3 md:grid-cols-2">
             {readingSections.map((section) => (
-              <article key={section.key} className="rounded-lg border border-line bg-surface px-4 py-4">
+              <article key={section.key} className="cosmic-card px-4 py-4">
                 <h3 className="text-sm font-bold text-foreground">{section.label}</h3>
                 <p className="mt-2 text-sm leading-7 text-muted">{section.value}</p>
               </article>
@@ -218,7 +218,7 @@ export function PersonalHomePanel({ lang }) {
   if (status === "error") {
     return (
       <section className="personal-panel grid gap-4 p-5 sm:p-6">
-        <p className="eyebrow">{copy.eyebrow}</p>
+        <p className="eyebrow cosmic-kicker">{copy.eyebrow}</p>
         <div>
           <h2 className="display-font text-2xl font-semibold text-foreground sm:text-3xl">
             {copy.completeTitle}
@@ -241,7 +241,7 @@ export function PersonalHomePanel({ lang }) {
 
   return (
     <section className="personal-panel grid gap-4 p-5 sm:p-6">
-      <p className="eyebrow">{copy.eyebrow}</p>
+      <p className="eyebrow cosmic-kicker">{copy.eyebrow}</p>
       <div>
         <h2 className="display-font text-2xl font-semibold text-foreground sm:text-3xl">
           {copy.guestTitle}

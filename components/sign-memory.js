@@ -72,7 +72,7 @@ export function SignMemory({ lang }) {
     <section className="glass-panel p-5 sm:p-6">
       <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-end">
         <div>
-          <p className="eyebrow text-xs">{copy.note}</p>
+          <p className="eyebrow cosmic-kicker text-xs">{copy.note}</p>
           <h2 className="display-font mt-2 text-2xl font-semibold text-foreground">
             {copy.title}
           </h2>

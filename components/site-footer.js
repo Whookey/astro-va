@@ -58,7 +58,7 @@ export function SiteFooter({ lang, copy }) {
     <footer className="py-6">
       <div className="glass-panel grid gap-5 px-5 py-5 text-sm text-muted lg:grid-cols-[1fr_1.2fr]">
         <div>
-          <p className="font-semibold text-foreground">{copy.note}</p>
+          <p className="display-font text-lg font-semibold text-foreground">{copy.note}</p>
           <p className="mt-2">{copy.stack}</p>
           <p className="mt-4 text-xs">
             © {new Date().getFullYear()} Astro-va. {lang === "tr" ? "Tüm hakları saklıdır." : "All rights reserved."}
@@ -66,7 +66,7 @@ export function SiteFooter({ lang, copy }) {
           {copy.trust?.length ? (
             <div className="mt-4 grid gap-2">
               {copy.trust.map((item) => (
-                <p key={item} className="text-xs leading-5 text-muted">
+                <p key={item} className="border-l border-gold/30 pl-3 text-xs leading-5 text-muted">
                   {item}
                 </p>
               ))}
@@ -80,7 +80,7 @@ export function SiteFooter({ lang, copy }) {
               <Link prefetch={false}
                 key={href}
                 href={href}
-                className="focus-ring inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-foreground transition hover:bg-surface-strong"
+                className="focus-ring inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-foreground transition hover:bg-white/10 hover:text-gold"
               >
                 {label}
               </Link>
@@ -91,7 +91,7 @@ export function SiteFooter({ lang, copy }) {
               <Link prefetch={false}
                 key={href}
                 href={href}
-                className="focus-ring inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-foreground transition hover:bg-surface-strong"
+                className="focus-ring inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-foreground transition hover:bg-white/10 hover:text-gold"
               >
                 {label}
               </Link>
@@ -102,17 +102,17 @@ export function SiteFooter({ lang, copy }) {
               <Link prefetch={false}
                 key={href}
                 href={href}
-                className="focus-ring inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-foreground transition hover:bg-surface-strong"
+                className="focus-ring inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-foreground transition hover:bg-white/10 hover:text-gold"
               >
                 {label}
               </Link>
             ))}
           </nav>
           <nav className="grid content-start gap-2" aria-label={copy.languageLabel}>
-            <Link prefetch={false} href="/tr" hrefLang="tr" className="focus-ring inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-foreground transition hover:bg-surface-strong">
+            <Link prefetch={false} href="/tr" hrefLang="tr" className="focus-ring inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-foreground transition hover:bg-white/10 hover:text-gold">
               Türkçe
             </Link>
-            <Link prefetch={false} href="/en" hrefLang="en" className="focus-ring inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-foreground transition hover:bg-surface-strong">
+            <Link prefetch={false} href="/en" hrefLang="en" className="focus-ring inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-foreground transition hover:bg-white/10 hover:text-gold">
               English
             </Link>
           </nav>

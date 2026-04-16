@@ -17,7 +17,7 @@ export function ContextualLinks({
     <section className={`scroll-reveal glass-panel ${compact ? "p-5 sm:p-6" : "p-6 sm:p-8"}`}>
       <div className="grid gap-4 lg:grid-cols-[0.82fr_1.18fr]">
         <div>
-          <p className="eyebrow">{eyebrow}</p>
+          <p className="eyebrow cosmic-kicker">{eyebrow}</p>
           <h2 className="display-font mt-3 text-2xl font-semibold text-foreground sm:text-3xl">
             {title}
           </h2>
@@ -34,12 +34,12 @@ export function ContextualLinks({
               prefetch={false}
               key={`${item.href}-${item.label}`}
               href={item.href}
-              className="focus-ring rounded-lg border border-line bg-surface-strong px-4 py-4 transition hover:bg-surface"
+              className="focus-ring cosmic-card card-hover px-4 py-4"
               data-analytics-event={item.analyticsEvent}
               data-analytics-label={item.analyticsLabel}
             >
               {item.eyebrow ? (
-                <p className="text-xs font-bold uppercase text-accent-strong">
+                <p className="text-xs font-bold uppercase text-gold">
                   {item.eyebrow}
                 </p>
               ) : null}

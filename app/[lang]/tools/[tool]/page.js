@@ -136,7 +136,7 @@ export default async function ToolPage({ params }) {
         <main id="main-content" className="flex-1 py-6 sm:py-10">
           <section className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
             <article className="glass-panel card-hover p-6 sm:p-8 lg:p-10">
-              <p className="eyebrow">{toolCopy.eyebrow}</p>
+              <p className="eyebrow cosmic-kicker">{toolCopy.eyebrow}</p>
               <h1 className="display-font mt-4 text-4xl font-semibold text-foreground sm:text-5xl">
                 {toolCopy.title}
               </h1>
@@ -162,7 +162,7 @@ export default async function ToolPage({ params }) {
                 </h2>
                 <ol className="mt-4 grid gap-3 text-sm leading-7 text-muted">
                   {toolContent.how.map((step) => (
-                    <li key={step} className="rounded-lg border border-line bg-surface-strong px-4 py-3">
+                    <li key={step} className="cosmic-card px-4 py-3">
                       {step}
                     </li>
                   ))}
@@ -209,7 +209,7 @@ export default async function ToolPage({ params }) {
                       prefetch={false}
                       key={item.key}
                       href={getLocalizedToolPath(lang, item.key)}
-                      className="focus-ring rounded-lg border border-line bg-surface-strong px-4 py-3 transition hover:bg-surface"
+                      className="focus-ring cosmic-card card-hover px-4 py-3"
                     >
                       <h3 className="text-sm font-bold text-foreground">{overview?.title}</h3>
                       <p className="mt-2 text-sm leading-6 text-muted">{overview?.description}</p>
@@ -241,7 +241,7 @@ export default async function ToolPage({ params }) {
               {toolContent.faq.map((item) => (
                 <details
                   key={item.question}
-                  className="rounded-lg border border-line bg-surface-strong px-4 py-3"
+                  className="cosmic-card px-4 py-3"
                 >
                   <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-foreground">
                     {item.question}

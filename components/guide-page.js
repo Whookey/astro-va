@@ -75,7 +75,7 @@ export function GuidePage({ lang, guideKey }) {
         <main id="main-content" className="flex-1 py-6 sm:py-10">
           <section className="grid gap-4 lg:grid-cols-[1.08fr_0.92fr]">
             <article className="glass-panel reveal card-hover p-6 sm:p-8 lg:p-10">
-              <p className="eyebrow">{guide.eyebrow}</p>
+              <p className="eyebrow cosmic-kicker">{guide.eyebrow}</p>
               <h1 className="display-font mt-4 text-4xl font-semibold text-foreground sm:text-5xl">
                 {guide.title}
               </h1>
@@ -104,7 +104,7 @@ export function GuidePage({ lang, guideKey }) {
             </article>
 
             <aside className="glass-panel p-6 sm:p-8">
-              <p className="eyebrow">
+              <p className="eyebrow cosmic-kicker">
                 {lang === "tr" ? "Hızlı kullanım" : "Quick use"}
               </p>
               <h2 className="display-font mt-3 text-2xl font-semibold text-foreground">
@@ -114,7 +114,7 @@ export function GuidePage({ lang, guideKey }) {
                 {guide.highlights.map((item) => (
                   <p
                     key={item}
-                    className="rounded-lg border border-line bg-surface-strong px-4 py-3 text-sm leading-6 text-foreground"
+                    className="cosmic-card px-4 py-3 text-sm leading-6 text-foreground"
                   >
                     {item}
                   </p>
@@ -148,7 +148,7 @@ export function GuidePage({ lang, guideKey }) {
           <section className="scroll-reveal mt-8 glass-panel p-6 sm:p-8">
             <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
               <article>
-                <p className="eyebrow">
+                <p className="eyebrow cosmic-kicker">
                   {lang === "tr" ? "Burçlarla bağla" : "Connect by sign"}
                 </p>
                 <h2 className="display-font mt-3 text-2xl font-semibold text-foreground sm:text-3xl">
@@ -167,7 +167,7 @@ export function GuidePage({ lang, guideKey }) {
                       prefetch={false}
                       key={sign.key}
                       href={sign.href}
-                      className="focus-ring inline-flex min-h-11 items-center rounded-lg border border-line bg-surface-strong px-4 py-2 text-sm font-semibold text-foreground transition hover:bg-surface"
+                      className="focus-ring cosmic-chip inline-flex min-h-11 items-center px-4 py-2 text-sm font-semibold transition hover:border-gold/60"
                     >
                       {sign.label}
                     </Link>
@@ -176,7 +176,7 @@ export function GuidePage({ lang, guideKey }) {
               </article>
 
               <article>
-                <p className="eyebrow">
+                <p className="eyebrow cosmic-kicker">
                   {lang === "tr" ? "Araç ve bağlam" : "Tools and context"}
                 </p>
                 <h2 className="display-font mt-3 text-2xl font-semibold text-foreground sm:text-3xl">
@@ -188,7 +188,7 @@ export function GuidePage({ lang, guideKey }) {
                       prefetch={false}
                       key={`${item.href}-${item.label}`}
                       href={item.href}
-                      className="focus-ring rounded-lg border border-line bg-surface-strong px-4 py-3 transition hover:bg-surface"
+                      className="focus-ring cosmic-card card-hover px-4 py-3"
                     >
                       <h3 className="text-sm font-bold text-foreground">{item.label}</h3>
                       <p className="mt-2 text-sm leading-6 text-muted">{item.description}</p>
@@ -220,7 +220,7 @@ export function GuidePage({ lang, guideKey }) {
               {guide.faq.map((item) => (
                 <details
                   key={item.question}
-                  className="rounded-lg border border-line bg-surface-strong px-4 py-3"
+                  className="cosmic-card px-4 py-3"
                 >
                   <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-foreground">
                     {item.question}

@@ -89,7 +89,7 @@ export function EmailSignup({ lang }) {
     <section id="newsletter" className="scroll-reveal glass-panel p-5 sm:p-6">
       <div className="grid gap-5 lg:grid-cols-[1fr_0.9fr] lg:items-end">
         <div>
-          <p className="eyebrow text-xs">{copy.eyebrow}</p>
+          <p className="eyebrow cosmic-kicker text-xs">{copy.eyebrow}</p>
           <h2 className="display-font mt-2 text-2xl font-semibold text-foreground">
             {copy.title}
           </h2>
@@ -98,7 +98,7 @@ export function EmailSignup({ lang }) {
             {copy.benefits.map((item) => (
               <span
                 key={item}
-                className="rounded-lg border border-line bg-surface-strong px-3 py-2 text-xs font-semibold text-foreground"
+                className="cosmic-chip px-3 py-2 text-xs font-semibold"
               >
                 {item}
               </span>
