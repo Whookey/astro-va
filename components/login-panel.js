@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { writeStoredProfile } from "@/lib/auth-client";
@@ -21,22 +21,52 @@ function isValidBirthDate(value) {
   return !Number.isNaN(date.getTime()) && date <= new Date();
 }
 
-function getInitialModeFromUrl() {
-  if (typeof window === "undefined") {
-    return "login";
+function getFormErrors(form, isRegister, copy) {
+  const errors = {};
+
+  if (!isValidEmail(form.email)) {
+    errors.email = copy.errors.invalid_email;
   }
 
-  return new URLSearchParams(window.location.search).get("mode") === "register"
-    ? "register"
-    : "login";
+  if (form.password.length < 8) {
+    errors.password = copy.errors.weak_password;
+  }
+
+  if (isRegister && !form.name.trim()) {
+    errors.name = copy.errors.invalid_profile;
+  }
+
+  if (isRegister && !isValidBirthDate(form.birthDate)) {
+    errors.birthDate = copy.errors.invalid_profile;
+  }
+
+  return errors;
 }
 
-export function LoginPanel({ lang, copy }) {
+function describeBy(...ids) {
+  const value = ids.filter(Boolean).join(" ");
+
+  return value || undefined;
+}
+
+function getInputClass(hasError) {
+  return `input-field ${hasError ? "border-red-300 bg-red-50/70" : ""}`;
+}
+
+export function LoginPanel({
+  lang,
+  copy,
+  initialMode = "login",
+  oauthErrorCode = "",
+}) {
   const router = useRouter();
-  const [mode, setMode] = useState("login");
+  const [mode, setMode] = useState(initialMode === "register" ? "register" : "login");
   const [status, setStatus] = useState("idle");
   const [message, setMessage] = useState("");
-  const [oauthError, setOauthError] = useState("");
+  const [oauthError, setOauthError] = useState(
+    oauthErrorCode ? getAuthErrorMessage(copy, oauthErrorCode) : "",
+  );
+  const [fieldErrors, setFieldErrors] = useState({});
   const [form, setForm] = useState({
     email: "",
     password: "",
@@ -46,42 +76,33 @@ export function LoginPanel({ lang, copy }) {
     birthPlace: "",
   });
 
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const errorCode = params.get("error");
-
-    setMode(getInitialModeFromUrl());
-    setOauthError(errorCode ? getAuthErrorMessage(copy, errorCode) : "");
-  }, [copy]);
-
   const isRegister = mode === "register";
-  const visibleError = useMemo(
-    () => message || oauthError,
-    [message, oauthError],
+  const modeHelper = isRegister ? copy.registerHelper : copy.loginHelper;
+  const visibleFeedback = useMemo(
+    () => (status === "success" ? copy.success : message || oauthError),
+    [copy.success, message, oauthError, status],
   );
   const feedbackId = "auth-form-feedback";
+  const passwordHelpId = "auth-password-help";
+  const isBusy = status === "loading";
 
   function updateField(field, value) {
     setForm((current) => ({
       ...current,
       [field]: value,
     }));
-  }
 
-  function validateForm() {
-    if (!isValidEmail(form.email)) {
-      return copy.errors.invalid_email;
+    if (fieldErrors[field]) {
+      setFieldErrors((current) => {
+        const next = { ...current };
+        delete next[field];
+        return next;
+      });
     }
 
-    if (form.password.length < 8) {
-      return copy.errors.weak_password;
+    if (message === copy.errors.form_summary) {
+      setMessage("");
     }
-
-    if (isRegister && (!form.name.trim() || !isValidBirthDate(form.birthDate))) {
-      return copy.errors.invalid_profile;
-    }
-
-    return "";
   }
 
   async function handleSubmit(event) {
@@ -89,13 +110,16 @@ export function LoginPanel({ lang, copy }) {
     setMessage("");
     setOauthError("");
 
-    const validationError = validateForm();
+    const nextFieldErrors = getFormErrors(form, isRegister, copy);
 
-    if (validationError) {
-      setMessage(validationError);
+    if (Object.keys(nextFieldErrors).length) {
+      setFieldErrors(nextFieldErrors);
+      setStatus("error");
+      setMessage(copy.errors.form_summary);
       return;
     }
 
+    setFieldErrors({});
     setStatus("loading");
 
     try {
@@ -121,11 +145,11 @@ export function LoginPanel({ lang, copy }) {
 
       writeStoredProfile(payload.user);
       window.dispatchEvent(new Event("astro-va:auth"));
+      setStatus("success");
       router.push(`/${lang}`);
     } catch (error) {
+      setStatus("error");
       setMessage(error.message || copy.errors.default);
-    } finally {
-      setStatus("idle");
     }
   }
 
@@ -136,7 +160,7 @@ export function LoginPanel({ lang, copy }) {
         <h2 id="auth-panel-title" className="display-font mt-3 text-2xl font-semibold text-foreground">
           {copy.panelTitle}
         </h2>
-        <p className="mt-3 text-sm leading-7 text-muted">{copy.helper}</p>
+        <p className="mt-3 text-sm leading-7 text-muted">{modeHelper}</p>
       </div>
 
       <div className="mt-5 grid grid-cols-2 gap-2 rounded-lg border border-line bg-surface-strong p-1" role="tablist" aria-label={copy.panelTitle}>
@@ -155,6 +179,8 @@ export function LoginPanel({ lang, copy }) {
               setMode(id);
               setMessage("");
               setOauthError("");
+              setFieldErrors({});
+              setStatus("idle");
             }}
             className={`focus-ring min-h-11 rounded-lg px-3 py-2 text-sm font-bold transition ${
               mode === id ? "bg-foreground text-background" : "text-foreground hover:bg-surface"
@@ -176,101 +202,161 @@ export function LoginPanel({ lang, copy }) {
         id="auth-form"
         onSubmit={handleSubmit}
         className="mt-4 grid gap-3"
-        aria-describedby={visibleError ? feedbackId : undefined}
+        aria-busy={isBusy}
+        aria-describedby={visibleFeedback ? feedbackId : undefined}
+        noValidate
       >
-        <label className="grid gap-2 text-sm font-semibold text-foreground">
+        <label className="grid gap-2 text-sm font-semibold text-foreground" htmlFor="auth-email">
           {copy.email}
-          <input
-            className="input-field"
-            type="email"
-            autoComplete="email"
-            inputMode="email"
-            value={form.email}
-            onChange={(event) => updateField("email", event.target.value)}
-            required
-          />
         </label>
+        <input
+          id="auth-email"
+          name="email"
+          className={getInputClass(Boolean(fieldErrors.email))}
+          type="email"
+          autoComplete="email"
+          inputMode="email"
+          value={form.email}
+          onChange={(event) => updateField("email", event.target.value)}
+          aria-invalid={Boolean(fieldErrors.email)}
+          aria-describedby={describeBy(fieldErrors.email ? "auth-email-error" : null)}
+          required
+        />
+        {fieldErrors.email ? (
+          <p id="auth-email-error" className="text-sm leading-6 text-red-700" role="alert">
+            {fieldErrors.email}
+          </p>
+        ) : null}
 
-        <label className="grid gap-2 text-sm font-semibold text-foreground">
+        <label className="grid gap-2 text-sm font-semibold text-foreground" htmlFor="auth-password">
           {copy.password}
-          <input
-            className="input-field"
-            type="password"
-            autoComplete={isRegister ? "new-password" : "current-password"}
-            minLength={8}
-            value={form.password}
-            onChange={(event) => updateField("password", event.target.value)}
-            required
-          />
         </label>
+        <input
+          id="auth-password"
+          name="password"
+          className={getInputClass(Boolean(fieldErrors.password))}
+          type="password"
+          autoComplete={isRegister ? "new-password" : "current-password"}
+          minLength={8}
+          value={form.password}
+          onChange={(event) => updateField("password", event.target.value)}
+          aria-invalid={Boolean(fieldErrors.password)}
+          aria-describedby={describeBy(passwordHelpId, fieldErrors.password ? "auth-password-error" : null)}
+          required
+        />
+        <p id={passwordHelpId} className="text-xs leading-5 text-muted">{copy.helper}</p>
+        {fieldErrors.password ? (
+          <p id="auth-password-error" className="text-sm leading-6 text-red-700" role="alert">
+            {fieldErrors.password}
+          </p>
+        ) : null}
 
         {isRegister ? (
           <div className="grid gap-3 sm:grid-cols-2">
-            <label className="grid gap-2 text-sm font-semibold text-foreground sm:col-span-2">
-              {copy.name}
+            <div className="grid gap-2 sm:col-span-2">
+              <label className="text-sm font-semibold text-foreground" htmlFor="auth-name">
+                {copy.name}
+              </label>
               <input
-                className="input-field"
+                id="auth-name"
+                name="name"
+                className={getInputClass(Boolean(fieldErrors.name))}
                 type="text"
                 autoComplete="name"
                 value={form.name}
                 onChange={(event) => updateField("name", event.target.value)}
+                aria-invalid={Boolean(fieldErrors.name)}
+                aria-describedby={describeBy(fieldErrors.name ? "auth-name-error" : null)}
                 required
               />
-            </label>
-            <label className="grid gap-2 text-sm font-semibold text-foreground">
-              {copy.birthDate}
+              {fieldErrors.name ? (
+                <p id="auth-name-error" className="text-sm leading-6 text-red-700" role="alert">
+                  {fieldErrors.name}
+                </p>
+              ) : null}
+            </div>
+            <div className="grid gap-2">
+              <label className="text-sm font-semibold text-foreground" htmlFor="auth-birth-date">
+                {copy.birthDate}
+              </label>
               <input
-                className="input-field"
+                id="auth-birth-date"
+                name="birthDate"
+                className={getInputClass(Boolean(fieldErrors.birthDate))}
                 type="date"
                 value={form.birthDate}
                 onChange={(event) => updateField("birthDate", event.target.value)}
+                aria-invalid={Boolean(fieldErrors.birthDate)}
+                aria-describedby={describeBy(fieldErrors.birthDate ? "auth-birth-date-error" : null)}
                 required
               />
-            </label>
-            <label className="grid gap-2 text-sm font-semibold text-foreground">
-              {copy.birthTime}
+              {fieldErrors.birthDate ? (
+                <p id="auth-birth-date-error" className="text-sm leading-6 text-red-700" role="alert">
+                  {fieldErrors.birthDate}
+                </p>
+              ) : null}
+            </div>
+            <div className="grid gap-2">
+              <label className="text-sm font-semibold text-foreground" htmlFor="auth-birth-time">
+                {copy.birthTime}
+              </label>
               <input
+                id="auth-birth-time"
+                name="birthTime"
                 className="input-field"
                 type="time"
                 value={form.birthTime}
                 onChange={(event) => updateField("birthTime", event.target.value)}
               />
-            </label>
-            <label className="grid gap-2 text-sm font-semibold text-foreground sm:col-span-2">
-              {copy.birthPlace}
+            </div>
+            <div className="grid gap-2 sm:col-span-2">
+              <label className="text-sm font-semibold text-foreground" htmlFor="auth-birth-place">
+                {copy.birthPlace}
+              </label>
               <input
+                id="auth-birth-place"
+                name="birthPlace"
                 className="input-field"
                 type="text"
                 autoComplete="address-level2"
                 value={form.birthPlace}
                 onChange={(event) => updateField("birthPlace", event.target.value)}
               />
-            </label>
+            </div>
           </div>
         ) : null}
 
         <button
           type="submit"
-          disabled={status === "loading"}
+          disabled={isBusy || status === "success"}
           className="button-primary focus-ring px-5 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-70"
         >
-          {status === "loading"
+          {isBusy
             ? copy.loading
             : isRegister
               ? copy.registerSubmit
               : copy.loginSubmit}
         </button>
 
-        {visibleError ? (
+        {visibleFeedback ? (
           <p
             id={feedbackId}
-            className="rounded-lg border border-red-300/40 bg-red-50 px-4 py-3 text-sm leading-6 text-red-700"
-            role="alert"
+            className={`rounded-lg px-4 py-3 text-sm leading-6 ${
+              status === "success"
+                ? "border border-accent/30 bg-accent-soft text-accent-strong"
+                : "border border-red-300/40 bg-red-50 text-red-700"
+            }`}
+            role={status === "success" ? "status" : "alert"}
           >
-            {visibleError}
+            {visibleFeedback}
           </p>
         ) : null}
       </form>
+
+      <div className="mt-4 rounded-lg border border-line bg-surface-strong px-4 py-3">
+        <h3 className="text-sm font-bold text-foreground">{copy.helpTitle}</h3>
+        <p className="mt-2 text-sm leading-6 text-muted">{copy.help}</p>
+      </div>
 
       <p className="mt-4 text-xs leading-6 text-muted">{copy.privacy}</p>
     </section>

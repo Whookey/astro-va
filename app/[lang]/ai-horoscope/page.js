@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { AiHoroscopeForm } from "@/components/ai-horoscope-form";
+import { GuideLinks } from "@/components/guide-links";
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -193,6 +194,23 @@ export default async function AiHoroscopePage({ params }) {
               </div>
             </article>
           </section>
+
+          <div className="mt-8">
+            <GuideLinks
+              lang={lang}
+              title={
+                lang === "tr"
+                  ? "Kişisel yorumu daha sakin bağlama oturt"
+                  : "Put the personal reading in calmer context"
+              }
+              description={
+                lang === "tr"
+                  ? "Doğum tarihinden çıkan kısa notu haftalık ritim, burç özellikleri ve temel astroloji rehberleriyle tamamla."
+                  : "Pair the short birth-date note with weekly rhythm, sign traits, and beginner guide context."
+              }
+              keys={["weeklyHoroscopes", "zodiacTraits", "astrologyBasics"]}
+            />
+          </div>
         </main>
         <SiteFooter lang={lang} copy={copy.footer} />
       </div>

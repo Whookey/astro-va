@@ -66,6 +66,9 @@ async function assertPage(path, expectedText) {
     "Sponsor space",
     "Sponsor alanı",
     "Do not fill this out",
+    "Website",
+    "form becomes interactive",
+    "The form becomes ready",
   ]) {
     if (html.includes(placeholder)) {
       throw new Error(`${path} included low-trust placeholder text: ${placeholder}`);
@@ -111,8 +114,8 @@ try {
     ["/tr/ai-horoscope", "Örnek çıktı"],
     ["/en/tools/who-will-text-you-today", "How to use it"],
     ["/tr/tools/bugun-sana-kim-yazacak", "Nasıl kullanılır?"],
-    ["/en/tools/love-compatibility-calculator", "Related sign readings"],
-    ["/tr/tools/ask-uyumu-hesaplayici", "İlgili burç okumaları"],
+    ["/en/tools/love-compatibility-calculator", "Give the result context"],
+    ["/tr/tools/ask-uyumu-hesaplayici", "Sonucu bağlama oturt"],
     ["/en/tools/lucky-number-generator", "lucky number"],
     ["/tr/tools/sansli-sayi-uretici", "şanslı sayı"],
     ["/en/about", "How content is created"],

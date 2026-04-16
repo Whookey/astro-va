@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { ContextualLinks } from "@/components/contextual-links";
 import { DeepGuideCard } from "@/components/deep-guide-card";
 import { EmailSignup } from "@/components/email-signup";
 import { GuideLinks } from "@/components/guide-links";
@@ -12,6 +13,7 @@ import { formatDisplayDate } from "@/lib/date";
 import { editorialLastUpdated, getDailyReadingContent } from "@/lib/editorial";
 import { getTodaysHoroscope } from "@/lib/horoscopes";
 import { getDictionary, isSupportedLocale } from "@/lib/i18n";
+import { getSignDiscoveryLinks } from "@/lib/internal-links";
 import { getDeepGuidePath } from "@/lib/routes";
 import {
   buildArticleJsonLd,
@@ -134,6 +136,7 @@ export default async function HoroscopePage({ params }) {
       : `Today's love, career, money, wellness, and luck horoscope for ${zodiac.names.en}.`;
   const relatedSigns = getRelatedSigns(zodiac.key);
   const dailyContent = getDailyReadingContent(zodiac, lang);
+  const signDiscoveryLinks = getSignDiscoveryLinks(lang, zodiac);
 
   return (
     <div className="page-shell min-h-screen">
@@ -361,6 +364,23 @@ export default async function HoroscopePage({ params }) {
               </article>
             </div>
           </section>
+
+          <div className="mt-8">
+            <ContextualLinks
+              eyebrow={lang === "tr" ? "Okuma yolu" : "Reading path"}
+              title={
+                lang === "tr"
+                  ? `${zodiac.names.tr} sayfasından sonra nereye geçmeli?`
+                  : `Where to go after the ${zodiac.names.en} reading`
+              }
+              description={
+                lang === "tr"
+                  ? "Günlük yorumu haftalık bağlam, burç profili ve hafif araçlarla aynı konu kümesine bağla."
+                  : "Connect the daily note to weekly context, sign traits, and light tools in the same topic cluster."
+              }
+              items={signDiscoveryLinks}
+            />
+          </div>
 
           <div className="mt-8">
             <GuideLinks

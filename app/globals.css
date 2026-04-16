@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f3fbf6;
-  --foreground: #10231a;
-  --surface: rgba(255, 255, 255, 0.86);
-  --surface-strong: rgba(232, 246, 238, 0.9);
-  --muted: #53665c;
-  --accent: #0f9f7a;
-  --accent-strong: #086b55;
-  --accent-soft: rgba(15, 159, 122, 0.12);
-  --gold: #a96514;
-  --gold-soft: rgba(169, 101, 20, 0.12);
-  --line: rgba(16, 35, 26, 0.14);
-  --shadow: 0 18px 48px rgba(26, 65, 47, 0.16);
-  --shadow-soft: 0 10px 28px rgba(26, 65, 47, 0.1);
+  --background: #f7faf8;
+  --foreground: #151f1d;
+  --surface: rgba(255, 255, 255, 0.9);
+  --surface-strong: rgba(242, 247, 245, 0.94);
+  --muted: #5a6865;
+  --accent: #0f9488;
+  --accent-strong: #0b6f66;
+  --accent-soft: rgba(15, 148, 136, 0.12);
+  --gold: #9f4f68;
+  --gold-soft: rgba(159, 79, 104, 0.12);
+  --line: rgba(21, 31, 29, 0.13);
+  --shadow: 0 18px 48px rgba(32, 52, 49, 0.16);
+  --shadow-soft: 0 10px 28px rgba(32, 52, 49, 0.09);
 }
 
 @theme inline {
@@ -50,8 +50,7 @@ html {
 body {
   margin: 0;
   background:
-    radial-gradient(circle at 15% 0%, rgba(15, 159, 122, 0.13), transparent 28rem),
-    linear-gradient(135deg, rgba(243, 251, 246, 0.98), rgba(252, 255, 252, 0.98) 42%, rgba(235, 248, 241, 1)),
+    linear-gradient(135deg, rgba(247, 250, 248, 0.98), rgba(239, 248, 245, 0.98) 52%, rgba(251, 246, 248, 0.98)),
     var(--background);
   color: var(--foreground);
   font-family: var(--font-manrope), sans-serif;
@@ -93,7 +92,7 @@ img {
   min-height: 100vh;
   overflow-x: clip;
   background:
-    linear-gradient(180deg, rgba(243, 251, 246, 0.98), rgba(250, 254, 251, 0.98) 56%, rgba(233, 247, 239, 1)),
+    linear-gradient(180deg, rgba(247, 250, 248, 0.98), rgba(252, 254, 253, 0.98) 58%, rgba(238, 248, 244, 1)),
     var(--background);
 }
 
@@ -105,8 +104,8 @@ img {
   pointer-events: none;
   opacity: 0.16;
   background-image:
-    linear-gradient(rgba(16, 35, 26, 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(16, 35, 26, 0.1) 1px, transparent 1px);
+    linear-gradient(rgba(21, 31, 29, 0.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(21, 31, 29, 0.09) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.6), transparent 82%);
 }
@@ -142,12 +141,12 @@ img {
 
 .card-hover:hover {
   transform: translateY(-2px);
-  border-color: rgba(15, 159, 122, 0.34);
+  border-color: rgba(15, 148, 136, 0.34);
   box-shadow: var(--shadow);
 }
 
 .focus-ring:focus-visible {
-  outline: 3px solid rgba(15, 159, 122, 0.34);
+  outline: 3px solid rgba(15, 148, 136, 0.34);
   outline-offset: 3px;
 }
 
@@ -169,10 +168,10 @@ img {
 }
 
 .button-primary {
-  border: 1px solid rgba(8, 107, 85, 0.28);
-  background: #08795f;
+  border: 1px solid rgba(11, 111, 102, 0.28);
+  background: #0b746b;
   color: #ffffff;
-  box-shadow: 0 12px 30px rgba(8, 107, 85, 0.2);
+  box-shadow: 0 12px 30px rgba(11, 111, 102, 0.19);
 }
 
 .button-secondary {
@@ -207,18 +206,27 @@ img {
 
 .input-field:focus-visible {
   outline: none;
-  border-color: rgba(15, 159, 122, 0.72);
-  box-shadow: 0 0 0 4px rgba(15, 159, 122, 0.14);
+  border-color: rgba(15, 148, 136, 0.72);
+  box-shadow: 0 0 0 4px rgba(15, 148, 136, 0.14);
+}
+
+.input-field[aria-invalid="true"] {
+  border-color: rgba(220, 38, 38, 0.58);
+  background: rgba(254, 242, 242, 0.9);
 }
 
 .form-honeypot {
   position: absolute;
-  left: -10000px;
+  inset-block-start: 0;
+  inset-inline-start: -10000px;
   width: 1px;
   height: 1px;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
   overflow: hidden;
   opacity: 0;
   pointer-events: none;
+  white-space: nowrap;
 }
 
 .eyebrow {
@@ -270,7 +278,7 @@ img {
   border: 1px solid var(--line);
   border-radius: 8px;
   background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(228, 246, 237, 0.88)),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(238, 248, 244, 0.9)),
     var(--surface);
   box-shadow: var(--shadow-soft);
 }

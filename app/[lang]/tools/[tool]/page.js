@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 
 import { CompatibilityTool } from "@/components/compatibility-tool";
+import { ContextualLinks } from "@/components/contextual-links";
 import { GuideLinks } from "@/components/guide-links";
 import { JsonLd } from "@/components/json-ld";
 import { LuckyNumberTool } from "@/components/lucky-number-tool";
@@ -11,6 +11,7 @@ import { SiteHeader } from "@/components/site-header";
 import { TextingTool } from "@/components/texting-tool";
 import { getToolPageContent } from "@/lib/editorial";
 import { getDictionary, isSupportedLocale } from "@/lib/i18n";
+import { getToolDiscoveryLinks } from "@/lib/internal-links";
 import {
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
@@ -20,7 +21,6 @@ import {
   getBaseUrl,
 } from "@/lib/seo";
 import { getLocalizedToolPath, getToolBySlug, getToolStaticParams, toolDefinitions } from "@/lib/tools";
-import { getLocalizedZodiacPath, getZodiacByKey } from "@/lib/zodiac";
 
 const toolComponentMap = {
   texting: TextingTool,
@@ -33,43 +33,6 @@ const guideKeysByTool = {
   compatibility: ["zodiacCompatibility", "zodiacTraits", "astrologyBasics"],
   "lucky-number": ["weeklyHoroscopes", "monthlyHoroscopes", "astrologyTerms"],
 };
-
-function ToolStaticFallback({ copy, language, toolContent }) {
-  const fields = Object.entries(copy.fields || {});
-
-  return (
-    <div className="grid gap-4 rounded-lg border border-line bg-surface-strong p-5">
-      <p className="text-sm leading-7 text-muted">
-        {language === "tr"
-          ? "Form etkileşime açılırken nasıl kullanılır bölümünü okuyabilirsin. Sayfa boş değil; sonuç örneği ve güven notları hemen aşağıda."
-          : "While the tool becomes interactive, you can read the usage notes on this page. The form becomes ready in a moment."}
-      </p>
-      <div className="grid gap-3">
-        {fields.map(([field, label]) => (
-          <label key={field} className="grid gap-2 text-sm font-medium text-foreground">
-            {label}
-            <input
-              className="input-field"
-              disabled
-              placeholder={language === "tr" ? "Hazırlanıyor" : "Preparing"}
-            />
-          </label>
-        ))}
-        <button
-          type="button"
-          disabled
-          className="button-primary focus-ring px-5 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-70"
-        >
-          {copy.submit}
-        </button>
-      </div>
-      <div className="rounded-lg border border-line bg-surface px-4 py-3">
-        <h3 className="text-sm font-bold text-foreground">{copy.resultTitle}</h3>
-        <p className="mt-2 text-sm leading-7 text-muted">{toolContent.example}</p>
-      </div>
-    </div>
-  );
-}
 
 export const dynamicParams = false;
 
@@ -139,6 +102,12 @@ export default async function ToolPage({ params }) {
     notFound();
   }
 
+  const contextualLinks = getToolDiscoveryLinks(
+    lang,
+    toolDefinition.key,
+    toolContent.relatedSigns,
+  );
+
   return (
     <div className="page-shell min-h-screen">
       <JsonLd
@@ -178,21 +147,11 @@ export default async function ToolPage({ params }) {
                 {toolContent.what}
               </p>
               <div className="mt-8">
-                <Suspense
-                  fallback={
-                    <ToolStaticFallback
-                      copy={toolCopy}
-                      language={lang}
-                      toolContent={toolContent}
-                    />
-                  }
-                >
-                  <ToolComponent
-                    copy={toolCopy}
-                    shareCopy={copy.tools.share}
-                    language={lang}
-                  />
-                </Suspense>
+                <ToolComponent
+                  copy={toolCopy}
+                  shareCopy={copy.tools.share}
+                  language={lang}
+                />
               </div>
             </article>
 
@@ -225,32 +184,17 @@ export default async function ToolPage({ params }) {
           </section>
 
           <section className="scroll-reveal mt-8 grid gap-4 lg:grid-cols-[1fr_0.9fr]">
-            <article className="glass-panel p-6 sm:p-8">
-              <h2 className="display-font text-2xl font-semibold text-foreground sm:text-3xl">
-                {lang === "tr" ? "İlgili burç okumaları" : "Related sign readings"}
-              </h2>
-              <p className="mt-3 text-sm leading-7 text-muted">
-                {lang === "tr"
-                  ? "Sonucu eğlenceli tut, sonra günlük burç sayfalarından daha sakin bir bağlam al."
-                  : "Keep the result playful, then use daily sign pages for calmer context."}
-              </p>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {toolContent.relatedSigns.map((key) => {
-                  const sign = getZodiacByKey(key);
-
-                  return sign ? (
-                    <Link
-                      prefetch={false}
-                      key={key}
-                      href={getLocalizedZodiacPath(lang, key)}
-                      className="focus-ring inline-flex min-h-11 items-center rounded-lg border border-line bg-surface-strong px-4 py-2 text-sm font-semibold text-foreground transition hover:bg-surface"
-                    >
-                      {sign.names[lang]}
-                    </Link>
-                  ) : null;
-                })}
-              </div>
-            </article>
+            <ContextualLinks
+              compact
+              eyebrow={lang === "tr" ? "Sonraki adım" : "Next step"}
+              title={lang === "tr" ? "Sonucu bağlama oturt" : "Give the result context"}
+              description={
+                lang === "tr"
+                  ? "Mini sonucu hafif tut; burç sayfaları ve rehberlerle daha sakin bir okuma yolu aç."
+                  : "Keep the mini result light, then continue through sign pages and guide context."
+              }
+              items={contextualLinks}
+            />
 
             <article className="glass-panel p-6 sm:p-8">
               <h2 className="display-font text-2xl font-semibold text-foreground sm:text-3xl">
@@ -279,11 +223,11 @@ export default async function ToolPage({ params }) {
           <div className="mt-8">
             <GuideLinks
               lang={lang}
-              title={lang === "tr" ? "Sonucu bağlama oturt" : "Put the result in context"}
+              title={lang === "tr" ? "Sonucu daha sakin oku" : "Read the result with context"}
               description={
                 lang === "tr"
-                  ? "Mini araçları eğlenceli tut; daha sakin kararlar için burç rehberleriyle devam et."
-                  : "Keep the mini tool playful, then continue with calmer guide pages for context."
+                  ? "Mini araçları eğlenceli tut; daha iyi kararlar için ilgili rehberlerle devam et."
+                  : "Keep the mini tool playful, then continue with guide pages for better context."
               }
               keys={guideKeysByTool[toolDefinition.key]}
             />

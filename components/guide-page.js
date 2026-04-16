@@ -9,6 +9,7 @@ import { formatDisplayDate } from "@/lib/date";
 import { editorialLastUpdated } from "@/lib/editorial";
 import { getGuideCopy, getGuidePath } from "@/lib/guide-pages";
 import { getDictionary } from "@/lib/i18n";
+import { getGuideDiscoveryLinks } from "@/lib/internal-links";
 import { getDeepGuidePath } from "@/lib/routes";
 import {
   buildArticleJsonLd,
@@ -18,7 +19,7 @@ import {
   getBaseUrl,
 } from "@/lib/seo";
 import { getLocalizedToolPath } from "@/lib/tools";
-import { getLocalizedZodiacPath, getZodiacByKey, zodiacSigns } from "@/lib/zodiac";
+import { getLocalizedZodiacPath, getZodiacByKey } from "@/lib/zodiac";
 
 function getRelatedSignItems(keys, lang) {
   return keys
@@ -42,6 +43,7 @@ export function GuidePage({ lang, guideKey }) {
   const lastUpdated = formatDisplayDate(new Date(editorialLastUpdated), lang);
   const relatedSigns = getRelatedSignItems(guide.relatedSigns || [], lang);
   const moreGuideKeys = guide.relatedGuides || [];
+  const guideDiscoveryLinks = getGuideDiscoveryLinks(lang, guideKey, guide.relatedSigns || []);
 
   return (
     <div className="page-shell min-h-screen">
@@ -175,17 +177,21 @@ export function GuidePage({ lang, guideKey }) {
 
               <article>
                 <p className="eyebrow">
-                  {lang === "tr" ? "Tüm burçlar" : "All signs"}
+                  {lang === "tr" ? "Araç ve bağlam" : "Tools and context"}
                 </p>
-                <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                  {zodiacSigns.map((sign) => (
+                <h2 className="display-font mt-3 text-2xl font-semibold text-foreground sm:text-3xl">
+                  {lang === "tr" ? "Okumayı kullanılır hale getir" : "Make the reading usable"}
+                </h2>
+                <div className="mt-5 grid gap-3">
+                  {guideDiscoveryLinks.slice(2).map((item) => (
                     <Link
                       prefetch={false}
-                      key={sign.key}
-                      href={getLocalizedZodiacPath(lang, sign.key)}
-                      className="focus-ring rounded-lg border border-line bg-surface-strong px-3 py-3 text-center text-sm font-semibold text-foreground transition hover:bg-surface"
+                      key={`${item.href}-${item.label}`}
+                      href={item.href}
+                      className="focus-ring rounded-lg border border-line bg-surface-strong px-4 py-3 transition hover:bg-surface"
                     >
-                      {sign.names[lang]}
+                      <h3 className="text-sm font-bold text-foreground">{item.label}</h3>
+                      <p className="mt-2 text-sm leading-6 text-muted">{item.description}</p>
                     </Link>
                   ))}
                 </div>

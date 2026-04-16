@@ -20,10 +20,13 @@ export async function generateMetadata({ params }) {
   });
 }
 
-export default async function LoginPage({ params }) {
+export default async function LoginPage({ params, searchParams }) {
   const { lang } = await params;
+  const query = await searchParams;
   const siteCopy = getDictionary(lang);
   const copy = getLoginCopy(lang);
+  const initialMode = query?.mode === "register" ? "register" : "login";
+  const oauthErrorCode = typeof query?.error === "string" ? query.error : "";
 
   return (
     <div className="page-shell min-h-screen">
@@ -67,7 +70,12 @@ export default async function LoginPage({ params }) {
               </div>
             </article>
 
-            <LoginPanel lang={lang} copy={copy} />
+            <LoginPanel
+              lang={lang}
+              copy={copy}
+              initialMode={initialMode}
+              oauthErrorCode={oauthErrorCode}
+            />
           </section>
 
           <section className="scroll-reveal mt-8 glass-panel p-6 sm:p-8">

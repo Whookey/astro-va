@@ -60,7 +60,23 @@ function buildReading({ lang, form, zodiac }) {
   return `${name}, your birth date highlights ${zodiac.names.en} energy, and today asks for a cleaner choice around ${focus.toLowerCase()}. ${timePhrase} does not make the reading absolute; it simply opens a symbolic way to notice your rhythm. Keep the theme of ${zodiac.vibe.en.toLowerCase()}: steady your body and attention first, then choose one clear next step. With a ${tone.toLowerCase()} tone, the message is this: when you become honest without forcing yourself, relationships and work both start to move with less friction.`;
 }
 
+const helperCopy = {
+  en: {
+    emptyTitle: "Your reflection will appear here",
+    empty:
+      "Choose a focus and tone, then create a short note you can use as a calm check-in.",
+    loading: "Preparing your personal reflection...",
+  },
+  tr: {
+    emptyTitle: "Yansıman burada görünecek",
+    empty:
+      "Odak ve ton seç, sonra sakin bir kontrol gibi kullanabileceğin kısa notu oluştur.",
+    loading: "Kişisel yansıman hazırlanıyor...",
+  },
+};
+
 export function AiHoroscopeForm({ lang, copy }) {
+  const helper = helperCopy[lang] || helperCopy.en;
   const [form, setForm] = useState({
     name: "",
     birthDate: "",
@@ -68,7 +84,7 @@ export function AiHoroscopeForm({ lang, copy }) {
     focusArea: "energy",
     tone: "soft",
   });
-  const [status, setStatus] = useState({ error: "", text: "" });
+  const [status, setStatus] = useState({ mode: "idle", error: "", text: "" });
 
   const focusOptions = copy.form.options.focusArea;
   const toneOptions = copy.form.options.tone;
@@ -88,68 +104,88 @@ export function AiHoroscopeForm({ lang, copy }) {
     event.preventDefault();
 
     if (!isValidBirthDate(form.birthDate) || !zodiac) {
-      setStatus({ error: copy.invalidDate, text: "" });
+      setStatus({ mode: "error", error: copy.invalidDate, text: "" });
       return;
     }
 
-    const text = buildReading({
-      lang,
-      form: {
-        ...form,
-        focusOptions,
-        toneOptions,
-      },
-      zodiac,
-    });
+    setStatus({ mode: "loading", error: "", text: "" });
 
-    window.localStorage.setItem(
-      "astro-va:personal-reading",
-      JSON.stringify({ ...form, text, zodiac: zodiac.key, createdAt: new Date().toISOString() }),
-    );
-    setStatus({ error: "", text });
+    window.requestAnimationFrame(() => {
+      const text = buildReading({
+        lang,
+        form: {
+          ...form,
+          focusOptions,
+          toneOptions,
+        },
+        zodiac,
+      });
+
+      window.localStorage.setItem(
+        "astro-va:personal-reading",
+        JSON.stringify({ ...form, text, zodiac: zodiac.key, createdAt: new Date().toISOString() }),
+      );
+      setStatus({ mode: "success", error: "", text });
+    });
   }
 
   return (
     <div className="grid gap-5">
-      <form onSubmit={handleSubmit} className="grid gap-4">
-        <label className="grid gap-2 text-sm font-medium text-foreground">
+      <form onSubmit={handleSubmit} className="grid gap-4" noValidate>
+        <label className="grid gap-2 text-sm font-medium text-foreground" htmlFor="ai-name">
           {copy.form.name}
-          <input
-            type="text"
-            value={form.name}
-            onChange={(event) => updateField("name", event.target.value)}
-            className="input-field"
-            autoComplete="given-name"
-          />
         </label>
+        <input
+          id="ai-name"
+          name="name"
+          type="text"
+          value={form.name}
+          onChange={(event) => updateField("name", event.target.value)}
+          className="input-field"
+          autoComplete="given-name"
+        />
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <label className="grid gap-2 text-sm font-medium text-foreground">
-            {copy.form.birthDate}
+          <div className="grid gap-2">
+            <label className="text-sm font-medium text-foreground" htmlFor="ai-birth-date">
+              {copy.form.birthDate}
+            </label>
             <input
+              id="ai-birth-date"
+              name="birthDate"
               type="date"
               required
               value={form.birthDate}
               onChange={(event) => updateField("birthDate", event.target.value)}
               className="input-field"
+              aria-invalid={status.mode === "error" && Boolean(status.error)}
+              aria-describedby={status.error ? "ai-horoscope-error" : undefined}
             />
-          </label>
+          </div>
 
-          <label className="grid gap-2 text-sm font-medium text-foreground">
-            {copy.form.birthTime}
+          <div className="grid gap-2">
+            <label className="text-sm font-medium text-foreground" htmlFor="ai-birth-time">
+              {copy.form.birthTime}
+            </label>
             <input
+              id="ai-birth-time"
+              name="birthTime"
               type="time"
               value={form.birthTime}
               onChange={(event) => updateField("birthTime", event.target.value)}
               className="input-field"
             />
-          </label>
+          </div>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <label className="grid gap-2 text-sm font-medium text-foreground">
-            {copy.form.focusArea}
+          <div className="grid gap-2">
+            <label className="text-sm font-medium text-foreground" htmlFor="ai-focus-area">
+              {copy.form.focusArea}
+            </label>
             <select
+              id="ai-focus-area"
+              name="focusArea"
               value={form.focusArea}
               onChange={(event) => updateField("focusArea", event.target.value)}
               className="input-field"
@@ -160,11 +196,15 @@ export function AiHoroscopeForm({ lang, copy }) {
                 </option>
               ))}
             </select>
-          </label>
+          </div>
 
-          <label className="grid gap-2 text-sm font-medium text-foreground">
-            {copy.form.tone}
+          <div className="grid gap-2">
+            <label className="text-sm font-medium text-foreground" htmlFor="ai-tone">
+              {copy.form.tone}
+            </label>
             <select
+              id="ai-tone"
+              name="tone"
               value={form.tone}
               onChange={(event) => updateField("tone", event.target.value)}
               className="input-field"
@@ -175,46 +215,68 @@ export function AiHoroscopeForm({ lang, copy }) {
                 </option>
               ))}
             </select>
-          </label>
+          </div>
         </div>
 
         <p className="text-sm leading-7 text-muted">{copy.form.helper}</p>
 
-        <button type="submit" className="button-primary focus-ring px-6 py-3 text-sm">
-          {copy.form.submit}
+        <button
+          type="submit"
+          disabled={status.mode === "loading"}
+          className="button-primary focus-ring px-6 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-70"
+        >
+          {status.mode === "loading" ? helper.loading : copy.form.submit}
         </button>
       </form>
 
-      {status.error ? (
-        <p className="text-sm text-rose-200" role="alert">
-          {status.error}
-        </p>
-      ) : null}
-
-      {status.text ? (
-        <section className="rounded-lg border border-line bg-surface-strong p-5" role="status">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+      <div aria-live="polite">
+        {status.mode === "loading" ? (
+          <section className="rounded-lg border border-line bg-surface-strong p-5" role="status">
             <h2 className="display-font text-2xl font-semibold text-foreground">
               {copy.resultTitle}
             </h2>
-            {zodiac ? (
-              <span className="rounded-lg bg-accent-soft px-3 py-1 text-sm font-semibold text-accent-strong">
-                {zodiac.names[lang]}
-              </span>
-            ) : null}
-          </div>
-          <p className="mt-4 text-sm leading-7 text-foreground sm:text-base">
-            {status.text}
-          </p>
-          <button
-            type="button"
-            onClick={() => setStatus({ error: "", text: "" })}
-            className="button-secondary focus-ring mt-5 px-5 py-3 text-sm"
+            <p className="mt-3 text-sm leading-7 text-muted">{helper.loading}</p>
+          </section>
+        ) : status.error ? (
+          <p
+            id="ai-horoscope-error"
+            className="rounded-lg border border-red-300/40 bg-red-50 px-4 py-3 text-sm leading-6 text-red-700"
+            role="alert"
           >
-            {copy.resetCta}
-          </button>
-        </section>
-      ) : null}
+            {status.error}
+          </p>
+        ) : status.text ? (
+          <section className="rounded-lg border border-line bg-surface-strong p-5" role="status">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="display-font text-2xl font-semibold text-foreground">
+                {copy.resultTitle}
+              </h2>
+              {zodiac ? (
+                <span className="rounded-lg bg-accent-soft px-3 py-1 text-sm font-semibold text-accent-strong">
+                  {zodiac.names[lang]}
+                </span>
+              ) : null}
+            </div>
+            <p className="mt-4 text-sm leading-7 text-foreground sm:text-base">
+              {status.text}
+            </p>
+            <button
+              type="button"
+              onClick={() => setStatus({ mode: "idle", error: "", text: "" })}
+              className="button-secondary focus-ring mt-5 px-5 py-3 text-sm"
+            >
+              {copy.resetCta}
+            </button>
+          </section>
+        ) : (
+          <section className="rounded-lg border border-line bg-surface-strong p-5">
+            <h2 className="display-font text-xl font-semibold text-foreground">
+              {helper.emptyTitle}
+            </h2>
+            <p className="mt-3 text-sm leading-7 text-muted">{helper.empty}</p>
+          </section>
+        )}
+      </div>
     </div>
   );
 }

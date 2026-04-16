@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+import { HoneypotField } from "@/components/honeypot-field";
+
 const copyByLang = {
   en: {
     name: "Name",
@@ -95,16 +97,7 @@ export function ContactForm({ lang }) {
     >
       <input type="hidden" name="form-name" value="contact" />
       <input type="hidden" name="language" value={lang} />
-      <div className="form-honeypot" aria-hidden="true">
-        <label htmlFor="contact-website">Website</label>
-        <input
-          id="contact-website"
-          name="bot-field"
-          tabIndex={-1}
-          autoComplete="off"
-          defaultValue=""
-        />
-      </div>
+      <HoneypotField id="contact-bot-field" />
 
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="grid gap-2 text-sm font-semibold text-foreground">

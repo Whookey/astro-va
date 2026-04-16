@@ -79,9 +79,17 @@ assert.match(read("components/email-signup.js"), /fetch\("\/__forms\.html"/);
 assert.match(read("components/contact-form.js"), /fetch\("\/__forms\.html"/);
 assert.equal(read("components/email-signup.js").includes("Do not fill this out"), false);
 assert.equal(read("components/contact-form.js").includes("Do not fill this out"), false);
+assert.equal(read("components/email-signup.js").includes("Website"), false);
+assert.equal(read("components/contact-form.js").includes("Website"), false);
+assert.match(read("components/honeypot-field.js"), /aria-hidden="true"/);
 
 const loginPageSource = read("app/[lang]/login/page.js");
 assert.match(loginPageSource, /getLoginCopy/);
 assert.equal(loginPageSource.includes("Suspense"), false);
+
+assert.match(toolPageSource, /ContextualLinks/);
+assert.equal(toolPageSource.includes("Suspense"), false);
+assert.equal(toolPageSource.includes("form becomes interactive"), false);
+assert.match(read("lib/internal-links.js"), /getSignDiscoveryLinks/);
 
 console.log("Smoke checks passed: localized routes, content structure, gated ads, tools, and sitemap.");

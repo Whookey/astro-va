@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+import { HoneypotField } from "@/components/honeypot-field";
+
 const copyByLang = {
   en: {
     eyebrow: "Weekly note",
@@ -111,16 +113,7 @@ export function EmailSignup({ lang }) {
           className="grid gap-3"
         >
           <input type="hidden" name="form-name" value="newsletter" />
-          <div className="form-honeypot" aria-hidden="true">
-            <label htmlFor="newsletter-website">Website</label>
-            <input
-              id="newsletter-website"
-              name="bot-field"
-              tabIndex={-1}
-              autoComplete="off"
-              defaultValue=""
-            />
-          </div>
+          <HoneypotField id="newsletter-bot-field" />
           <label className="grid gap-2 text-sm font-semibold text-foreground">
             {copy.label}
             <input
