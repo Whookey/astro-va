@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { writeStoredProfile } from "@/lib/auth-client";
@@ -58,6 +58,7 @@ export function LoginPanel({
   copy,
   initialMode = "login",
   oauthErrorCode = "",
+  googleAuthAvailable = false,
 }) {
   const router = useRouter();
   const [mode, setMode] = useState(initialMode === "register" ? "register" : "login");
@@ -85,6 +86,21 @@ export function LoginPanel({
   const feedbackId = "auth-form-feedback";
   const passwordHelpId = "auth-password-help";
   const isBusy = status === "loading";
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get("mode") === "register") {
+      setMode("register");
+    }
+
+    const errorCode = params.get("error");
+
+    if (errorCode) {
+      setOauthError(getAuthErrorMessage(copy, errorCode));
+      setStatus("error");
+    }
+  }, [copy]);
 
   function updateField(field, value) {
     setForm((current) => ({
@@ -191,12 +207,18 @@ export function LoginPanel({
         ))}
       </div>
 
-      <Link
-        href={`/api/auth/google?lang=${lang}`}
-        className="button-secondary focus-ring mt-4 w-full px-5 py-3 text-sm"
-      >
-        {copy.google}
-      </Link>
+      {googleAuthAvailable ? (
+        <Link
+          href={`/api/auth/google?lang=${lang}`}
+          className="button-secondary focus-ring mt-4 w-full px-5 py-3 text-sm"
+        >
+          {copy.google}
+        </Link>
+      ) : (
+        <p className="mt-4 rounded-lg border border-line bg-surface-strong px-4 py-3 text-sm leading-6 text-muted">
+          {copy.errors.google_config}
+        </p>
+      )}
 
       <form
         id="auth-form"
@@ -356,6 +378,18 @@ export function LoginPanel({
       <div className="mt-4 rounded-lg border border-line bg-surface-strong px-4 py-3">
         <h3 className="text-sm font-bold text-foreground">{copy.helpTitle}</h3>
         <p className="mt-2 text-sm leading-6 text-muted">{copy.help}</p>
+      </div>
+
+      <div className="mt-3 rounded-lg border border-line bg-surface-strong px-4 py-3">
+        <h3 className="text-sm font-bold text-foreground">{copy.recoveryTitle}</h3>
+        <p className="mt-2 text-sm leading-6 text-muted">{copy.recovery}</p>
+        <Link
+          prefetch={false}
+          href={`/${lang}/contact?topic=account`}
+          className="focus-ring mt-3 inline-flex min-h-11 items-center rounded-lg text-sm font-bold text-accent-strong underline-offset-4 hover:underline"
+        >
+          {copy.recoveryCta}
+        </Link>
       </div>
 
       <p className="mt-4 text-xs leading-6 text-muted">{copy.privacy}</p>

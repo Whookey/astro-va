@@ -90,12 +90,43 @@ async function assertRedirect(path, destination) {
   }
 }
 
+async function assertGoogleStartRoute() {
+  const response = await fetch(`${baseUrl}/api/auth/google?lang=en`, { redirect: "manual" });
+  const location = response.headers.get("location") || "";
+
+  if (![302, 307, 308].includes(response.status)) {
+    throw new Error(`/api/auth/google returned ${response.status}, expected redirect`);
+  }
+
+  if (
+    !location.endsWith("/en/login?error=google_config") &&
+    !location.startsWith("https://accounts.google.com/")
+  ) {
+    throw new Error(`/api/auth/google redirected to unexpected location: ${location}`);
+  }
+}
+
+async function assertJson(path, options, expectedStatus, expectedCode) {
+  const response = await fetch(`${baseUrl}${path}`, options);
+  const payload = await response.json();
+
+  if (response.status !== expectedStatus) {
+    throw new Error(`${path} returned ${response.status}, expected ${expectedStatus}`);
+  }
+
+  if (expectedCode && payload?.error?.code !== expectedCode) {
+    throw new Error(`${path} returned code ${payload?.error?.code}, expected ${expectedCode}`);
+  }
+
+  return payload;
+}
+
 try {
   await waitForServer();
 
   const checks = [
-    ["/en", "Daily astrology"],
-    ["/tr", "Günlük astroloji"],
+    ["/en", "Start free, personalize only when it helps"],
+    ["/tr", "Ücretsiz başla, yalnızca işine yararsa kişiselleştir"],
     ["/en/horoscopes", "How to use the daily horoscope pages"],
     ["/tr/horoscopes", "Günlük burç sayfaları nasıl kullanılır?"],
     ["/en/aries-daily-horoscope", "How to read today's Aries horoscope"],
@@ -120,10 +151,10 @@ try {
     ["/tr/tools/sansli-sayi-uretici", "şanslı sayı"],
     ["/en/about", "How content is created"],
     ["/tr/about", "İçerik nasıl oluşturulur?"],
-    ["/en/contact", "Good reasons to write"],
-    ["/tr/contact", "Yazmak için iyi nedenler"],
-    ["/en/login", "Do not search for your sign"],
-    ["/tr/login", "Burcunu her gelişinde"],
+    ["/en/contact", "Account help"],
+    ["/tr/contact?topic=account", "Hesap desteği"],
+    ["/en/login", "Request account help"],
+    ["/tr/login", "Hesap desteği iste"],
     ["/en/privacy", "Privacy Policy"],
     ["/tr/privacy", "Gizlilik Politikası"],
     ["/en/terms", "Terms of Service"],
@@ -140,8 +171,37 @@ try {
   await assertRedirect("/tr/premium", "/tr/derin-rehber");
   await assertRedirect("/tr/deep-guide", "/tr/derin-rehber");
   await assertRedirect("/en/derin-rehber", "/en/deep-guide");
+  await assertGoogleStartRoute();
 
-  console.log("Local route smoke passed: major pages, guide clusters, forms, sitemap, and redirects verified.");
+  const mePayload = await assertJson("/api/auth/me?lang=en", undefined, 200);
+
+  if (mePayload.user !== null) {
+    throw new Error("/api/auth/me should return null user without a session");
+  }
+
+  await assertJson(
+    "/api/auth/login",
+    {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({}),
+    },
+    400,
+    "missing_credentials",
+  );
+  await assertJson("/api/auth/logout", { method: "POST" }, 200);
+  await assertJson(
+    "/api/profile",
+    {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({}),
+    },
+    401,
+    "not_authenticated",
+  );
+
+  console.log("Local route smoke passed: major pages, guide clusters, forms, auth guards, sitemap, and redirects verified.");
 } finally {
   stopServer();
 }

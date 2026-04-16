@@ -9,8 +9,8 @@ const copyByLang = {
     eyebrow: "Weekly note",
     title: "Get one calm astrology note each week",
     description:
-      "Receive a short editorial reminder with sign-season themes, useful guide links, and one practical reflection prompt.",
-    benefits: ["One useful prompt", "No daily noise", "Easy unsubscribe"],
+      "Receive a short editorial reminder with sign-season themes, useful guide links, and one practical reflection prompt. It is the honest path for future member updates too.",
+    benefits: ["One useful prompt", "No daily noise", "Future updates here"],
     label: "Email address",
     placeholder: "you@example.com",
     submit: "Join the list",
@@ -24,8 +24,8 @@ const copyByLang = {
     eyebrow: "Haftalık not",
     title: "Her hafta sakin bir astroloji notu al",
     description:
-      "Burç sezonu temaları, faydalı rehber linkleri ve tek pratik yansıtma sorusu için kısa bir editoryal hatırlatma al.",
-    benefits: ["Tek işe yarar soru", "Günlük gürültü yok", "Kolay ayrılma"],
+      "Burç sezonu temaları, faydalı rehber linkleri ve tek pratik yansıtma sorusu için kısa bir editoryal hatırlatma al. Gelecek üye güncellemeleri için dürüst yol da burası.",
+    benefits: ["Tek işe yarar soru", "Günlük gürültü yok", "Gelecek güncellemeleri"],
     label: "E-posta adresi",
     placeholder: "sen@example.com",
     submit: "Listeye katıl",
@@ -49,6 +49,8 @@ export function EmailSignup({ lang }) {
   const copy = copyByLang[lang] || copyByLang.en;
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState("idle");
+  const feedbackId = "newsletter-feedback";
+  const helpId = "newsletter-help";
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -84,7 +86,7 @@ export function EmailSignup({ lang }) {
   }
 
   return (
-    <section className="scroll-reveal glass-panel p-5 sm:p-6">
+    <section id="newsletter" className="scroll-reveal glass-panel p-5 sm:p-6">
       <div className="grid gap-5 lg:grid-cols-[1fr_0.9fr] lg:items-end">
         <div>
           <p className="eyebrow text-xs">{copy.eyebrow}</p>
@@ -102,7 +104,6 @@ export function EmailSignup({ lang }) {
               </span>
             ))}
           </div>
-          <p className="mt-2 text-xs leading-6 text-muted">{copy.privacy}</p>
         </div>
 
         <form
@@ -111,22 +112,36 @@ export function EmailSignup({ lang }) {
           method="POST"
           onSubmit={handleSubmit}
           className="grid gap-3"
+          aria-describedby={`${helpId} ${status !== "idle" && status !== "loading" ? feedbackId : ""}`.trim()}
+          noValidate
         >
           <input type="hidden" name="form-name" value="newsletter" />
           <HoneypotField id="newsletter-bot-field" />
-          <label className="grid gap-2 text-sm font-semibold text-foreground">
+          <label className="grid gap-2 text-sm font-semibold text-foreground" htmlFor="newsletter-email">
             {copy.label}
             <input
+              id="newsletter-email"
               name="email"
               type="email"
               required
               value={email}
-              onChange={(event) => setEmail(event.target.value)}
+              onChange={(event) => {
+                setEmail(event.target.value);
+
+                if (status === "invalid" || status === "error" || status === "success") {
+                  setStatus("idle");
+                }
+              }}
               placeholder={copy.placeholder}
               className="input-field"
               autoComplete="email"
+              aria-invalid={status === "invalid"}
+              aria-describedby={status === "invalid" ? `${helpId} ${feedbackId}` : helpId}
             />
           </label>
+          <p id={helpId} className="text-xs leading-5 text-muted">
+            {copy.privacy}
+          </p>
           <input type="hidden" name="language" value={lang} />
           <button
             type="submit"
@@ -139,6 +154,7 @@ export function EmailSignup({ lang }) {
           </button>
           {status !== "idle" && status !== "loading" ? (
             <p
+              id={feedbackId}
               className={`rounded-lg px-4 py-3 text-sm leading-6 ${
                 status === "success"
                   ? "border border-accent/30 bg-accent-soft text-accent-strong"

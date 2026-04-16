@@ -7,19 +7,7 @@ import { getLocalizedZodiacPath, zodiacSigns } from "@/lib/zodiac";
 
 const storageKeys = {
   sign: "astro-va:selected-sign",
-  lastVisit: "astro-va:last-visit",
-  streak: "astro-va:visit-streak",
 };
-
-function getTodayKey() {
-  return new Date().toISOString().slice(0, 10);
-}
-
-function getYesterdayKey() {
-  const date = new Date();
-  date.setDate(date.getDate() - 1);
-  return date.toISOString().slice(0, 10);
-}
 
 function getCopy(lang) {
   if (lang === "tr") {
@@ -31,7 +19,7 @@ function getCopy(lang) {
       save: "Kaydet",
       saved: "Kaydedildi",
       read: "Yorumuma git",
-      streak: "ziyaret serisi",
+      note: "Bu tarayıcıda saklanır",
       empty: "Burcunu seç",
     };
   }
@@ -44,7 +32,7 @@ function getCopy(lang) {
     save: "Save",
     saved: "Saved",
     read: "Read my sign",
-    streak: "visit streak",
+    note: "Saved in this browser",
     empty: "Choose your sign",
   };
 }
@@ -53,27 +41,13 @@ export function SignMemory({ lang }) {
   const copy = getCopy(lang);
   const [selectedSign, setSelectedSign] = useState("");
   const [saved, setSaved] = useState(false);
-  const [streak, setStreak] = useState(1);
 
   useEffect(() => {
     const storedSign = window.localStorage.getItem(storageKeys.sign) || "";
-    const lastVisit = window.localStorage.getItem(storageKeys.lastVisit);
-    const storedStreak = Number(window.localStorage.getItem(storageKeys.streak)) || 0;
-    const today = getTodayKey();
-    const yesterday = getYesterdayKey();
-    const nextStreak =
-      lastVisit === today
-        ? Math.max(1, storedStreak)
-        : lastVisit === yesterday
-          ? storedStreak + 1
-          : 1;
 
     window.requestAnimationFrame(() => {
       setSelectedSign(storedSign);
-      setStreak(nextStreak);
     });
-    window.localStorage.setItem(storageKeys.lastVisit, today);
-    window.localStorage.setItem(storageKeys.streak, String(nextStreak));
   }, []);
 
   const selectedZodiac = useMemo(
@@ -98,9 +72,7 @@ export function SignMemory({ lang }) {
     <section className="glass-panel p-5 sm:p-6">
       <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-end">
         <div>
-          <p className="eyebrow text-xs">
-            {streak} {copy.streak}
-          </p>
+          <p className="eyebrow text-xs">{copy.note}</p>
           <h2 className="display-font mt-2 text-2xl font-semibold text-foreground">
             {copy.title}
           </h2>

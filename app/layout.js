@@ -48,6 +48,11 @@ export default function RootLayout({ children }) {
   const googleSiteVerification =
     process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
   const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim() || "";
+  const adsenseSlot = process.env.NEXT_PUBLIC_ADSENSE_SLOT?.trim() || "";
+  const adsEnabled =
+    process.env.NEXT_PUBLIC_ENABLE_AD_SLOTS === "true" &&
+    Boolean(adsenseClient) &&
+    Boolean(adsenseSlot);
 
   return (
     <html
@@ -71,11 +76,14 @@ export default function RootLayout({ children }) {
         ) : null}
 
         {adsenseClient ? (
+          <meta
+            name="google-adsense-account"
+            content={adsenseClient}
+          />
+        ) : null}
+
+        {adsEnabled ? (
           <>
-            <meta
-              name="google-adsense-account"
-              content={adsenseClient}
-            />
             <script
               async
               src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(

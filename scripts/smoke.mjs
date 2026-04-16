@@ -36,6 +36,7 @@ for (const route of [
 ]) {
   assert.equal(exists(route), true, `${route} should exist`);
 }
+assert.equal(exists("components/value-ladder.js"), true, "value ladder should exist");
 
 const zodiacSource = read("lib/zodiac.js");
 assert.equal((zodiacSource.match(/key: "/g) || []).length, 12);
@@ -77,6 +78,7 @@ assert.match(formsSource, /name="newsletter" data-netlify="true"/);
 assert.match(formsSource, /name="contact" data-netlify="true"/);
 assert.match(read("components/email-signup.js"), /fetch\("\/__forms\.html"/);
 assert.match(read("components/contact-form.js"), /fetch\("\/__forms\.html"/);
+assert.match(read("components/contact-form.js"), /\["account",/);
 assert.equal(read("components/email-signup.js").includes("Do not fill this out"), false);
 assert.equal(read("components/contact-form.js").includes("Do not fill this out"), false);
 assert.equal(read("components/email-signup.js").includes("Website"), false);
@@ -86,6 +88,8 @@ assert.match(read("components/honeypot-field.js"), /aria-hidden="true"/);
 const loginPageSource = read("app/[lang]/login/page.js");
 assert.match(loginPageSource, /getLoginCopy/);
 assert.equal(loginPageSource.includes("Suspense"), false);
+assert.match(read("components/login-panel.js"), /topic=account/);
+assert.equal(read("components/sign-memory.js").includes("visit-streak"), false);
 
 assert.match(toolPageSource, /ContextualLinks/);
 assert.equal(toolPageSource.includes("Suspense"), false);

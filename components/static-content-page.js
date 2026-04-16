@@ -26,9 +26,9 @@ export function StaticContentPage({ lang, page, contact = false }) {
               <h2 className="display-font text-xl font-semibold text-foreground">
                 {section.title}
               </h2>
-              <ul className="mt-4 grid gap-2 text-sm leading-6 text-muted">
+              <ul className="mt-4 grid list-disc gap-2 pl-5 text-sm leading-6 text-muted">
                 {section.items.map((item) => (
-                  <li key={item}>• {item}</li>
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
             </section>

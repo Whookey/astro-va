@@ -77,9 +77,9 @@ function ProfileList({ title, items }) {
   return (
     <div className="meta-item">
       <h3 className="display-font text-lg font-semibold text-foreground">{title}</h3>
-      <ul className="mt-3 grid gap-2 text-sm leading-6 text-muted">
+      <ul className="mt-3 grid list-disc gap-2 pl-5 text-sm leading-6 text-muted">
         {items.map((item) => (
-          <li key={item}>• {item}</li>
+          <li key={item}>{item}</li>
         ))}
       </ul>
     </div>
@@ -188,7 +188,7 @@ export default async function HoroscopePage({ params }) {
                 {pageTitle}
               </h1>
               <p className="mt-3 text-sm leading-7 text-muted sm:text-base">
-                {zodiac.dateRange[lang]} · {zodiac.element[lang]} · {zodiac.rulingPlanet[lang]}
+                {zodiac.dateRange[lang]} / {zodiac.element[lang]} / {zodiac.rulingPlanet[lang]}
               </p>
               <p className="mt-2 text-xs leading-6 text-muted">
                 {dailyContent.lastUpdatedLabel}: {formatDisplayDate(new Date(editorialLastUpdated), lang)}

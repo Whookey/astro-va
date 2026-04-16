@@ -3,9 +3,12 @@ import Link from "next/link";
 import { LoginPanel } from "@/components/login-panel";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { getGoogleOAuthStartConfig } from "@/lib/google-oauth-config";
 import { getDictionary } from "@/lib/i18n";
 import { getLoginCopy } from "@/lib/login-copy";
 import { buildLocaleMetadata } from "@/lib/seo";
+
+export const dynamic = "force-static";
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
@@ -20,13 +23,11 @@ export async function generateMetadata({ params }) {
   });
 }
 
-export default async function LoginPage({ params, searchParams }) {
+export default async function LoginPage({ params }) {
   const { lang } = await params;
-  const query = await searchParams;
   const siteCopy = getDictionary(lang);
   const copy = getLoginCopy(lang);
-  const initialMode = query?.mode === "register" ? "register" : "login";
-  const oauthErrorCode = typeof query?.error === "string" ? query.error : "";
+  const googleAuthAvailable = Boolean(getGoogleOAuthStartConfig());
 
   return (
     <div className="page-shell min-h-screen">
@@ -73,8 +74,7 @@ export default async function LoginPage({ params, searchParams }) {
             <LoginPanel
               lang={lang}
               copy={copy}
-              initialMode={initialMode}
-              oauthErrorCode={oauthErrorCode}
+              googleAuthAvailable={googleAuthAvailable}
             />
           </section>
 

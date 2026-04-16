@@ -5,11 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
+    "start": "next start",
     "build": "next build",
     "lint": "eslint",
     "typecheck": "next typegen",
+    "preflight": "node scripts/preflight.mjs",
     "test": "node scripts/smoke.mjs",
-    "test:local": "node scripts/local-smoke.mjs"
+    "test:local": "node scripts/local-smoke.mjs",
+    "test:auth-db": "node scripts/auth-db-smoke.mjs"
   },
   "dependencies": {
     "next": "16.2.3",

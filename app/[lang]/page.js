@@ -1,7 +1,6 @@
 import { EmailSignup } from "@/components/email-signup";
 import { GuideLinks } from "@/components/guide-links";
 import { HeroSection } from "@/components/hero-section";
-import { HomeContentTabs } from "@/components/home-content-tabs";
 import { HomeZodiacGrid } from "@/components/home-zodiac-grid";
 import { JsonLd } from "@/components/json-ld";
 import { PersonalHomePanel } from "@/components/personal-home-panel";
@@ -9,6 +8,7 @@ import { DeepGuidePreview } from "@/components/deep-guide-preview";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ToolsShowcase } from "@/components/tools-showcase";
+import { ValueLadder } from "@/components/value-ladder";
 import { getDictionary } from "@/lib/i18n";
 import { buildOrganizationJsonLd, buildWebsiteJsonLd } from "@/lib/seo";
 
@@ -32,26 +32,20 @@ export default async function LocalizedHomePage({ params }) {
         <SiteHeader lang={lang} copy={copy.header} navigation={copy.navigation} />
         <main id="main-content" className="flex-1 py-6 sm:py-10">
           <HeroSection lang={lang} copy={copy.home.hero} />
-          <HomeContentTabs
+          <ValueLadder lang={lang} copy={copy.home.valueLadder} />
+          <div className="mt-8">
+            <PersonalHomePanel lang={lang} />
+          </div>
+          <HomeZodiacGrid lang={lang} copy={copy.home.sections.zodiac} />
+          <ToolsShowcase
             lang={lang}
-            personal={<PersonalHomePanel lang={lang} />}
-            signs={<HomeZodiacGrid lang={lang} copy={copy.home.sections.zodiac} compact />}
-            discover={
-              <div className="grid gap-5">
-                <ToolsShowcase
-                  lang={lang}
-                  copy={copy.home.sections.tools}
-                  items={copy.tools.overview}
-                  compact
-                />
-                <DeepGuidePreview
-                  lang={lang}
-                  sectionCopy={copy.home.sections.premium}
-                  guideCopy={copy.premium}
-                  compact
-                />
-              </div>
-            }
+            copy={copy.home.sections.tools}
+            items={copy.tools.overview}
+          />
+          <DeepGuidePreview
+            lang={lang}
+            sectionCopy={copy.home.sections.premium}
+            guideCopy={copy.premium}
           />
           <div className="mt-8">
             <GuideLinks

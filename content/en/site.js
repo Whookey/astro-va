@@ -22,36 +22,36 @@ const enSite = {
   home: {
     hero: {
       eyebrow: "Daily astrology",
-      title: "Choose your sign and make today's rhythm feel personal.",
+      title: "A calmer daily horoscope you can actually return to.",
       description:
-        "Save your birth date and Astro-va opens around your own sign, with short mobile-friendly notes for love, work, money, and wellbeing.",
-      primaryCta: "Explore signs",
-      secondaryCta: "Create free profile",
+        "Read your sign in under a minute, then go deeper when you want context for love, work, money, energy, and the small choice that makes the day easier.",
+      primaryCta: "Read today's signs",
+      secondaryCta: "Save my sign",
       imageAlt: "A dark Orion constellation star field photographed through a telescope",
       highlights: [
         {
           label: "Daily",
-          value: "12 complete signs",
+          value: "12 sign readings",
           description:
-            "Every sign includes structured guidance for love, career, money, and the day's useful surprise.",
+            "Every sign includes love, work, money, energy, and one practical next step.",
         },
         {
           label: "Personal",
-          value: "Your sign opens first",
+          value: "Optional profile",
           description:
-            "After signing in, your name, age, and sign from your birth date appear with a quick daily summary.",
+            "Save your birth date only if you want the homepage to open around your sign.",
         },
         {
-          label: "Sign in",
-          value: "Email or Google",
+          label: "Reader-first",
+          value: "No forced gate",
           description:
-            "Use a normal account or Google sign-in, then update birth details from your profile whenever needed.",
+            "Public horoscopes, guides, and playful tools stay available without an account.",
         },
       ],
       trust: [
-        "Short homepage tabs for fast mobile browsing",
-        "Entertainment-focused guidance, never professional advice",
-        "Bilingual Turkish and English content parity",
+        "Mobile-first pages with short, structured sections",
+        "Astrology as entertainment and reflection, never professional advice",
+        "Turkish and English editions kept in the same product structure",
       ],
     },
     sections: {
@@ -71,9 +71,45 @@ const enSite = {
         eyebrow: "Deep guide",
         title: "Use the deep reading guide when one paragraph is not enough",
         description:
-          "A free, structured guide helps you read timing, relationships, attention, and small rituals without a paywall or fake checkout.",
+          "A free, structured guide helps you read timing, relationships, attention, and small rituals without asking you to buy anything today.",
         cta: "Open the deep guide",
       },
+    },
+    valueLadder: {
+      eyebrow: "How Astro-va works",
+      title: "Start free, personalize only when it helps",
+      description:
+        "The product path is intentionally simple: public daily reading first, optional saved profile second, deeper reflection when you want it, and a weekly note for return visits.",
+      steps: [
+        {
+          title: "Public daily reading",
+          description:
+            "Choose any sign and read the full daily horoscope without signing in.",
+          href: "/horoscopes",
+          cta: "Browse signs",
+        },
+        {
+          title: "Optional personalization",
+          description:
+            "Create a free profile only if you want your sign, age, and quick reading ready on the homepage.",
+          href: "/login?mode=register",
+          cta: "Create profile",
+        },
+        {
+          title: "Deeper context",
+          description:
+            "Use guides and the deep reading page to turn a quick paragraph into a calmer check-in.",
+          href: "/deep-guide",
+          cta: "Open guide",
+        },
+        {
+          title: "Future membership interest",
+          description:
+            "There is nothing to buy today. The email list is where future member updates will be announced.",
+          href: "#newsletter",
+          cta: "Join weekly note",
+        },
+      ],
     },
   },
   horoscopes: {
@@ -257,7 +293,7 @@ const enSite = {
   },
   footer: {
     note: "Clear daily astrology, a personal start screen, and useful zodiac guides.",
-    stack: "Content stays static-first while account actions run through low-cost API routes.",
+    stack: "Public readings stay open. Accounts only add saved personalization, and analytics remains optional.",
     legalLabel: "Legal",
     languageLabel: "Language",
     trust: [

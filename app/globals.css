@@ -283,10 +283,6 @@ img {
   box-shadow: var(--shadow-soft);
 }
 
-.home-tabs {
-  box-shadow: 0 12px 28px rgba(26, 65, 47, 0.08);
-}
-
 .line-clamp-2 {
   display: -webkit-box;
   overflow: hidden;

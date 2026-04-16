@@ -1,31 +1,15 @@
 import { NextResponse } from "next/server";
 
+import { getGoogleOAuthStartConfig } from "@/lib/google-oauth-config";
 import { createOAuthState, oauthStateCookieName } from "@/lib/server/auth";
-import { getBaseUrl } from "@/lib/seo";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-function getGoogleConfig() {
-  const clientId = process.env.GOOGLE_CLIENT_ID?.trim();
-  const redirectUri =
-    process.env.GOOGLE_REDIRECT_URI?.trim() ||
-    new URL("/api/auth/google/callback", getBaseUrl()).toString();
-
-  if (!clientId) {
-    return null;
-  }
-
-  return {
-    clientId,
-    redirectUri,
-  };
-}
-
 export async function GET(request) {
   const url = new URL(request.url);
   const locale = url.searchParams.get("lang") === "en" ? "en" : "tr";
-  const config = getGoogleConfig();
+  const config = getGoogleOAuthStartConfig();
 
   if (!config) {
     return NextResponse.redirect(new URL(`/${locale}/login?error=google_config`, url.origin));
@@ -40,6 +24,7 @@ export async function GET(request) {
   authorizationUrl.searchParams.set("scope", "openid email profile");
   authorizationUrl.searchParams.set("state", state);
   authorizationUrl.searchParams.set("prompt", "select_account");
+  authorizationUrl.searchParams.set("include_granted_scopes", "true");
 
   const response = NextResponse.redirect(authorizationUrl);
 

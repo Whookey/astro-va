@@ -22,36 +22,36 @@ const trSite = {
   home: {
     hero: {
       eyebrow: "Günlük astroloji",
-      title: "Burcunu seç, günün ritmini kişisel bir akışla yakala.",
+      title: "Her gün geri dönmesi kolay, daha sakin bir burç yorumu.",
       description:
-        "Doğum tarihini kaydettiğinde Astro-va ana ekranı senin burcunla açılır; aşk, iş, para ve iyi oluş başlıklarını kısa, okunabilir ve mobil dostu bir düzende takip edersin.",
-      primaryCta: "Burçları keşfet",
-      secondaryCta: "Ücretsiz profil oluştur",
+        "Burcunu bir dakikadan kısa sürede oku; istersen aşk, iş, para, enerji ve günü kolaylaştıran küçük seçim için daha derin bağlama geç.",
+      primaryCta: "Bugünün burçlarını oku",
+      secondaryCta: "Burcumu kaydet",
       imageAlt: "Teleskopla görüntülenmiş karanlık Orion takımyıldızı yıldız alanı",
       highlights: [
         {
           label: "Günlük",
-          value: "12 tam burç",
+          value: "12 burç yorumu",
           description:
-            "Her burç için aşk, kariyer, para ve günün işe yarar enerjisi ayrı başlıklarla sunulur.",
+            "Her burçta aşk, iş, para, enerji ve tek pratik sonraki adım ayrı başlıklarla yer alır.",
         },
         {
           label: "Kişisel",
-          value: "Burcun hazır açılır",
+          value: "İsteğe bağlı profil",
           description:
-            "Giriş yaptığında adın, yaşın ve doğum tarihinden hesaplanan burcunla kısa günlük özet görünür.",
+            "Ana ekranın burcunla açılsın istiyorsan doğum tarihini kaydedebilirsin.",
         },
         {
-          label: "Giriş",
-          value: "E-posta veya Google",
+          label: "Okur öncelikli",
+          value: "Zorunlu kapı yok",
           description:
-            "Normal hesapla ya da Google ile giriş yap; doğum bilgilerini istediğin zaman profilden güncelle.",
+            "Günlük yorumlar, rehberler ve eğlenceli araçlar hesap olmadan açık kalır.",
         },
       ],
       trust: [
-        "Mobilde kısa sekmelerle hızlı tarama",
-        "Profesyonel tavsiye değil, eğlence ve farkındalık odaklı içerik",
-        "Türkçe ve İngilizce içerikte aynı ürün deneyimi",
+        "Mobilde hızlı okunan kısa ve düzenli bölümler",
+        "Profesyonel tavsiye değil, eğlence ve yansıtma amaçlı astroloji",
+        "Türkçe ve İngilizce sürümlerde aynı ürün yapısı",
       ],
     },
     sections: {
@@ -71,9 +71,45 @@ const trSite = {
         eyebrow: "Derin rehber",
         title: "Tek paragraf yetmediğinde derin okuma rehberini kullan",
         description:
-          "Ücretsiz yapılandırılmış rehber; zamanlama, ilişkiler, dikkat ve küçük ritüelleri sahte ödeme akışı olmadan okumana yardım eder.",
+          "Ücretsiz yapılandırılmış rehber; zamanlama, ilişkiler, dikkat ve küçük ritüelleri bugün bir şey satın almanı istemeden okumana yardım eder.",
         cta: "Derin rehberi aç",
       },
+    },
+    valueLadder: {
+      eyebrow: "Astro-va nasıl çalışır?",
+      title: "Ücretsiz başla, yalnızca işine yararsa kişiselleştir",
+      description:
+        "Ürün yolu bilerek sade: önce herkese açık günlük okuma, sonra isteğe bağlı kayıtlı profil, ihtiyaç duyduğunda daha derin bağlam ve geri dönüş için haftalık not.",
+      steps: [
+        {
+          title: "Herkese açık günlük okuma",
+          description:
+            "İstediğin burcu seç ve tam günlük yorumu giriş yapmadan oku.",
+          href: "/horoscopes",
+          cta: "Burçlara bak",
+        },
+        {
+          title: "İsteğe bağlı kişiselleştirme",
+          description:
+            "Burcun, yaşın ve kısa yorumun ana ekranda hazır olsun istiyorsan ücretsiz profil oluştur.",
+          href: "/login?mode=register",
+          cta: "Profil oluştur",
+        },
+        {
+          title: "Daha derin bağlam",
+          description:
+            "Rehberleri ve derin okuma sayfasını kullanarak kısa yorumu sakin bir kontrole çevir.",
+          href: "/derin-rehber",
+          cta: "Rehberi aç",
+        },
+        {
+          title: "Gelecek üyelik ilgisi",
+          description:
+            "Bugün satın alınacak bir şey yok. Gelecek üye güncellemeleri e-posta listesinde paylaşılacak.",
+          href: "#newsletter",
+          cta: "Haftalık nota katıl",
+        },
+      ],
     },
   },
   horoscopes: {
@@ -257,7 +293,7 @@ const trSite = {
   },
   footer: {
     note: "Net günlük astroloji, kişisel başlangıç ekranı ve kullanışlı burç rehberleri.",
-    stack: "İçerik statik öncelikli hazırlanır; hesap işlemleri düşük maliyetli API üzerinden çalışır.",
+    stack: "Herkese açık okumalar açık kalır. Hesap yalnızca kayıtlı kişiselleştirme ekler; analiz her zaman isteğe bağlıdır.",
     legalLabel: "Yasal",
     languageLabel: "Dil",
     trust: [

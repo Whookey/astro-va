@@ -28,6 +28,8 @@ const copyByLang = {
     readFull: "Tam yorumuna git",
     loading: "Profilin kontrol ediliyor...",
     unavailable: "Profil bilgisi şu anda alınamadı. Birazdan tekrar dene.",
+    retryProfile: "Profili aç",
+    contact: "Hesap desteği",
     sections: {
       overview: "Genel",
       love: "Aşk",
@@ -52,6 +54,8 @@ const copyByLang = {
     readFull: "Open full reading",
     loading: "Checking your profile...",
     unavailable: "Profile details are unavailable right now. Please try again soon.",
+    retryProfile: "Open profile",
+    contact: "Account help",
     sections: {
       overview: "Overview",
       love: "Love",
@@ -182,8 +186,8 @@ export function PersonalHomePanel({ lang }) {
               {copy.welcome}, {user.name}. {user.zodiac.name} {user.zodiac.glyph}
             </h2>
             <p className="mt-2 text-sm leading-7 text-muted">
-              {user.age ? `${user.age} ${copy.ageLabel} · ` : ""}
-              {user.zodiac.dateRange} · {user.zodiac.element} · {user.zodiac.vibe}
+              {user.age ? `${user.age} ${copy.ageLabel} / ` : ""}
+              {user.zodiac.dateRange} / {user.zodiac.element} / {user.zodiac.vibe}
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
@@ -211,6 +215,30 @@ export function PersonalHomePanel({ lang }) {
     );
   }
 
+  if (status === "error") {
+    return (
+      <section className="personal-panel grid gap-4 p-5 sm:p-6">
+        <p className="eyebrow">{copy.eyebrow}</p>
+        <div>
+          <h2 className="display-font text-2xl font-semibold text-foreground sm:text-3xl">
+            {copy.completeTitle}
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-7 text-muted">
+            {copy.unavailable}
+          </p>
+        </div>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <Link href={`/${lang}/profile`} className="button-primary focus-ring px-5 py-3 text-sm">
+            {copy.retryProfile}
+          </Link>
+          <Link href={`/${lang}/contact?topic=account`} className="button-secondary focus-ring px-5 py-3 text-sm">
+            {copy.contact}
+          </Link>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="personal-panel grid gap-4 p-5 sm:p-6">
       <p className="eyebrow">{copy.eyebrow}</p>
@@ -219,7 +247,7 @@ export function PersonalHomePanel({ lang }) {
           {copy.guestTitle}
         </h2>
         <p className="mt-2 max-w-2xl text-sm leading-7 text-muted">
-          {status === "error" ? copy.unavailable : copy.guestDescription}
+          {copy.guestDescription}
         </p>
       </div>
       <div className="flex flex-col gap-3 sm:flex-row">

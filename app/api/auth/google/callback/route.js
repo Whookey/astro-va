@@ -5,32 +5,24 @@ import {
   readOAuthStateCookie,
   setSessionCookie,
 } from "@/lib/server/auth";
-import { getBaseUrl } from "@/lib/seo";
+import { getGoogleOAuthCallbackConfig } from "@/lib/google-oauth-config";
 import { upsertGoogleUser } from "@/lib/server/users";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-function getGoogleConfig() {
-  const clientId = process.env.GOOGLE_CLIENT_ID?.trim();
-  const clientSecret = process.env.GOOGLE_CLIENT_SECRET?.trim();
-  const redirectUri =
-    process.env.GOOGLE_REDIRECT_URI?.trim() ||
-    new URL("/api/auth/google/callback", getBaseUrl()).toString();
-
-  if (!clientId || !clientSecret) {
-    return null;
-  }
-
-  return {
-    clientId,
-    clientSecret,
-    redirectUri,
-  };
-}
-
 function redirectWithError(origin, locale, error) {
-  return NextResponse.redirect(new URL(`/${locale}/login?error=${error}`, origin));
+  const response = NextResponse.redirect(new URL(`/${locale}/login?error=${error}`, origin));
+
+  response.cookies.set(oauthStateCookieName, "", {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: 0,
+  });
+
+  return response;
 }
 
 export async function GET(request) {
@@ -38,7 +30,7 @@ export async function GET(request) {
   const origin = url.origin;
   const code = url.searchParams.get("code");
   const state = url.searchParams.get("state");
-  const config = getGoogleConfig();
+  const config = getGoogleOAuthCallbackConfig();
   const storedState = readOAuthStateCookie(request.cookies.get(oauthStateCookieName)?.value);
   const locale = storedState?.locale || "tr";
 
@@ -70,6 +62,11 @@ export async function GET(request) {
     }
 
     const tokenData = await tokenResponse.json();
+
+    if (!tokenData.access_token) {
+      return redirectWithError(origin, locale, "google_token");
+    }
+
     const userInfoResponse = await fetch("https://openidconnect.googleapis.com/v1/userinfo", {
       headers: {
         authorization: `Bearer ${tokenData.access_token}`,
@@ -87,13 +84,18 @@ export async function GET(request) {
       return redirectWithError(origin, locale, "google_user");
     }
 
+    if (googleUser.email_verified === false) {
+      return redirectWithError(origin, locale, "google_email_unverified");
+    }
+
     const user = await upsertGoogleUser({
       email: googleUser.email,
       googleSub: googleUser.sub,
       name: googleUser.name,
       preferredLocale: locale,
     });
-    const response = NextResponse.redirect(new URL(`/${locale}?auth=google`, origin));
+    const nextPath = user.birth_date ? `/${locale}?auth=google` : `/${locale}/profile?complete=1`;
+    const response = NextResponse.redirect(new URL(nextPath, origin));
 
     setSessionCookie(response, user);
     response.cookies.set(oauthStateCookieName, "", {

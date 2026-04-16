@@ -1,4 +1,5 @@
 import { locales } from "@/lib/i18n";
+import { editorialLastUpdated } from "@/lib/editorial";
 import { getAllGuideSitemapEntries } from "@/lib/guide-pages";
 import { getLocalizedStaticPath } from "@/lib/routes";
 import { getBaseUrl } from "@/lib/seo";
@@ -9,6 +10,8 @@ export const dynamic = "force-static";
 
 export default function sitemap() {
   const baseUrl = getBaseUrl();
+  const today = new Date();
+  const editorialDate = new Date(editorialLastUpdated);
   const sharedLocalizedPages = [
     "horoscopes",
     "ai-horoscope",
@@ -24,14 +27,14 @@ export default function sitemap() {
   for (const locale of locales) {
     entries.push({
       url: `${baseUrl}/${locale}`,
-      lastModified: new Date(),
+      lastModified: today,
       changeFrequency: "daily",
       priority: 1,
     });
 
     entries.push({
       url: `${baseUrl}/${locale}${getLocalizedStaticPath(locale, "deepGuide")}`,
-      lastModified: new Date(),
+      lastModified: editorialDate,
       changeFrequency: "weekly",
       priority: 0.85,
     });
@@ -39,7 +42,7 @@ export default function sitemap() {
     for (const page of sharedLocalizedPages) {
       entries.push({
         url: `${baseUrl}/${locale}/${page}`,
-        lastModified: new Date(),
+        lastModified: editorialDate,
         changeFrequency: "weekly",
         priority: 0.8,
       });
@@ -48,7 +51,7 @@ export default function sitemap() {
     for (const zodiac of zodiacSigns) {
       entries.push({
         url: `${baseUrl}/${locale}/${zodiac.slugs[locale]}`,
-        lastModified: new Date(),
+        lastModified: today,
         changeFrequency: "daily",
         priority: 0.9,
       });
@@ -57,7 +60,7 @@ export default function sitemap() {
     for (const tool of toolDefinitions) {
       entries.push({
         url: `${baseUrl}/${locale}/tools/${tool.slugs[locale]}`,
-        lastModified: new Date(),
+        lastModified: editorialDate,
         changeFrequency: "weekly",
         priority: 0.7,
       });
