@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { getGuidePath } from "@/lib/guide-routes";
 import { getDeepGuidePath } from "@/lib/routes";
 import { getLocalizedToolPath } from "@/lib/tools";
 
@@ -38,6 +39,20 @@ export function SiteFooter({ lang, copy }) {
           ["Terms", `/${lang}/terms`],
           ["Disclaimer", `/${lang}/disclaimer`],
         ];
+  const guideLinks =
+    lang === "tr"
+      ? [
+          ["Haftalık burç yorumları", getGuidePath(lang, "weeklyHoroscopes")],
+          ["Aylık burç yorumları", getGuidePath(lang, "monthlyHoroscopes")],
+          ["Burç özellikleri", getGuidePath(lang, "zodiacTraits")],
+          ["Burç uyumu", getGuidePath(lang, "zodiacCompatibility")],
+        ]
+      : [
+          ["Weekly horoscopes", getGuidePath(lang, "weeklyHoroscopes")],
+          ["Monthly horoscopes", getGuidePath(lang, "monthlyHoroscopes")],
+          ["Zodiac sign traits", getGuidePath(lang, "zodiacTraits")],
+          ["Zodiac compatibility", getGuidePath(lang, "zodiacCompatibility")],
+        ];
 
   return (
     <footer className="py-6">
@@ -59,9 +74,20 @@ export function SiteFooter({ lang, copy }) {
           ) : null}
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <nav className="grid gap-2" aria-label={lang === "tr" ? "Alt menü" : "Footer"}>
             {mainLinks.map(([label, href]) => (
+              <Link prefetch={false}
+                key={href}
+                href={href}
+                className="focus-ring inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-foreground transition hover:bg-surface-strong"
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <nav className="grid content-start gap-2" aria-label={lang === "tr" ? "Rehberler" : "Guides"}>
+            {guideLinks.map(([label, href]) => (
               <Link prefetch={false}
                 key={href}
                 href={href}

@@ -7,7 +7,8 @@ const copyByLang = {
     eyebrow: "Weekly note",
     title: "Get one calm astrology note each week",
     description:
-      "Receive a short editorial reminder with sign-season themes and new Astro-va pages.",
+      "Receive a short editorial reminder with sign-season themes, useful guide links, and one practical reflection prompt.",
+    benefits: ["One useful prompt", "No daily noise", "Easy unsubscribe"],
     label: "Email address",
     placeholder: "you@example.com",
     submit: "Join the list",
@@ -21,7 +22,8 @@ const copyByLang = {
     eyebrow: "Haftalık not",
     title: "Her hafta sakin bir astroloji notu al",
     description:
-      "Burç sezonu temaları ve yeni Astro-va sayfaları için kısa bir editoryal hatırlatma al.",
+      "Burç sezonu temaları, faydalı rehber linkleri ve tek pratik yansıtma sorusu için kısa bir editoryal hatırlatma al.",
+    benefits: ["Tek işe yarar soru", "Günlük gürültü yok", "Kolay ayrılma"],
     label: "E-posta adresi",
     placeholder: "sen@example.com",
     submit: "Listeye katıl",
@@ -88,6 +90,16 @@ export function EmailSignup({ lang }) {
             {copy.title}
           </h2>
           <p className="mt-3 text-sm leading-7 text-muted">{copy.description}</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {copy.benefits.map((item) => (
+              <span
+                key={item}
+                className="rounded-lg border border-line bg-surface-strong px-3 py-2 text-xs font-semibold text-foreground"
+              >
+                {item}
+              </span>
+            ))}
+          </div>
           <p className="mt-2 text-xs leading-6 text-muted">{copy.privacy}</p>
         </div>
 
@@ -99,11 +111,16 @@ export function EmailSignup({ lang }) {
           className="grid gap-3"
         >
           <input type="hidden" name="form-name" value="newsletter" />
-          <p className="hidden">
-            <label>
-              Do not fill this out: <input name="bot-field" />
-            </label>
-          </p>
+          <div className="form-honeypot" aria-hidden="true">
+            <label htmlFor="newsletter-website">Website</label>
+            <input
+              id="newsletter-website"
+              name="bot-field"
+              tabIndex={-1}
+              autoComplete="off"
+              defaultValue=""
+            />
+          </div>
           <label className="grid gap-2 text-sm font-semibold text-foreground">
             {copy.label}
             <input
@@ -129,8 +146,10 @@ export function EmailSignup({ lang }) {
           </button>
           {status !== "idle" && status !== "loading" ? (
             <p
-              className={`text-sm ${
-                status === "success" ? "text-accent-strong" : "text-rose-200"
+              className={`rounded-lg px-4 py-3 text-sm leading-6 ${
+                status === "success"
+                  ? "border border-accent/30 bg-accent-soft text-accent-strong"
+                  : "border border-red-300/40 bg-red-50 text-red-700"
               }`}
               role={status === "success" ? "status" : "alert"}
             >

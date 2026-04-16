@@ -1,13 +1,14 @@
 const enSite = {
   meta: {
-    title: "Daily Horoscopes and Personal Astrology | Astro-va",
+    title: "Daily Horoscopes, Zodiac Compatibility, and Astrology Guides | Astro-va",
     description:
-      "Read daily horoscopes, create a free profile, and see love, work, money, and energy notes for your own zodiac sign on the homepage.",
+      "Read daily horoscopes, zodiac compatibility tools, and calm astrology guides with practical love, work, money, and energy notes for your own sign.",
   },
   navigation: {
     links: [
       { href: "/horoscopes", label: "Horoscopes" },
       { href: "/ai-horoscope", label: "Personal" },
+      { href: "/guides/weekly-horoscopes", label: "Guides" },
       { href: "/deep-guide", label: "Deep Guide" },
       { href: "/about", label: "About" },
       { href: "/contact", label: "Contact" },
@@ -255,7 +256,7 @@ const enSite = {
       "Reserved for a clearly labeled ad placement. Space is kept stable so reading does not shift when ads are enabled.",
   },
   footer: {
-    note: "Clear daily astrology, a personal start screen, and useful zodiac profiles.",
+    note: "Clear daily astrology, a personal start screen, and useful zodiac guides.",
     stack: "Content stays static-first while account actions run through low-cost API routes.",
     legalLabel: "Legal",
     languageLabel: "Language",

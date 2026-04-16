@@ -1,97 +1,42 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 
 import { writeStoredProfile } from "@/lib/auth-client";
+import { getAuthErrorMessage } from "@/lib/login-copy";
 
-const copyByLang = {
-  tr: {
-    title: "Astro-va hesabına giriş yap",
-    description:
-      "Doğum tarihini kaydet; ana ekranın burcunu, yaşını ve bugünün kişisel kısa okumasını otomatik açsın.",
-    loginTab: "Giriş",
-    registerTab: "Hesap oluştur",
-    google: "Google ile devam et",
-    email: "E-posta",
-    password: "Şifre",
-    name: "Adın",
-    birthDate: "Doğum tarihin",
-    birthTime: "Doğum saatin (isteğe bağlı)",
-    birthPlace: "Doğduğun şehir (isteğe bağlı)",
-    loginSubmit: "Giriş yap",
-    registerSubmit: "Hesap oluştur",
-    loading: "Kontrol ediliyor...",
-    helper:
-      "Şifre en az 8 karakter olmalı. Astroloji içerikleri eğlence ve farkındalık amaçlıdır.",
-    errors: {
-      google_config:
-        "Google girişi için Netlify ortam değişkenleri henüz bağlanmamış.",
-      google_state: "Google oturumu doğrulanamadı. Lütfen tekrar dene.",
-      google_token: "Google oturumu tamamlanamadı. Lütfen tekrar dene.",
-      google_user: "Google profil bilgisi alınamadı.",
-      google_unavailable: "Google girişi şu anda kullanılamıyor.",
-      invalid_email: "Geçerli bir e-posta adresi gir.",
-      weak_password: "Şifre en az 8 karakter olmalı.",
-      invalid_profile: "Ad ve geçerli doğum tarihi zorunlu.",
-      email_exists: "Bu e-posta ile zaten bir hesap var.",
-      missing_credentials: "E-posta ve şifre zorunlu.",
-      invalid_credentials: "E-posta veya şifre hatalı.",
-      auth_unavailable:
-        "Hesap sistemi şu anda kullanılamıyor. Netlify ortam değişkenlerini kontrol et.",
-      default: "İşlem tamamlanamadı. Bilgileri kontrol edip tekrar dene.",
-    },
-  },
-  en: {
-    title: "Sign in to Astro-va",
-    description:
-      "Save your birth date so the homepage can open with your sign, age, and today's personal quick reading.",
-    loginTab: "Sign in",
-    registerTab: "Create account",
-    google: "Continue with Google",
-    email: "Email",
-    password: "Password",
-    name: "Your name",
-    birthDate: "Birth date",
-    birthTime: "Birth time (optional)",
-    birthPlace: "Birth city (optional)",
-    loginSubmit: "Sign in",
-    registerSubmit: "Create account",
-    loading: "Checking...",
-    helper:
-      "Password must be at least 8 characters. Astrology content is for entertainment and reflection.",
-    errors: {
-      google_config:
-        "Google sign-in environment variables are not connected in Netlify yet.",
-      google_state: "Google session could not be verified. Please try again.",
-      google_token: "Google sign-in could not be completed. Please try again.",
-      google_user: "Google profile details could not be loaded.",
-      google_unavailable: "Google sign-in is unavailable right now.",
-      invalid_email: "Enter a valid email address.",
-      weak_password: "Password must be at least 8 characters.",
-      invalid_profile: "Name and a valid birth date are required.",
-      email_exists: "An account already exists for this email.",
-      missing_credentials: "Email and password are required.",
-      invalid_credentials: "Email or password is incorrect.",
-      auth_unavailable:
-        "The account system is unavailable. Check the Netlify environment variables.",
-      default: "The request could not be completed. Check the details and try again.",
-    },
-  },
-};
-
-function getInitialMode(searchParams) {
-  return searchParams.get("mode") === "register" ? "register" : "login";
+function isValidEmail(value) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
-export function LoginPanel({ lang }) {
-  const copy = copyByLang[lang] || copyByLang.en;
+function isValidBirthDate(value) {
+  if (!value) {
+    return false;
+  }
+
+  const date = new Date(`${value}T00:00:00`);
+
+  return !Number.isNaN(date.getTime()) && date <= new Date();
+}
+
+function getInitialModeFromUrl() {
+  if (typeof window === "undefined") {
+    return "login";
+  }
+
+  return new URLSearchParams(window.location.search).get("mode") === "register"
+    ? "register"
+    : "login";
+}
+
+export function LoginPanel({ lang, copy }) {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const [mode, setMode] = useState(() => getInitialMode(searchParams));
+  const [mode, setMode] = useState("login");
   const [status, setStatus] = useState("idle");
   const [message, setMessage] = useState("");
+  const [oauthError, setOauthError] = useState("");
   const [form, setForm] = useState({
     email: "",
     password: "",
@@ -100,15 +45,21 @@ export function LoginPanel({ lang }) {
     birthTime: "",
     birthPlace: "",
   });
-  const oauthError = searchParams.get("error");
 
-  const visibleError = useMemo(() => {
-    if (message) {
-      return message;
-    }
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const errorCode = params.get("error");
 
-    return oauthError ? copy.errors[oauthError] || copy.errors.default : "";
-  }, [copy.errors, message, oauthError]);
+    setMode(getInitialModeFromUrl());
+    setOauthError(errorCode ? getAuthErrorMessage(copy, errorCode) : "");
+  }, [copy]);
+
+  const isRegister = mode === "register";
+  const visibleError = useMemo(
+    () => message || oauthError,
+    [message, oauthError],
+  );
+  const feedbackId = "auth-form-feedback";
 
   function updateField(field, value) {
     setForm((current) => ({
@@ -117,10 +68,35 @@ export function LoginPanel({ lang }) {
     }));
   }
 
+  function validateForm() {
+    if (!isValidEmail(form.email)) {
+      return copy.errors.invalid_email;
+    }
+
+    if (form.password.length < 8) {
+      return copy.errors.weak_password;
+    }
+
+    if (isRegister && (!form.name.trim() || !isValidBirthDate(form.birthDate))) {
+      return copy.errors.invalid_profile;
+    }
+
+    return "";
+  }
+
   async function handleSubmit(event) {
     event.preventDefault();
-    setStatus("loading");
     setMessage("");
+    setOauthError("");
+
+    const validationError = validateForm();
+
+    if (validationError) {
+      setMessage(validationError);
+      return;
+    }
+
+    setStatus("loading");
 
     try {
       const endpoint = mode === "register" ? "/api/auth/register" : "/api/auth/login";
@@ -131,13 +107,16 @@ export function LoginPanel({ lang }) {
         },
         body: JSON.stringify({
           ...form,
+          email: form.email.trim(),
+          name: form.name.trim(),
+          birthPlace: form.birthPlace.trim(),
           preferredLocale: lang,
         }),
       });
       const payload = await response.json();
 
       if (!response.ok) {
-        throw new Error(copy.errors[payload?.error?.code] || copy.errors.default);
+        throw new Error(getAuthErrorMessage(copy, payload?.error?.code));
       }
 
       writeStoredProfile(payload.user);
@@ -150,138 +129,150 @@ export function LoginPanel({ lang }) {
     }
   }
 
-  const isRegister = mode === "register";
-
   return (
-    <section className="auth-panel mx-auto grid max-w-4xl gap-6 p-5 sm:p-8 lg:grid-cols-[0.9fr_1.1fr]">
+    <section className="glass-panel p-5 sm:p-6" aria-labelledby="auth-panel-title">
       <div>
         <p className="eyebrow">{isRegister ? copy.registerTab : copy.loginTab}</p>
-        <h1 className="display-font mt-3 text-3xl font-semibold text-foreground sm:text-4xl">
-          {copy.title}
-        </h1>
-        <p className="mt-4 text-sm leading-7 text-muted">{copy.description}</p>
-        <p className="mt-4 text-xs leading-6 text-muted">{copy.helper}</p>
+        <h2 id="auth-panel-title" className="display-font mt-3 text-2xl font-semibold text-foreground">
+          {copy.panelTitle}
+        </h2>
+        <p className="mt-3 text-sm leading-7 text-muted">{copy.helper}</p>
       </div>
 
-      <div className="grid gap-4">
-        <div className="grid grid-cols-2 gap-2 rounded-lg border border-line bg-surface-strong p-1">
-          {[
-            ["login", copy.loginTab],
-            ["register", copy.registerTab],
-          ].map(([id, label]) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => {
-                setMode(id);
-                setMessage("");
-              }}
-              className={`focus-ring min-h-11 rounded-lg px-3 py-2 text-sm font-bold transition ${
-                mode === id ? "bg-foreground text-background" : "text-foreground hover:bg-surface"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-
-        <Link
-          href={`/api/auth/google?lang=${lang}`}
-          className="button-secondary focus-ring w-full px-5 py-3 text-sm"
-        >
-          {copy.google}
-        </Link>
-
-        <form onSubmit={handleSubmit} className="grid gap-3">
-          <label className="grid gap-2 text-sm font-semibold text-foreground">
-            {copy.email}
-            <input
-              className="input-field"
-              type="email"
-              autoComplete="email"
-              value={form.email}
-              onChange={(event) => updateField("email", event.target.value)}
-              required
-            />
-          </label>
-
-          <label className="grid gap-2 text-sm font-semibold text-foreground">
-            {copy.password}
-            <input
-              className="input-field"
-              type="password"
-              autoComplete={isRegister ? "new-password" : "current-password"}
-              minLength={8}
-              value={form.password}
-              onChange={(event) => updateField("password", event.target.value)}
-              required
-            />
-          </label>
-
-          {isRegister ? (
-            <div className="grid gap-3 sm:grid-cols-2">
-              <label className="grid gap-2 text-sm font-semibold text-foreground sm:col-span-2">
-                {copy.name}
-                <input
-                  className="input-field"
-                  type="text"
-                  autoComplete="name"
-                  value={form.name}
-                  onChange={(event) => updateField("name", event.target.value)}
-                  required
-                />
-              </label>
-              <label className="grid gap-2 text-sm font-semibold text-foreground">
-                {copy.birthDate}
-                <input
-                  className="input-field"
-                  type="date"
-                  value={form.birthDate}
-                  onChange={(event) => updateField("birthDate", event.target.value)}
-                  required
-                />
-              </label>
-              <label className="grid gap-2 text-sm font-semibold text-foreground">
-                {copy.birthTime}
-                <input
-                  className="input-field"
-                  type="time"
-                  value={form.birthTime}
-                  onChange={(event) => updateField("birthTime", event.target.value)}
-                />
-              </label>
-              <label className="grid gap-2 text-sm font-semibold text-foreground sm:col-span-2">
-                {copy.birthPlace}
-                <input
-                  className="input-field"
-                  type="text"
-                  autoComplete="address-level2"
-                  value={form.birthPlace}
-                  onChange={(event) => updateField("birthPlace", event.target.value)}
-                />
-              </label>
-            </div>
-          ) : null}
-
+      <div className="mt-5 grid grid-cols-2 gap-2 rounded-lg border border-line bg-surface-strong p-1" role="tablist" aria-label={copy.panelTitle}>
+        {[
+          ["login", copy.loginTab],
+          ["register", copy.registerTab],
+        ].map(([id, label]) => (
           <button
-            type="submit"
-            disabled={status === "loading"}
-            className="button-primary focus-ring px-5 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-70"
+            key={id}
+            id={`auth-tab-${id}`}
+            type="button"
+            role="tab"
+            aria-selected={mode === id}
+            aria-controls="auth-form"
+            onClick={() => {
+              setMode(id);
+              setMessage("");
+              setOauthError("");
+            }}
+            className={`focus-ring min-h-11 rounded-lg px-3 py-2 text-sm font-bold transition ${
+              mode === id ? "bg-foreground text-background" : "text-foreground hover:bg-surface"
+            }`}
           >
-            {status === "loading"
-              ? copy.loading
-              : isRegister
-                ? copy.registerSubmit
-                : copy.loginSubmit}
+            {label}
           </button>
-
-          {visibleError ? (
-            <p className="rounded-lg border border-red-300/40 bg-red-50 px-4 py-3 text-sm leading-6 text-red-700" role="alert">
-              {visibleError}
-            </p>
-          ) : null}
-        </form>
+        ))}
       </div>
+
+      <Link
+        href={`/api/auth/google?lang=${lang}`}
+        className="button-secondary focus-ring mt-4 w-full px-5 py-3 text-sm"
+      >
+        {copy.google}
+      </Link>
+
+      <form
+        id="auth-form"
+        onSubmit={handleSubmit}
+        className="mt-4 grid gap-3"
+        aria-describedby={visibleError ? feedbackId : undefined}
+      >
+        <label className="grid gap-2 text-sm font-semibold text-foreground">
+          {copy.email}
+          <input
+            className="input-field"
+            type="email"
+            autoComplete="email"
+            inputMode="email"
+            value={form.email}
+            onChange={(event) => updateField("email", event.target.value)}
+            required
+          />
+        </label>
+
+        <label className="grid gap-2 text-sm font-semibold text-foreground">
+          {copy.password}
+          <input
+            className="input-field"
+            type="password"
+            autoComplete={isRegister ? "new-password" : "current-password"}
+            minLength={8}
+            value={form.password}
+            onChange={(event) => updateField("password", event.target.value)}
+            required
+          />
+        </label>
+
+        {isRegister ? (
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="grid gap-2 text-sm font-semibold text-foreground sm:col-span-2">
+              {copy.name}
+              <input
+                className="input-field"
+                type="text"
+                autoComplete="name"
+                value={form.name}
+                onChange={(event) => updateField("name", event.target.value)}
+                required
+              />
+            </label>
+            <label className="grid gap-2 text-sm font-semibold text-foreground">
+              {copy.birthDate}
+              <input
+                className="input-field"
+                type="date"
+                value={form.birthDate}
+                onChange={(event) => updateField("birthDate", event.target.value)}
+                required
+              />
+            </label>
+            <label className="grid gap-2 text-sm font-semibold text-foreground">
+              {copy.birthTime}
+              <input
+                className="input-field"
+                type="time"
+                value={form.birthTime}
+                onChange={(event) => updateField("birthTime", event.target.value)}
+              />
+            </label>
+            <label className="grid gap-2 text-sm font-semibold text-foreground sm:col-span-2">
+              {copy.birthPlace}
+              <input
+                className="input-field"
+                type="text"
+                autoComplete="address-level2"
+                value={form.birthPlace}
+                onChange={(event) => updateField("birthPlace", event.target.value)}
+              />
+            </label>
+          </div>
+        ) : null}
+
+        <button
+          type="submit"
+          disabled={status === "loading"}
+          className="button-primary focus-ring px-5 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-70"
+        >
+          {status === "loading"
+            ? copy.loading
+            : isRegister
+              ? copy.registerSubmit
+              : copy.loginSubmit}
+        </button>
+
+        {visibleError ? (
+          <p
+            id={feedbackId}
+            className="rounded-lg border border-red-300/40 bg-red-50 px-4 py-3 text-sm leading-6 text-red-700"
+            role="alert"
+          >
+            {visibleError}
+          </p>
+        ) : null}
+      </form>
+
+      <p className="mt-4 text-xs leading-6 text-muted">{copy.privacy}</p>
     </section>
   );
 }

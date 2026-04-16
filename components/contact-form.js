@@ -95,11 +95,16 @@ export function ContactForm({ lang }) {
     >
       <input type="hidden" name="form-name" value="contact" />
       <input type="hidden" name="language" value={lang} />
-      <p className="hidden">
-        <label>
-          Do not fill this out: <input name="bot-field" />
-        </label>
-      </p>
+      <div className="form-honeypot" aria-hidden="true">
+        <label htmlFor="contact-website">Website</label>
+        <input
+          id="contact-website"
+          name="bot-field"
+          tabIndex={-1}
+          autoComplete="off"
+          defaultValue=""
+        />
+      </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="grid gap-2 text-sm font-semibold text-foreground">
@@ -169,7 +174,11 @@ export function ContactForm({ lang }) {
 
       {status === "success" || status === "error" ? (
         <p
-          className={`text-sm ${status === "success" ? "text-accent-strong" : "text-rose-200"}`}
+          className={`rounded-lg px-4 py-3 text-sm leading-6 ${
+            status === "success"
+              ? "border border-accent/30 bg-accent-soft text-accent-strong"
+              : "border border-red-300/40 bg-red-50 text-red-700"
+          }`}
           role={status === "success" ? "status" : "alert"}
         >
           {status === "success" ? copy.success : copy.error}

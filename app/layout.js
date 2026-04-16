@@ -23,7 +23,7 @@ export const metadata = {
     template: "%s",
   },
   description:
-    "Daily horoscope readings, personal zodiac tools, and bilingual astrology guidance.",
+    "Daily horoscope readings, zodiac compatibility tools, and calm bilingual astrology guides.",
   applicationName: siteName,
   referrer: "origin-when-cross-origin",
   keywords: [

@@ -1,4 +1,5 @@
 import { locales } from "@/lib/i18n";
+import { getAllGuideSitemapEntries } from "@/lib/guide-pages";
 import { getLocalizedStaticPath } from "@/lib/routes";
 import { getBaseUrl } from "@/lib/seo";
 import { toolDefinitions } from "@/lib/tools";
@@ -63,5 +64,5 @@ export default function sitemap() {
     }
   }
 
-  return entries;
+  return entries.concat(getAllGuideSitemapEntries(baseUrl));
 }

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { DeepGuideCard } from "@/components/deep-guide-card";
 import { EmailSignup } from "@/components/email-signup";
+import { GuideLinks } from "@/components/guide-links";
 import { HoroscopeDisplay } from "@/components/horoscope-display";
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
@@ -360,6 +361,28 @@ export default async function HoroscopePage({ params }) {
               </article>
             </div>
           </section>
+
+          <div className="mt-8">
+            <GuideLinks
+              lang={lang}
+              title={
+                lang === "tr"
+                  ? `${zodiac.names.tr} yorumunu rehberlerle tamamla`
+                  : `Add context to the ${zodiac.names.en} reading`
+              }
+              description={
+                lang === "tr"
+                  ? "Günlük yorumdan sonra haftalık ritim, burç özellikleri ve uyum sayfaları daha iyi bir okuma yolu kurar."
+                  : "After the daily page, weekly rhythm, sign traits, and compatibility guides create a clearer reading path."
+              }
+              keys={[
+                "weeklyHoroscopes",
+                "zodiacTraits",
+                "zodiacCompatibility",
+                "astrologyBasics",
+              ]}
+            />
+          </div>
 
           <section className="scroll-reveal mt-8 glass-panel p-6 sm:p-8">
             <h2 className="display-font text-2xl font-semibold text-foreground sm:text-3xl">

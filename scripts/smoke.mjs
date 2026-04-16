@@ -18,16 +18,21 @@ function exists(relativePath) {
 
 assert.equal(enSite.navigation.links.some((link) => link.href === "/deep-guide"), true);
 assert.equal(trSite.navigation.links.some((link) => link.href === "/derin-rehber"), true);
+assert.equal(enSite.navigation.links.some((link) => link.href === "/guides/weekly-horoscopes"), true);
+assert.equal(trSite.navigation.links.some((link) => link.href === "/rehber/haftalik-burc-yorumlari"), true);
 assert.equal(enSite.navigation.links.some((link) => link.href === "/premium"), false);
 assert.equal(trSite.navigation.links.some((link) => link.href === "/premium"), false);
 
 for (const route of [
   "app/[lang]/deep-guide/page.js",
   "app/[lang]/derin-rehber/page.js",
+  "app/[lang]/guides/[guide]/page.js",
+  "app/[lang]/rehber/[guide]/page.js",
   "app/[lang]/premium/page.js",
   "app/[lang]/tools/[tool]/page.js",
   "app/[lang]/[slug]/page.js",
   "app/[lang]/horoscopes/page.js",
+  "app/[lang]/login/page.js",
 ]) {
   assert.equal(exists(route), true, `${route} should exist`);
 }
@@ -42,6 +47,7 @@ for (const key of ["texting", "compatibility", "lucky-number"]) {
 
 const sitemapSource = read("app/sitemap.js");
 assert.match(sitemapSource, /getLocalizedStaticPath\(locale, "deepGuide"\)/);
+assert.match(sitemapSource, /getAllGuideSitemapEntries/);
 assert.equal(sitemapSource.includes('"premium"'), false);
 
 const adSlotSource = read("components/ad-slot.js");
@@ -53,11 +59,29 @@ const toolPageSource = read("app/[lang]/tools/[tool]/page.js");
 assert.match(toolPageSource, /buildFaqJsonLd/);
 assert.match(toolPageSource, /buildWebApplicationJsonLd/);
 assert.match(toolPageSource, /getToolPageContent/);
+assert.match(toolPageSource, /GuideLinks/);
+
+const guideSource = read("lib/guide-pages.js");
+for (const key of [
+  "weeklyHoroscopes",
+  "monthlyHoroscopes",
+  "zodiacTraits",
+  "zodiacCompatibility",
+  "astrologyBasics",
+]) {
+  assert.match(guideSource, new RegExp(`${key}`));
+}
 
 const formsSource = read("public/__forms.html");
 assert.match(formsSource, /name="newsletter" data-netlify="true"/);
 assert.match(formsSource, /name="contact" data-netlify="true"/);
 assert.match(read("components/email-signup.js"), /fetch\("\/__forms\.html"/);
 assert.match(read("components/contact-form.js"), /fetch\("\/__forms\.html"/);
+assert.equal(read("components/email-signup.js").includes("Do not fill this out"), false);
+assert.equal(read("components/contact-form.js").includes("Do not fill this out"), false);
+
+const loginPageSource = read("app/[lang]/login/page.js");
+assert.match(loginPageSource, /getLoginCopy/);
+assert.equal(loginPageSource.includes("Suspense"), false);
 
 console.log("Smoke checks passed: localized routes, content structure, gated ads, tools, and sitemap.");

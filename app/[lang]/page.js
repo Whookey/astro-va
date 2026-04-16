@@ -1,4 +1,5 @@
 import { EmailSignup } from "@/components/email-signup";
+import { GuideLinks } from "@/components/guide-links";
 import { HeroSection } from "@/components/hero-section";
 import { HomeContentTabs } from "@/components/home-content-tabs";
 import { HomeZodiacGrid } from "@/components/home-zodiac-grid";
@@ -52,6 +53,27 @@ export default async function LocalizedHomePage({ params }) {
               </div>
             }
           />
+          <div className="mt-8">
+            <GuideLinks
+              lang={lang}
+              title={
+                lang === "tr"
+                  ? "Günlük yorumdan sonra bağlamı genişlet"
+                  : "Add context after the daily reading"
+              }
+              description={
+                lang === "tr"
+                  ? "Haftalık ve aylık okuma ritmini, burç özelliklerini ve uyum notlarını kısa rehberlerle birbirine bağla."
+                  : "Connect weekly and monthly reading rhythms with sign traits and compatibility notes."
+              }
+              keys={[
+                "weeklyHoroscopes",
+                "monthlyHoroscopes",
+                "zodiacTraits",
+                "zodiacCompatibility",
+              ]}
+            />
+          </div>
           <div className="mt-8">
             <EmailSignup lang={lang} />
           </div>

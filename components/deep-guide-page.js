@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { EmailSignup } from "@/components/email-signup";
+import { GuideLinks } from "@/components/guide-links";
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -185,6 +186,24 @@ export function DeepGuidePage({ lang }) {
             </div>
           </section>
 
+          <div className="mt-8">
+            <GuideLinks
+              lang={lang}
+              title={lang === "tr" ? "Daha kısa destek rehberleri" : "Shorter support guides"}
+              description={
+                lang === "tr"
+                  ? "Derin rehberi gündelik okuma alışkanlığına bağlayan haftalık, aylık ve temel astroloji sayfaları."
+                  : "Weekly, monthly, and beginner pages that connect the deep guide to a daily reading habit."
+              }
+              keys={[
+                "weeklyHoroscopes",
+                "monthlyHoroscopes",
+                "astrologyBasics",
+                "astrologyTerms",
+              ]}
+            />
+          </div>
+
           <section className="scroll-reveal mt-8 glass-panel p-6 sm:p-8">
             <h2 className="display-font text-2xl font-semibold text-foreground sm:text-3xl">
               {lang === "tr" ? "Sık sorulanlar" : "Frequently asked questions"}
@@ -213,4 +232,3 @@ export function DeepGuidePage({ lang }) {
     </div>
   );
 }
-

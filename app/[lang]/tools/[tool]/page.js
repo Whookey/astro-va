@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { CompatibilityTool } from "@/components/compatibility-tool";
+import { GuideLinks } from "@/components/guide-links";
 import { JsonLd } from "@/components/json-ld";
 import { LuckyNumberTool } from "@/components/lucky-number-tool";
 import { SiteFooter } from "@/components/site-footer";
@@ -27,18 +28,45 @@ const toolComponentMap = {
   "lucky-number": LuckyNumberTool,
 };
 
-function ToolStaticFallback({ copy, language }) {
+const guideKeysByTool = {
+  texting: ["weeklyHoroscopes", "zodiacTraits", "astrologyBasics"],
+  compatibility: ["zodiacCompatibility", "zodiacTraits", "astrologyBasics"],
+  "lucky-number": ["weeklyHoroscopes", "monthlyHoroscopes", "astrologyTerms"],
+};
+
+function ToolStaticFallback({ copy, language, toolContent }) {
+  const fields = Object.entries(copy.fields || {});
+
   return (
     <div className="grid gap-4 rounded-lg border border-line bg-surface-strong p-5">
       <p className="text-sm leading-7 text-muted">
         {language === "tr"
-          ? "Araç hazırlanırken sayfadaki kullanım notlarını okuyabilirsin. Form birkaç saniye içinde etkileşime açılır."
+          ? "Form etkileşime açılırken nasıl kullanılır bölümünü okuyabilirsin. Sayfa boş değil; sonuç örneği ve güven notları hemen aşağıda."
           : "While the tool becomes interactive, you can read the usage notes on this page. The form becomes ready in a moment."}
       </p>
-      <label className="grid gap-2 text-sm font-medium text-foreground">
-        {Object.values(copy.fields)[0]}
-        <input className="input-field" disabled placeholder={language === "tr" ? "Hazırlanıyor" : "Preparing"} />
-      </label>
+      <div className="grid gap-3">
+        {fields.map(([field, label]) => (
+          <label key={field} className="grid gap-2 text-sm font-medium text-foreground">
+            {label}
+            <input
+              className="input-field"
+              disabled
+              placeholder={language === "tr" ? "Hazırlanıyor" : "Preparing"}
+            />
+          </label>
+        ))}
+        <button
+          type="button"
+          disabled
+          className="button-primary focus-ring px-5 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-70"
+        >
+          {copy.submit}
+        </button>
+      </div>
+      <div className="rounded-lg border border-line bg-surface px-4 py-3">
+        <h3 className="text-sm font-bold text-foreground">{copy.resultTitle}</h3>
+        <p className="mt-2 text-sm leading-7 text-muted">{toolContent.example}</p>
+      </div>
     </div>
   );
 }
@@ -151,7 +179,13 @@ export default async function ToolPage({ params }) {
               </p>
               <div className="mt-8">
                 <Suspense
-                  fallback={<ToolStaticFallback copy={toolCopy} language={lang} />}
+                  fallback={
+                    <ToolStaticFallback
+                      copy={toolCopy}
+                      language={lang}
+                      toolContent={toolContent}
+                    />
+                  }
                 >
                   <ToolComponent
                     copy={toolCopy}
@@ -241,6 +275,19 @@ export default async function ToolPage({ params }) {
               </div>
             </article>
           </section>
+
+          <div className="mt-8">
+            <GuideLinks
+              lang={lang}
+              title={lang === "tr" ? "Sonucu bağlama oturt" : "Put the result in context"}
+              description={
+                lang === "tr"
+                  ? "Mini araçları eğlenceli tut; daha sakin kararlar için burç rehberleriyle devam et."
+                  : "Keep the mini tool playful, then continue with calmer guide pages for context."
+              }
+              keys={guideKeysByTool[toolDefinition.key]}
+            />
+          </div>
 
           <section className="scroll-reveal mt-8 glass-panel p-6 sm:p-8">
             <h2 className="display-font text-2xl font-semibold text-foreground sm:text-3xl">

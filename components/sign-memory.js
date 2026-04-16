@@ -26,7 +26,7 @@ function getCopy(lang) {
     return {
       title: "Burcunu hatırlayalım",
       description:
-        "Bir kez seç, sonraki ziyaretinde günlük yorumuna daha hızlı dön.",
+        "Bir kez seç, sonraki ziyaretinde günlük yorumuna daha hızlı dön. Bu tercih yalnızca bu tarayıcıda saklanır.",
       label: "Burcum",
       save: "Kaydet",
       saved: "Kaydedildi",
@@ -37,9 +37,9 @@ function getCopy(lang) {
   }
 
   return {
-    title: "Remember your sign",
-    description:
-      "Choose once and return to your daily reading faster next time.",
+      title: "Remember your sign",
+      description:
+        "Choose once and return to your daily reading faster next time. This preference stays only in this browser.",
     label: "My sign",
     save: "Save",
     saved: "Saved",

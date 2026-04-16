@@ -74,7 +74,7 @@ export function TextingTool({ copy, shareCopy, language }) {
       </form>
 
       {error ? (
-        <p className="text-sm text-rose-200" role="alert">
+        <p className="rounded-lg border border-red-300/40 bg-red-50 px-4 py-3 text-sm leading-6 text-red-700" role="alert">
           {error}
         </p>
       ) : null}

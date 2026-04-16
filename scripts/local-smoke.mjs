@@ -60,7 +60,13 @@ async function assertPage(path, expectedText) {
     throw new Error(`${path} did not include expected text: ${expectedText}`);
   }
 
-  for (const placeholder of ["Araç yükleniyor", "Loading tool", "Sponsor space", "Sponsor alanı"]) {
+  for (const placeholder of [
+    "Araç yükleniyor",
+    "Loading tool",
+    "Sponsor space",
+    "Sponsor alanı",
+    "Do not fill this out",
+  ]) {
     if (html.includes(placeholder)) {
       throw new Error(`${path} included low-trust placeholder text: ${placeholder}`);
     }
@@ -93,6 +99,14 @@ try {
     ["/tr/koc-gunluk-burc-yorumu", "Koç günlük burç yorumu nasıl okunur?"],
     ["/en/deep-guide", "Journal prompts"],
     ["/tr/derin-rehber", "Günlük notlar"],
+    ["/en/guides/weekly-horoscopes", "Weekly Horoscopes"],
+    ["/tr/rehber/haftalik-burc-yorumlari", "Haftalık Burç Yorumları"],
+    ["/en/guides/monthly-horoscopes", "Monthly Horoscopes"],
+    ["/tr/rehber/aylik-burc-yorumlari", "Aylık Burç Yorumları"],
+    ["/en/guides/zodiac-compatibility", "Zodiac Compatibility"],
+    ["/tr/rehber/burc-uyumu", "Burç Uyumu"],
+    ["/en/guides/astrology-terms", "Astrology Terms"],
+    ["/tr/rehber/astroloji-terimleri", "Astroloji Terimleri"],
     ["/en/ai-horoscope", "Example output"],
     ["/tr/ai-horoscope", "Örnek çıktı"],
     ["/en/tools/who-will-text-you-today", "How to use it"],
@@ -105,11 +119,13 @@ try {
     ["/tr/about", "İçerik nasıl oluşturulur?"],
     ["/en/contact", "Good reasons to write"],
     ["/tr/contact", "Yazmak için iyi nedenler"],
+    ["/en/login", "Do not search for your sign"],
+    ["/tr/login", "Burcunu her gelişinde"],
     ["/en/privacy", "Privacy Policy"],
     ["/tr/privacy", "Gizlilik Politikası"],
     ["/en/terms", "Terms of Service"],
     ["/tr/disclaimer", "Astroloji Sorumluluk Reddi"],
-    ["/sitemap.xml", "/en/deep-guide"],
+    ["/sitemap.xml", "/tr/rehber/haftalik-burc-yorumlari"],
     ["/robots.txt", "Sitemap"],
   ];
 
@@ -122,7 +138,7 @@ try {
   await assertRedirect("/tr/deep-guide", "/tr/derin-rehber");
   await assertRedirect("/en/derin-rehber", "/en/deep-guide");
 
-  console.log("Local route smoke passed: 26 pages/files and localized redirects verified.");
+  console.log("Local route smoke passed: major pages, guide clusters, forms, sitemap, and redirects verified.");
 } finally {
   stopServer();
 }

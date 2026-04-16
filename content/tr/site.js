@@ -1,13 +1,14 @@
 const trSite = {
   meta: {
-    title: "Günlük Burç Yorumları ve Kişisel Astroloji | Astro-va",
+    title: "Günlük Burç Yorumları, Burç Uyumu ve Astroloji Rehberleri | Astro-va",
     description:
-      "Günlük burç yorumlarını oku, ücretsiz profil oluştur ve ana ekranda kendi burcuna göre aşk, iş, para ve enerji notlarını gör.",
+      "Günlük burç yorumlarını, burç uyumu araçlarını ve sakin astroloji rehberlerini oku; kendi burcuna göre pratik aşk, iş, para ve enerji notları al.",
   },
   navigation: {
     links: [
       { href: "/horoscopes", label: "Burçlar" },
       { href: "/ai-horoscope", label: "Kişisel" },
+      { href: "/rehber/haftalik-burc-yorumlari", label: "Rehberler" },
       { href: "/derin-rehber", label: "Derin Rehber" },
       { href: "/about", label: "Hakkında" },
       { href: "/contact", label: "İletişim" },
@@ -255,8 +256,8 @@ const trSite = {
       "Açıkça işaretlenecek reklam yerleşimi için ayrılmış alan. Reklam etkinleştiğinde okuma düzeni kaymasın diye boşluk korunur.",
   },
   footer: {
-    note: "Net günlük astroloji, kişisel başlangıç ekranı ve kullanışlı burç profilleri.",
-    stack: "İçerik statik öncelikli, hesap işlemleri düşük maliyetli API üzerinden çalışır.",
+    note: "Net günlük astroloji, kişisel başlangıç ekranı ve kullanışlı burç rehberleri.",
+    stack: "İçerik statik öncelikli hazırlanır; hesap işlemleri düşük maliyetli API üzerinden çalışır.",
     legalLabel: "Yasal",
     languageLabel: "Dil",
     trust: [
