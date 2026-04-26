@@ -1,124 +1,121 @@
 const trSite = {
   meta: {
-    title: "Günlük Burç Yorumları, Burç Uyumu ve Astroloji Rehberleri | Astro-va",
+    title: "Astrova | Burç Sosyal Oyun Uygulaması, Günlük Burç Yorumu, Uyum",
     description:
-      "Günlük burç yorumlarını, burç uyumu araçlarını ve sakin astroloji rehberlerini oku; kendi burcuna göre pratik aşk, iş, para ve enerji notları al.",
+      "Astrova; günlük burç yorumunu okuduğun, yıldız topladığın, profilini geliştirdiğin, rozet kazandığın ve topluluğa katıldığın burç temalı sosyal oyun uygulamasıdır.",
   },
   navigation: {
     links: [
-      { href: "/horoscopes", label: "Burçlar" },
-      { href: "/ai-horoscope", label: "Kişisel yorum" },
-      { href: "/rehber/haftalik-burc-yorumlari", label: "Rehberler" },
+      { href: "/", label: "Astrova" },
+      { href: "/gunluk-burc-yorumlari", label: "Günlük Burçlar" },
+      { href: "/burclar", label: "Burçlar" },
+      { href: "/uyum", label: "Uyum" },
+      { href: "/erken-erisim", label: "Erken Erişim" },
     ],
   },
   header: {
-    brand: "Astro-va",
-    tagline: "Sakin ve pratik günlük astroloji",
+    brand: "Astrova",
+    tagline: "Günlük burç, yıldız oyunu ve topluluk deneyimini birleştiren sosyal uygulama",
     languageLabel: "Dil",
+    menuLabel: "Menü",
   },
   home: {
     hero: {
-      eyebrow: "Günlük astroloji",
-      title: "Bugünün enerjisini burcuna göre netleştir.",
+      eyebrow: "Burç sosyal oyun uygulaması",
+      title: "Burcunla başla, yıldızını yükselt.",
       description:
-        "Burcunu seç, günlük yorumu hızlıca oku ve istersen doğum tarihine göre kişisel bir yorumla günün temasını daha sakin bir çerçeveye oturt.",
-      primaryCta: "Burcunu seç",
-      secondaryCta: "Kişisel yorum al",
-      imageAlt: "Teleskopla görüntülenmiş karanlık Orion takımyıldızı yıldız alanı",
+        "Günlük burç yorumunu keşfet, oyunda yıldız topla, profilini geliştir, rozetlerini biriktir ve Astrova topluluğunda yerini al.",
+      primaryCta: "Erken Erişime Katıl",
+      secondaryCta: "Astrova'yı Keşfet",
+      imageAlt: "Burç yorumu, oyun, profil, topluluk ve uyum ekranlarını gösteren Astrova mobil uygulama konsepti",
       highlights: [
         {
           label: "Günlük",
-          value: "12 burç yorumu",
-          description:
-            "Her burçta aşk, iş, para, enerji ve tek pratik sonraki adım ayrı başlıklarla yer alır.",
+          value: "Burç ritmi",
+          description: "Günün enerjisini oku ve tek pratik adımla devam et.",
         },
         {
-          label: "Kişisel",
-          value: "İsteğe bağlı profil",
-          description:
-            "Ana ekranın burcunla açılsın istiyorsan doğum tarihini kaydedebilirsin.",
+          label: "Oyun",
+          value: "Yıldız topla",
+          description: "Burç kimliğini yıldız, seviye ve ilerleme döngüsüne dönüştür.",
         },
         {
-          label: "Okur öncelikli",
-          value: "Zorunlu kapı yok",
-          description:
-            "Günlük yorumlar, rehberler ve eğlenceli araçlar hesap olmadan açık kalır.",
+          label: "Sosyal",
+          value: "Topluluk akışı",
+          description: "İnsanları keşfet, takip et ve Astrova profilini zamanla güçlendir.",
         },
       ],
       trust: [
-        "Mobilde hızlı okunan kısa ve düzenli bölümler",
-        "Profesyonel tavsiye değil, eğlence ve yansıtma amaçlı astroloji",
-        "Türkçe ve İngilizce sürümlerde aynı ürün yapısı",
+        "Hızlı ve mobil öncelikli deneyim",
+        "Sınırları net, eğlence odaklı astroloji",
+        "Türkçe ve İngilizce tutarlı ürün yapısı",
       ],
     },
     sections: {
       zodiac: {
-        eyebrow: "Burçlar",
-        title: "Burcunu seç ve bugünün enerjisini oku",
+        eyebrow: "Burç merkezi",
+        title: "Tüm burçları keşfet",
         description:
-          "Günlük yorumla başla; ardından burcun elementi, yönetici gezegeni, güçlü yönleri ve uyum notlarıyla profili derinleştir.",
+          "Günlük yorumdan burç kimliğine, elemente, yönetici gezegene, güçlü yönlere, gelişim alanlarına ve uyum bağlamına ilerle.",
       },
       tools: {
-        eyebrow: "Mini araçlar",
-        title: "Kısa, eğlenceli ve paylaşmalık sonuçlar",
+        eyebrow: "Uygulama özellikleri",
+        title: "Astrova içerik, oyun ve topluluğu bir araya getirir",
         description:
-          "Bir isim yaz, sonucu gör ve günü hafiflet. Bu araçlar kesinlik değil, keyifli bir mola sunar.",
+          "Web sitesi ürünü anlatır; astroloji içeriğini ise aratılabilir, faydalı ve uygulama yolculuğuna bağlı halde tutar.",
       },
       premium: {
-        eyebrow: "Derin rehber",
-        title: "Tek paragraf yetmediğinde derin okuma rehberini kullan",
+        eyebrow: "Ürün derinliği",
+        title: "Sadece bir indirme sayfası değil",
         description:
-          "Ücretsiz yapılandırılmış rehber; zamanlama, ilişkiler, dikkat ve küçük ritüelleri bugün bir şey satın almanı istemeden okumana yardım eder.",
-        cta: "Derin rehberi aç",
+          "Astrova; uygulama tanıtımı, SEO içerik merkezi, güven sayfaları ve dönüşüm akışını tek sistemde birleştirir.",
+        cta: "Deneyimin tamamını gör",
       },
     },
     valueLadder: {
-      eyebrow: "Astro-va nasıl çalışır?",
-      title: "Üç adımda bugünün okumasına geç",
+      eyebrow: "Astrova nasıl çalışır",
+      title: "Burcundan yıldız seviyene ilerle",
       description:
-        "İlk ekranda kaybolma: önce burcunu seç, sonra günlük ritmi oku, ihtiyacın varsa kişisel yorumla bağlamı derinleştir.",
+        "Astrova önce burç kimliğiyle başlar; sonra günlük alışkanlık döngüsü, profil gelişimi ve sosyal keşifle deneyimi derinleştirir.",
       steps: [
         {
           title: "Burcunu seç",
-          description:
-            "Koçtan Balık'a kadar istediğin burcu aç ve bugünün ana enerjisine hemen gir.",
-          href: "/horoscopes",
-          cta: "Burçları aç",
+          description: "Astrova içindeki kimliğinin başlangıcı burcunla şekillenir.",
+          href: "/burclar",
+          cta: "Burçları keşfet",
         },
         {
-          title: "Günlük ritmi oku",
-          description:
-            "Aşk, iş, para, enerji ve tek pratik adım başlıklarıyla günü daha okunur hale getir.",
-          href: "/derin-rehber",
-          cta: "Derin rehbere geç",
+          title: "Günlük yorumunu oku",
+          description: "Güne başlarken enerjini kısa ve net bir günlük okumayla kontrol et.",
+          href: "/gunluk-burc-yorumlari",
+          cta: "Bugünü oku",
         },
         {
-          title: "Kişisel yorum al",
-          description:
-            "Doğum tarihini ve odak alanını gir; tarayıcıda hazırlanan kısa kişisel yansımayı kullan.",
-          href: "/ai-horoscope",
-          cta: "Yorum oluştur",
+          title: "Oyunda yıldız topla",
+          description: "Günlük etkileşimini yıldız, seviye ve görünür profil ilerlemesine dönüştür.",
+          href: "/erken-erisim",
+          cta: "Erken erişime katıl",
         },
       ],
     },
   },
   horoscopes: {
     meta: {
-      title: "Tüm Burçlar İçin Günlük Burç Yorumları | Astro-va",
+      title: "Burçlar ve Günlük Burç Yorumları Merkezi | Astrova",
       description:
-        "Burcunu seç; bugünün aşk, kariyer, para ve enerji yorumunu eksiksiz burç profiliyle birlikte oku.",
+        "Astrova'nın iki dilli astroloji merkezinde burçları, günlük burç yorumlarını, burç özelliklerini ve uyum bağlamını keşfet.",
     },
     eyebrow: "Burçlar",
     title: "Burcunu seç",
     description:
-      "Her sayfada günlük yorumun yanında element, yönetici gezegen, güçlü yönler, gelişim alanları ve uyum notları bulunur.",
-    aiCta: "Kişisel yorum oluştur",
+      "Her burç sayfasında bugünün yorumu, element, yönetici gezegen, güçlü yönler, gelişim alanları ve uyum notları birlikte yer alır.",
+    aiCta: "Astrova özelliklerini keşfet",
   },
   horoscope: {
-    fallbackTitle: "Bugünün yorumu",
+    fallbackTitle: "Bugünün burç yorumu",
     fallbackDescription:
-      "Bugünün genel bakış, aşk, kariyer, para, iyi oluş ve şans başlıkları aşağıdaki bölümlerde okunabilir.",
-    backToHome: "Ana sayfaya dön",
+      "Bugünün yorumu aşağıda genel bakış, aşk, kariyer, para, iyi oluş, şans ve pratik adım başlıklarıyla yer alır.",
+    backToHome: "Astrova'ya dön",
     sections: {
       overview: "Genel bakış",
       love: "Aşk",
@@ -130,37 +127,37 @@ const trSite = {
       avoid: "Bugün kaçın",
     },
     todayLabel: "Bugünün yorumu",
-    premiumTitle: "Daha derine inmek ister misin?",
+    premiumTitle: "Astrova'dan daha fazlasını ister misin?",
     premiumDescription:
-      "Zamanlama ipuçları, ilişki yansıması ve kısa bir ritüel için derin okuma rehberini kullan.",
-    premiumCta: "Rehberi aç",
+      "Web sitesinde günlük yorumu oku; uygulama deneyiminde yıldız, rozet, profil ve topluluk tarafına geç.",
+    premiumCta: "Astrova'yı keşfet",
     profileHeading: "Burç profili",
     strengthsHeading: "Güçlü yönler",
     growthHeading: "Gelişim alanları",
     compatibilityHeading: "Uyum",
-    dailyFocusHeading: "Günün odağı",
-    relatedHeading: "Sıradaki önerilen okumalar",
+    dailyFocusHeading: "Bugünkü yorum nasıl kullanılmalı?",
+    relatedHeading: "Sıradaki önerilen burçlar",
   },
   ai: {
     meta: {
-      title: "Kişisel Burç Yorumu Oluşturucu | Astro-va",
+      title: "Kişisel Burç Yansıtması | Astrova",
       description:
-        "Doğum tarihi, odak alanı ve tercih ettiğin yorum tonuyla tarayıcıda çalışan özel bir burç yorumu oluştur.",
+        "Doğum tarihi ve odak alanına göre tarayıcı içinde çalışan hafif bir kişisel burç yansıtması oluştur.",
     },
-    eyebrow: "Kişisel yorum",
-    title: "Gizli ve pratik bir kişisel burç yorumu oluştur",
+    eyebrow: "Kişisel yansıtma",
+    title: "Özel bir burç yansıtması oluştur",
     description:
-      "Birkaç bilgi gir ve anında sana göre şekillenen bir yansıma al. Bu araç hesap olmadan da tarayıcında çalışır; profilini kaydedersen ana ekran ayrıca burcuna göre kişiselleşir.",
+      "Birkaç bilgi girerek hafif bir kişisel okuma oluştur. Bu özellik isteğe bağlıdır ve asla kanıtın veya profesyonel desteğin yerine geçmez.",
     form: {
       name: "İsim veya takma ad",
       birthDate: "Doğum tarihi",
       birthTime: "Doğum saati (isteğe bağlı)",
       focusArea: "Odak alanı",
       tone: "Yorum tonu",
-      submit: "Yorumumu oluştur",
+      submit: "Yansıtmayı oluştur",
       helper:
-        "Bu araç eğlence ve kişisel farkındalık içindir; profesyonel tavsiye yerine geçmez.",
-      loading: "Yorumun hazırlanıyor...",
+        "Bu özellik yalnızca eğlence ve kişisel farkındalık içindir; tıbbi, hukuki, finansal veya ruh sağlığı tavsiyesi değildir.",
+      loading: "Yansıtman hazırlanıyor...",
       options: {
         focusArea: [
           ["love", "Aşk"],
@@ -177,8 +174,8 @@ const trSite = {
         ],
       },
     },
-    resultTitle: "Kişisel yorumun",
-    resetCta: "Yeni yorum oluştur",
+    resultTitle: "Yansıtman",
+    resetCta: "Bir tane daha oluştur",
     invalidDate: "Gelecekte olmayan geçerli bir doğum tarihi gir.",
   },
   tools: {
@@ -186,49 +183,42 @@ const trSite = {
       {
         key: "texting",
         title: "Bugün sana kim yazacak?",
-        description:
-          "Bugün kimden mesaj gelebilir? İsmini yaz, eğlenceli tahmini gör.",
+        description: "Hızlı paylaşım ve hafif sohbet açılışı için eğlenceli mini araç.",
       },
       {
         key: "compatibility",
         title: "Aşk uyumu hesaplayıcı",
-        description:
-          "İki isim yaz, aranızdaki eğlenceli uyum yüzdesini öğren.",
+        description: "İki ismi eğlenceli başlangıç gibi kullan, sonra derin uyum sayfasına geç.",
       },
       {
         key: "lucky-number",
         title: "Şanslı sayı üretici",
-        description:
-          "Bugünün şanslı sayısını ve küçük kozmik notunu keşfet.",
+        description: "Kısa bir notla günün sembolik sayısını gösterir.",
       },
     ],
     share: {
       button: "Paylaşım linkini kopyala",
       copied: "Link kopyalandı",
-      error: "Kopyalanamadı",
+      error: "Kopyalama başarısız",
     },
     texting: {
-      metaTitle: "Bugün Sana Kim Yazacak? | Astro-va",
-      metaDescription:
-        "Bugün sana mesaj atma ihtimali en yüksek kişiyi eğlenceli biçimde tahmin et.",
-      eyebrow: "Eğlenceli test",
+      metaTitle: "Bugün Sana Kim Yazacak? | Astrova",
+      metaDescription: "Astrova içinde eğlenceli günlük mesaj tahminini ortaya çıkar.",
+      eyebrow: "Mini araç",
       title: "Bugün sana kim yazacak?",
-      description:
-        "İsmini gir, bugünün mesaj enerjisini birlikte yoklayalım.",
+      description: "Kesinlik için değil, eğlence için tasarlanmış hafif bir burç esintili araç.",
       fields: {
         name: "İsmin",
       },
-      submit: "Tahmini göster",
+      submit: "Sonucu göster",
       resultTitle: "Bugünün mesaj enerjisi",
     },
     compatibility: {
-      metaTitle: "Aşk Uyumu Hesaplayıcı | Astro-va",
-      metaDescription:
-        "İki isim arasındaki eğlenceli aşk uyumu yüzdesini hesapla ve sonucu paylaş.",
-      eyebrow: "Aşk testi",
+      metaTitle: "Aşk Uyumu Hesaplayıcı | Astrova",
+      metaDescription: "Astrova'nın eğlenceli uyum hesaplayıcısını kullan, sonra tam uyum merkezini keşfet.",
+      eyebrow: "Mini araç",
       title: "Aşk uyumu hesaplayıcı",
-      description:
-        "İki isim gir, aranızdaki enerjiyi eğlenceli bir yüzdeyle gör.",
+      description: "İki isim gir ve sonucu daha iyi bir konuşma başlangıcına dönüştür.",
       fields: {
         firstName: "Birinci isim",
         secondName: "İkinci isim",
@@ -237,59 +227,56 @@ const trSite = {
       resultTitle: "Uyum sonucu",
     },
     luckyNumber: {
-      metaTitle: "Şanslı Sayı Üretici | Astro-va",
-      metaDescription:
-        "Günlük şanslı sayını ve kısa kozmik notunu öğren.",
-      eyebrow: "Günün sayısı",
+      metaTitle: "Şanslı Sayı Üretici | Astrova",
+      metaDescription: "Astrova içinde eğlenceli bir şanslı sayı ve kısa günlük not üret.",
+      eyebrow: "Mini araç",
       title: "Şanslı sayı üretici",
-      description:
-        "İsmini gir ve bugünün şanslı sayısını kısa bir notla keşfet.",
+      description: "Gün için küçük bir odak noktası olarak sembolik sayını kullan.",
       fields: {
         name: "İsmin",
       },
-      submit: "Şanslı sayımı göster",
+      submit: "Sayımı göster",
       resultTitle: "Şanslı sonucun",
     },
   },
   premium: {
     meta: {
-      title: "Derin Burç Okuma Rehberi | Astro-va",
+      title: "Astrova Derin Rehber",
       description:
-        "Zamanlama ipuçları, ilişki yansımaları, sakin ritüeller ve sorumlu günlük notlar için Astro-va derin okuma rehberini kullan.",
+        "Astrova'nın zamanlama, ilişki yansıtması ve günlük kullanım için daha derin astroloji rehberini oku.",
     },
     eyebrow: "Derin rehber",
-    title: "Bugün gerçekten kullanabileceğin daha derin bir astroloji rehberi",
+    title: "Daha sakin bir astroloji okuma çerçevesi",
     description:
-      "Bu ücretsiz editoryal rehber, günlük burç yorumunu daha sakin bir kontrole çevirir: günün zamanlamasını oku, ilişki örüntülerini fark et, tek pratik seçim yap ve mistik kısmı hafif tut.",
+      "Kısa günlük paragraf yetmediğinde ek bağlam için derin rehberi kullan.",
     lockedTitle: "Derin okuma rehberi",
-    lockedDescription:
-      "Zamanlama, ilişkiler, dikkat, günlük notlar ve sakin yansıma için daha geniş bir yapı kullan.",
-    premiumTitle: "Derin okuma rehberi",
-    premiumDescription:
-      "Bugünün enerjisini daha niyetli ve daha sade okumak için ücretsiz bir çerçeve.",
+    lockedDescription: "Zamanlama, yansıtma ve dengeli kullanım için ücretsiz yapı.",
+    premiumTitle: "Derin rehber",
+    premiumDescription: "Mistik kısmı hafif, pratik kısmı güçlü tutan bir yansıtma çerçevesi.",
     bullets: [
-      "Zamanlamayı sabah, öğleden sonra ve akşam ipuçlarıyla oku",
-      "İlişki gerilimini net bir sonraki adıma çevir",
-      "Günü bölmeden uygulanabilecek kısa bir sakinleşme ritüeli seç",
-      "Astrolojiyi kural kitabı değil, yansıtıcı bir araç olarak kullan",
+      "Zamanlamayı vaat değil, ipucu gibi oku",
+      "Duyguyu tek bir yere basan adıma çevir",
+      "Astrolojiyi talimat değil, yansıtma olarak kullan",
+      "Oyun ve ilerleme istediğinde uygulama yolculuğuna dön",
     ],
     cta: "Rehberi aç",
   },
   ads: {
     ariaLabel: "Ayrılmış reklam alanı",
-    label: "Sponsor alanı",
+    label: "Sponsorlu yerleşim",
     description:
-      "Açıkça işaretlenecek reklam yerleşimi için ayrılmış alan. Reklam etkinleştiğinde okuma düzeni kaymasın diye boşluk korunur.",
+      "Gelir modeli açıldığında okuma akışını bozmayan, açıkça etiketlenmiş reklam alanı.",
   },
   footer: {
-    note: "Net günlük astroloji, kişisel başlangıç ekranı ve kullanışlı burç rehberleri.",
-    stack: "Herkese açık okumalar açık kalır. Hesap yalnızca kayıtlı kişiselleştirme ekler; analiz her zaman isteğe bağlıdır.",
+    note: "Astrova günlük burç içeriğini, burç kimliğini, oyun ilerlemesini ve sosyal keşfi bir araya getirir.",
+    stack:
+      "Web sitesi tek başına da faydalıdır; aynı zamanda ziyaretçiyi Astrova uygulamasına, erken erişime ve gelecekteki indirmelere taşır.",
     legalLabel: "Yasal",
-    languageLabel: "Dil",
+    languageLabel: "Diller",
     trust: [
-      "Hesap isteğe bağlıdır",
-      "İsteğe bağlı analiz yalnızca onaydan sonra",
-      "Astroloji eğlencedir, profesyonel tavsiye değildir",
+      "Hızlı mobil öncelikli sayfalar",
+      "Gizlilik duyarlı ürün kararları",
+      "Eğlence ve yansıtma amaçlı astroloji",
     ],
   },
 };

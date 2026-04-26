@@ -1,6 +1,6 @@
 ﻿import Link from "next/link";
 
-import { getLocalizedZodiacPath, zodiacSigns } from "@/lib/zodiac";
+import { getLocalizedZodiacDetailPath, zodiacSigns } from "@/lib/zodiac";
 
 export function HomeZodiacGrid({ lang, copy, compact = false }) {
   return (
@@ -21,7 +21,7 @@ export function HomeZodiacGrid({ lang, copy, compact = false }) {
         {zodiacSigns.map((sign) => (
           <Link prefetch={false}
             key={sign.key}
-            href={getLocalizedZodiacPath(lang, sign.key)}
+            href={getLocalizedZodiacDetailPath(lang, sign.key)}
             className={`glass-panel card-hover group flex h-full flex-col justify-between p-5 ${
               compact ? "min-h-[168px]" : "min-h-[204px] sm:min-h-[216px] sm:p-6"
             }`}

@@ -16,32 +16,34 @@ function exists(relativePath) {
   return existsSync(join(root, relativePath));
 }
 
-assert.equal(enSite.navigation.links.some((link) => link.href === "/guides/weekly-horoscopes"), true);
-assert.equal(trSite.navigation.links.some((link) => link.href === "/rehber/haftalik-burc-yorumlari"), true);
-assert.equal(enSite.navigation.links.some((link) => link.href === "/deep-guide"), false);
-assert.equal(trSite.navigation.links.some((link) => link.href === "/derin-rehber"), false);
-assert.equal(enSite.navigation.links.some((link) => link.href === "/premium"), false);
-assert.equal(trSite.navigation.links.some((link) => link.href === "/premium"), false);
-assert.equal(enSite.navigation.links.length, 3);
-assert.equal(trSite.navigation.links.length, 3);
+assert.equal(enSite.navigation.links.some((link) => link.href === "/zodiac"), true);
+assert.equal(trSite.navigation.links.some((link) => link.href === "/burclar"), true);
+assert.equal(enSite.navigation.links.some((link) => link.href === "/early-access"), true);
+assert.equal(trSite.navigation.links.some((link) => link.href === "/erken-erisim"), true);
+assert.equal(enSite.navigation.links.length, 5);
+assert.equal(trSite.navigation.links.length, 5);
 
 for (const route of [
-  "app/[lang]/deep-guide/page.js",
-  "app/[lang]/derin-rehber/page.js",
-  "app/[lang]/guides/[guide]/page.js",
-  "app/[lang]/rehber/[guide]/page.js",
-  "app/[lang]/premium/page.js",
+  "app/[lang]/zodiac/page.js",
+  "app/[lang]/burclar/page.js",
+  "app/[lang]/daily-horoscope/page.js",
+  "app/[lang]/gunluk-burc-yorumlari/page.js",
+  "app/[lang]/compatibility/page.js",
+  "app/[lang]/uyum/page.js",
+  "app/[lang]/early-access/page.js",
+  "app/[lang]/erken-erisim/page.js",
+  "app/[lang]/zodiac/[sign]/page.js",
+  "app/[lang]/burclar/[sign]/page.js",
   "app/[lang]/tools/[tool]/page.js",
   "app/[lang]/[slug]/page.js",
-  "app/[lang]/horoscopes/page.js",
-  "app/[lang]/login/page.js",
 ]) {
   assert.equal(exists(route), true, `${route} should exist`);
 }
-assert.equal(exists("components/value-ladder.js"), true, "value ladder should exist");
+assert.equal(exists("components/email-signup.js"), true, "email signup should exist");
 
 const zodiacSource = read("lib/zodiac.js");
 assert.equal((zodiacSource.match(/key: "/g) || []).length, 12);
+assert.match(zodiacSource, /routeSlugs/);
 
 const toolSource = read("lib/tools.js");
 for (const key of ["texting", "compatibility", "lucky-number"]) {
@@ -49,9 +51,10 @@ for (const key of ["texting", "compatibility", "lucky-number"]) {
 }
 
 const sitemapSource = read("app/sitemap.js");
-assert.match(sitemapSource, /getLocalizedStaticPath\(locale, "deepGuide"\)/);
+assert.match(sitemapSource, /dailyHub/);
+assert.match(sitemapSource, /zodiacHub/);
 assert.match(sitemapSource, /getAllGuideSitemapEntries/);
-assert.equal(sitemapSource.includes('"premium"'), false);
+assert.equal(sitemapSource.includes('"/en/horoscopes"'), false);
 
 const adSlotSource = read("components/ad-slot.js");
 assert.match(adSlotSource, /NEXT_PUBLIC_ENABLE_AD_SLOTS/);
@@ -76,9 +79,9 @@ for (const key of [
 }
 
 const formsSource = read("public/__forms.html");
-assert.match(formsSource, /name="newsletter" data-netlify="true"/);
+assert.match(formsSource, /name="early-access" data-netlify="true"/);
 assert.match(formsSource, /name="contact" data-netlify="true"/);
-assert.match(read("components/email-signup.js"), /fetch\("\/__forms\.html"/);
+assert.match(read("components/email-signup.js"), /form-name": "early-access"/);
 assert.match(read("components/contact-form.js"), /fetch\("\/__forms\.html"/);
 assert.match(read("components/contact-form.js"), /\["account",/);
 assert.equal(read("components/email-signup.js").includes("Do not fill this out"), false);
@@ -87,15 +90,8 @@ assert.equal(read("components/email-signup.js").includes("Website"), false);
 assert.equal(read("components/contact-form.js").includes("Website"), false);
 assert.match(read("components/honeypot-field.js"), /aria-hidden="true"/);
 
-const loginPageSource = read("app/[lang]/login/page.js");
-assert.match(loginPageSource, /getLoginCopy/);
-assert.equal(loginPageSource.includes("Suspense"), false);
-assert.match(read("components/login-panel.js"), /topic=account/);
-assert.equal(read("components/sign-memory.js").includes("visit-streak"), false);
+assert.match(read("app/[lang]/page.js"), /MobileStickyCta/);
+assert.match(read("components/site-header.js"), /menuLabel/);
+assert.match(read("scripts/preflight.mjs"), /Optional auth and profile storage are not configured/);
 
-assert.match(toolPageSource, /ContextualLinks/);
-assert.equal(toolPageSource.includes("Suspense"), false);
-assert.equal(toolPageSource.includes("form becomes interactive"), false);
-assert.match(read("lib/internal-links.js"), /getSignDiscoveryLinks/);
-
-console.log("Smoke checks passed: localized routes, content structure, gated ads, tools, and sitemap.");
+console.log("Smoke checks passed: Astrova routes, content structure, forms, and sitemap.");

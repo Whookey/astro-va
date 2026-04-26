@@ -7,25 +7,32 @@ import { getGuideBySlug, getGuidePath } from "@/lib/guide-routes";
 import { getLocaleLabel, locales } from "@/lib/i18n";
 import { getLocalizedStaticPath, getStaticRouteKeyFromPath } from "@/lib/routes";
 import { getToolBySlug, getLocalizedToolPath } from "@/lib/tools";
-import { getLocalizedZodiacPath, getZodiacBySlug } from "@/lib/zodiac";
+import { getLocalizedZodiacDetailPath, getZodiacBySlug } from "@/lib/zodiac";
 
 function buildSwitchHref(currentLocale, nextLocale, pathname) {
   const segments = pathname.split("/").filter(Boolean);
-  const slug = segments[1];
-  const toolSlug = segments[2];
+  const firstSegment = segments[1];
+  const secondSegment = segments[2];
 
-  if (!slug) {
+  if (!firstSegment) {
     return `/${nextLocale}`;
   }
 
-  const zodiac = getZodiacBySlug(currentLocale, slug);
+  const zodiacSlug =
+    firstSegment === "zodiac" ||
+    firstSegment === "burclar"
+      ? secondSegment
+      : firstSegment;
+  const zodiac = getZodiacBySlug(currentLocale, zodiacSlug);
 
   if (zodiac) {
-    return getLocalizedZodiacPath(nextLocale, zodiac.key);
+    return firstSegment === "zodiac" || firstSegment === "burclar"
+      ? getLocalizedZodiacDetailPath(nextLocale, zodiac.key)
+      : getLocalizedZodiacDetailPath(nextLocale, zodiac.key);
   }
 
-  if (["guides", "rehber"].includes(segments[1]) && toolSlug) {
-    const guide = getGuideBySlug(currentLocale, toolSlug);
+  if (["guides", "rehber"].includes(firstSegment) && secondSegment) {
+    const guide = getGuideBySlug(currentLocale, secondSegment);
 
     if (guide) {
       return getGuidePath(nextLocale, guide.key);
@@ -38,8 +45,8 @@ function buildSwitchHref(currentLocale, nextLocale, pathname) {
     return `/${nextLocale}${getLocalizedStaticPath(nextLocale, staticRouteKey)}`;
   }
 
-  if (segments[1] === "tools" && toolSlug) {
-    const tool = getToolBySlug(currentLocale, toolSlug);
+  if (firstSegment === "tools" && secondSegment) {
+    const tool = getToolBySlug(currentLocale, secondSegment);
 
     if (tool) {
       return getLocalizedToolPath(nextLocale, tool.key);

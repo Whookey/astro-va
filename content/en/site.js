@@ -1,166 +1,163 @@
 const enSite = {
   meta: {
-    title: "Daily Horoscopes, Zodiac Compatibility, and Astrology Guides | Astro-va",
+    title: "Astrova | Zodiac Social Game App, Daily Horoscope, Compatibility",
     description:
-      "Read daily horoscopes, zodiac compatibility tools, and calm astrology guides with practical love, work, money, and energy notes for your own sign.",
+      "Astrova is the zodiac social game app where you read your daily horoscope, collect stars, level up your profile, earn badges, and join the community.",
   },
   navigation: {
     links: [
-      { href: "/horoscopes", label: "Horoscopes" },
-      { href: "/ai-horoscope", label: "Personal reading" },
-      { href: "/guides/weekly-horoscopes", label: "Guides" },
+      { href: "/", label: "Astrova" },
+      { href: "/daily-horoscope", label: "Daily Horoscope" },
+      { href: "/zodiac", label: "Zodiac Signs" },
+      { href: "/compatibility", label: "Compatibility" },
+      { href: "/early-access", label: "Early Access" },
     ],
   },
   header: {
-    brand: "Astro-va",
-    tagline: "Daily horoscopes with calm, practical astrology",
+    brand: "Astrova",
+    tagline: "Zodiac social game app with daily horoscope and community play",
     languageLabel: "Language",
+    menuLabel: "Menu",
   },
   home: {
     hero: {
-      eyebrow: "Daily astrology",
-      title: "Find today’s energy through your sign.",
+      eyebrow: "Zodiac social game app",
+      title: "Start with your zodiac sign. Raise your star.",
       description:
-        "Choose your sign, read the daily rhythm, and go deeper with a personal birth-date reflection when you want more context.",
-      primaryCta: "Choose your sign",
-      secondaryCta: "Get a personal reading",
-      imageAlt: "A dark Orion constellation star field photographed through a telescope",
+        "Discover your daily horoscope, collect stars in the game, build your profile, unlock badges, and join the Astrova community.",
+      primaryCta: "Join Early Access",
+      secondaryCta: "Explore Astrova",
+      imageAlt: "Astrova mobile app concept screens with horoscope, game, profile, community, and compatibility views",
       highlights: [
         {
           label: "Daily",
-          value: "12 sign readings",
-          description:
-            "Every sign includes love, work, money, energy, and one practical next step.",
+          value: "Horoscope rhythm",
+          description: "Check the tone of the day and return with one practical next step.",
         },
         {
-          label: "Personal",
-          value: "Optional profile",
-          description:
-            "Save your birth date only if you want the homepage to open around your sign.",
+          label: "Play",
+          value: "Collect stars",
+          description: "Turn zodiac identity into progress with a simple star-collecting loop.",
         },
         {
-          label: "Reader-first",
-          value: "No forced gate",
-          description:
-            "Public horoscopes, guides, and playful tools stay available without an account.",
+          label: "Social",
+          value: "Community feed",
+          description: "Follow signs, discover people, and build your Astrova profile over time.",
         },
       ],
       trust: [
-        "Mobile-first pages with short, structured sections",
-        "Astrology as entertainment and reflection, never professional advice",
-        "Turkish and English editions kept in the same product structure",
+        "Fast mobile-first experience",
+        "Entertainment-first astrology with clear limits",
+        "Bilingual Turkish and English product structure",
       ],
     },
     sections: {
       zodiac: {
-        eyebrow: "Zodiac signs",
-        title: "Choose your sign and read today's energy",
+        eyebrow: "Zodiac hub",
+        title: "Explore all zodiac signs",
         description:
-          "Start with your daily reading, then continue into the sign profile for traits, compatibility, element, and ruling planet.",
+          "Move from daily readings into sign identity, element, ruling planet, strengths, growth edges, and compatibility context.",
       },
       tools: {
-        eyebrow: "Mini tools",
-        title: "Quick, playful results made to share",
+        eyebrow: "App features",
+        title: "Astrova blends content, play, and community",
         description:
-          "Type a name, reveal a result, and keep the moment light. These tools are for fun, not certainty.",
+          "The website introduces the product and keeps astrology content useful, searchable, and connected to the app journey.",
       },
       premium: {
-        eyebrow: "Deep guide",
-        title: "Use the deep reading guide when one paragraph is not enough",
+        eyebrow: "Product depth",
+        title: "More than a horoscope page",
         description:
-          "A free, structured guide helps you read timing, relationships, attention, and small rituals without asking you to buy anything today.",
-        cta: "Open the deep guide",
+          "Astrova is designed as a growth engine: app discovery, SEO content, trust pages, and conversion paths all live in one product system.",
+        cta: "See the full experience",
       },
     },
     valueLadder: {
-      eyebrow: "How Astro-va works",
-      title: "Get to today’s reading in three steps",
+      eyebrow: "How Astrova works",
+      title: "Move from your sign to your star level",
       description:
-        "Do not hunt through the site first. Choose a sign, read the daily rhythm, then add a personal reflection only when it helps.",
+        "Astrova starts with zodiac identity, then adds daily habit loops, profile progress, and social discovery that keep the app engaging.",
       steps: [
         {
           title: "Choose your sign",
-          description:
-            "Open any zodiac sign and get straight to today’s main energy.",
-          href: "/horoscopes",
-          cta: "Open signs",
+          description: "Start with the zodiac sign that shapes your identity inside Astrova.",
+          href: "/zodiac",
+          cta: "Explore signs",
         },
         {
-          title: "Read the daily rhythm",
-          description:
-            "Use love, work, money, energy, and one practical step to make the day easier to read.",
-          href: "/deep-guide",
-          cta: "Open deep guide",
+          title: "Read your daily horoscope",
+          description: "Use the daily reading as your starting energy check for the day.",
+          href: "/daily-horoscope",
+          cta: "Read today",
         },
         {
-          title: "Create a personal reading",
-          description:
-            "Enter your birth date and focus area for a short reflection prepared in your browser.",
-          href: "/ai-horoscope",
-          cta: "Create reading",
+          title: "Collect stars in the game",
+          description: "Turn daily engagement into stars, levels, and visible progress on your profile.",
+          href: "/early-access",
+          cta: "Join early access",
         },
       ],
     },
   },
   horoscopes: {
     meta: {
-      title: "Daily Horoscopes for All Zodiac Signs | Astro-va",
+      title: "Zodiac Signs and Daily Horoscope Hub | Astrova",
       description:
-        "Choose your zodiac sign and read today's love, career, money, and energy horoscope with a complete sign profile.",
+        "Explore zodiac signs, daily horoscope pages, sign traits, and compatibility context inside Astrova's bilingual astrology hub.",
     },
-    eyebrow: "Horoscopes",
+    eyebrow: "Zodiac signs",
     title: "Choose your zodiac sign",
     description:
-      "Each page combines today's structured horoscope with a useful profile of the sign's element, ruling planet, strengths, growth edges, and compatibility.",
-    aiCta: "Create a personal reading",
+      "Each sign page combines today's reading with sign identity, element, ruling planet, strengths, growth edges, and compatibility notes.",
+    aiCta: "Explore Astrova features",
   },
   horoscope: {
-    fallbackTitle: "Today's reading",
+    fallbackTitle: "Today's horoscope",
     fallbackDescription:
-      "Today's guidance is available in the sections below, with practical notes for overview, love, career, money, wellness, and luck.",
-    backToHome: "Back to homepage",
+      "Today's reading is available below with overview, love, career, money, wellness, luck, and one practical next step.",
+    backToHome: "Back to Astrova",
     sections: {
       overview: "Overview",
       love: "Love",
       career: "Career",
       money: "Money",
-      wellness: "Wellness",
+      wellness: "Wellbeing",
       surprise: "Luck",
       action: "Practical action",
       avoid: "What to avoid",
     },
-    todayLabel: "Today's horoscope",
-    premiumTitle: "Want to go deeper?",
+    todayLabel: "Today's reading",
+    premiumTitle: "Want more from Astrova?",
     premiumDescription:
-      "Use the deep reading guide for timing prompts, relationship reflection, and a small grounding ritual.",
-    premiumCta: "Open the guide",
+      "Use the website for the daily note, then continue in the app experience for stars, badges, profiles, and community.",
+    premiumCta: "Explore Astrova",
     profileHeading: "Sign profile",
     strengthsHeading: "Strengths",
     growthHeading: "Growth edges",
     compatibilityHeading: "Compatibility",
-    dailyFocusHeading: "Today's focus",
-    relatedHeading: "Suggested next readings",
+    dailyFocusHeading: "How to use today's reading",
+    relatedHeading: "Suggested next signs",
   },
   ai: {
     meta: {
-      title: "Personal Horoscope Generator | Astro-va",
+      title: "Personal Horoscope Reflection | Astrova",
       description:
-        "Create a private browser-based personal horoscope from your birth date, focus area, and preferred reading tone.",
+        "Create a private horoscope reflection from your birth date and focus area inside Astrova's browser-based tool.",
     },
-    eyebrow: "Personal reading",
-    title: "Create a private personal horoscope",
+    eyebrow: "Personal reflection",
+    title: "Create a private horoscope reflection",
     description:
-      "Enter a few details and receive a tailored reflection instantly. The tool still works without an account; saved profiles also personalize the homepage.",
+      "Use a few details to generate a lightweight personal reading. This stays an optional feature and never replaces evidence or professional advice.",
     form: {
       name: "Name or nickname",
       birthDate: "Birth date",
       birthTime: "Birth time (optional)",
       focusArea: "Focus area",
       tone: "Reading tone",
-      submit: "Create my reading",
+      submit: "Create reflection",
       helper:
-        "This is an astrology-inspired reflection for entertainment and self-check-in, not professional advice.",
-      loading: "Preparing your reading...",
+        "This feature is for entertainment and self-reflection only. It is not medical, legal, financial, or mental health advice.",
+      loading: "Preparing your reflection...",
       options: {
         focusArea: [
           ["love", "Love"],
@@ -177,8 +174,8 @@ const enSite = {
         ],
       },
     },
-    resultTitle: "Your personal reading",
-    resetCta: "Create another reading",
+    resultTitle: "Your reflection",
+    resetCta: "Create another one",
     invalidDate: "Enter a valid birth date that is not in the future.",
   },
   tools: {
@@ -186,20 +183,17 @@ const enSite = {
       {
         key: "texting",
         title: "Who will text you today?",
-        description:
-          "Type your name and see who might pop into your messages today.",
+        description: "A playful mini tool for quick shares and light conversation starters.",
       },
       {
         key: "compatibility",
         title: "Love compatibility calculator",
-        description:
-          "Enter two names and reveal a playful compatibility score.",
+        description: "Use two names as a fun prompt, then move into the deeper compatibility page.",
       },
       {
         key: "lucky-number",
         title: "Lucky number generator",
-        description:
-          "Find today's lucky number and a tiny cosmic note for your day.",
+        description: "Reveal a small daily number and a short symbolic note.",
       },
     ],
     share: {
@@ -208,27 +202,23 @@ const enSite = {
       error: "Copy failed",
     },
     texting: {
-      metaTitle: "Who Will Text You Today? | Astro-va",
-      metaDescription:
-        "Guess who is most likely to message you today with a playful astrology-inspired result.",
-      eyebrow: "Playful test",
+      metaTitle: "Who Will Text You Today? | Astrova",
+      metaDescription: "Reveal a playful daily message prediction in Astrova.",
+      eyebrow: "Mini tool",
       title: "Who will text you today?",
-      description:
-        "Enter your name and let today's message energy do its thing.",
+      description: "A light astrology-inspired prompt designed for fun, not certainty.",
       fields: {
         name: "Your name",
       },
-      submit: "Reveal the prediction",
+      submit: "Reveal the result",
       resultTitle: "Today's message energy",
     },
     compatibility: {
-      metaTitle: "Love Compatibility Calculator | Astro-va",
-      metaDescription:
-        "Calculate a playful love compatibility score between two names and share the result.",
-      eyebrow: "Love test",
+      metaTitle: "Love Compatibility Calculator | Astrova",
+      metaDescription: "Use Astrova's playful compatibility calculator and then explore the full compatibility hub.",
+      eyebrow: "Mini tool",
       title: "Love compatibility calculator",
-      description:
-        "Enter two names and see the relationship vibe as a fun percentage.",
+      description: "Enter two names and turn the result into a better conversation starter.",
       fields: {
         firstName: "First name",
         secondName: "Second name",
@@ -237,59 +227,56 @@ const enSite = {
       resultTitle: "Compatibility result",
     },
     luckyNumber: {
-      metaTitle: "Lucky Number Generator | Astro-va",
-      metaDescription:
-        "Get today's lucky number and a short cosmic note.",
-      eyebrow: "Number of the day",
+      metaTitle: "Lucky Number Generator | Astrova",
+      metaDescription: "Generate a playful lucky number and a short daily note in Astrova.",
+      eyebrow: "Mini tool",
       title: "Lucky number generator",
-      description:
-        "Enter your name and discover today's lucky number with a short note.",
+      description: "Use a small symbolic number as a playful focus point for the day.",
       fields: {
         name: "Your name",
       },
-      submit: "Show my lucky number",
+      submit: "Show my number",
       resultTitle: "Your lucky result",
     },
   },
   premium: {
     meta: {
-      title: "Deep Horoscope Reading Guide | Astro-va",
+      title: "Astrova Deep Guide",
       description:
-        "Use Astro-va's practical deep astrology guide for timing prompts, relationship reflection, grounded rituals, and responsible daily journaling.",
+        "Read Astrova's deeper astrology guide for timing, relationship reflection, and grounded daily use.",
     },
     eyebrow: "Deep guide",
-    title: "A deeper astrology guide you can actually use today",
+    title: "A calmer astrology reading framework",
     description:
-      "Use this free editorial guide to turn a daily horoscope into a calmer check-in: read the day's timing, notice relationship patterns, make one practical choice, and keep the mystical parts light.",
+      "Use the deep guide when you want extra context beyond the short daily reading.",
     lockedTitle: "Deep reading guide",
-    lockedDescription:
-      "Use a fuller structure for timing, relationships, attention, journaling, and grounded reflection.",
-    premiumTitle: "Deep reading guide",
-    premiumDescription:
-      "A free framework for reading today's energy with more intention and less noise.",
+    lockedDescription: "A free structure for timing, reflection, and grounded use.",
+    premiumTitle: "Deep guide",
+    premiumDescription: "A reflection framework that keeps the mystical part light and the practical part useful.",
     bullets: [
-      "Read timing as morning, afternoon, and evening prompts",
-      "Translate relationship tension into a clear next action",
-      "Choose a short grounding ritual that does not interrupt the day",
-      "Use astrology as a reflection tool, not a rulebook",
+      "Read timing as prompts, not promises",
+      "Translate emotion into one grounded next step",
+      "Keep astrology as reflection, not instruction",
+      "Return to the app journey when you want play and progress",
     ],
     cta: "Open the guide",
   },
   ads: {
     ariaLabel: "Reserved advertising space",
-    label: "Sponsor space",
+    label: "Sponsored placement",
     description:
-      "Reserved for a clearly labeled ad placement. Space is kept stable so reading does not shift when ads are enabled.",
+      "Reserved for clearly labeled ads when monetization is enabled without disrupting the reading flow.",
   },
   footer: {
-    note: "Clear daily astrology, a personal start screen, and useful zodiac guides.",
-    stack: "Public readings stay open. Accounts only add saved personalization, and analytics remains optional.",
+    note: "Astrova brings together daily horoscope content, zodiac identity, game progress, and social discovery.",
+    stack:
+      "The website stays useful on its own while guiding readers toward the Astrova app, early access, and future downloads.",
     legalLabel: "Legal",
-    languageLabel: "Language",
+    languageLabel: "Languages",
     trust: [
-      "Accounts are optional",
-      "Optional analytics only after consent",
-      "Astrology is entertainment, not professional advice",
+      "Fast mobile-first pages",
+      "Privacy-aware product decisions",
+      "Astrology for entertainment and reflection",
     ],
   },
 };

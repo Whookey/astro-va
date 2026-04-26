@@ -11,6 +11,7 @@ export default function robots() {
         userAgent: "*",
         allow: "/",
         disallow: [
+          "/api/",
           "/en/login",
           "/tr/login",
           "/en/profile",

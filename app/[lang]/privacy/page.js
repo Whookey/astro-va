@@ -1,8 +1,10 @@
+import { redirect } from "next/navigation";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { StaticContentPage } from "@/components/static-content-page";
 import { StaticPageJsonLd } from "@/components/static-page-json-ld";
 import { getDictionary } from "@/lib/i18n";
+import { getLocalizedRoute } from "@/lib/routes";
 import { buildLocaleMetadata } from "@/lib/seo";
 import { getStaticPageCopy } from "@/lib/static-pages";
 
@@ -14,18 +16,29 @@ export async function generateMetadata({ params }) {
     locale: lang,
     title: page.metaTitle,
     description: page.description,
-    pathname: "/privacy",
+    pathname: getLocalizedRoute(lang, "privacy").replace(`/${lang}`, ""),
+    localizedPathnames: {
+      en: "/privacy",
+      tr: "/gizlilik",
+    },
   });
 }
 
 export default async function PrivacyPage({ params }) {
   const { lang } = await params;
+  if (lang === "tr") {
+    redirect("/tr/gizlilik");
+  }
   const copy = getDictionary(lang);
   const page = getStaticPageCopy("privacy", lang);
 
   return (
     <div className="page-shell min-h-screen">
-      <StaticPageJsonLd lang={lang} page={page} pathname="/privacy" />
+      <StaticPageJsonLd
+        lang={lang}
+        page={page}
+        pathname={getLocalizedRoute(lang, "privacy").replace(`/${lang}`, "")}
+      />
       <div className="mx-auto flex min-h-screen w-full max-w-5xl flex-col px-4 py-4 sm:px-6 lg:px-8">
         <SiteHeader lang={lang} copy={copy.header} navigation={copy.navigation} />
         <main id="main-content" className="flex-1 py-6 sm:py-10">

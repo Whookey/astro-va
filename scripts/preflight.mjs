@@ -66,11 +66,6 @@ function requireValue(key, message) {
 }
 
 requireValue("NEXT_PUBLIC_APP_URL", "NEXT_PUBLIC_APP_URL must be set to the public site URL.");
-requireValue("DATABASE_URL", "DATABASE_URL must be set for account/profile storage.");
-
-if (!env.AUTH_SECRET?.trim() || env.AUTH_SECRET.trim().length < 24) {
-  failures.push("AUTH_SECRET must be set and at least 24 characters for signed sessions.");
-}
 
 if (env.NEXT_PUBLIC_APP_URL) {
   try {
@@ -92,9 +87,28 @@ if (env.DATABASE_URL) {
   }
 }
 
-const googleValidation = getGoogleOAuthValidation(env);
-failures.push(...googleValidation.failures);
-warnings.push(...googleValidation.warnings);
+const authRequested = Boolean(
+  env.DATABASE_URL?.trim() ||
+    env.AUTH_SECRET?.trim() ||
+    env.GOOGLE_CLIENT_ID?.trim() ||
+    env.GOOGLE_CLIENT_SECRET?.trim(),
+);
+
+if (authRequested) {
+  requireValue("DATABASE_URL", "DATABASE_URL must be set when account/profile storage is enabled.");
+
+  if (!env.AUTH_SECRET?.trim() || env.AUTH_SECRET.trim().length < 24) {
+    failures.push("AUTH_SECRET must be set and at least 24 characters for signed sessions.");
+  }
+
+  const googleValidation = getGoogleOAuthValidation(env);
+  failures.push(...googleValidation.failures);
+  warnings.push(...googleValidation.warnings);
+} else {
+  warnings.push(
+    "Optional auth and profile storage are not configured. Marketing pages, SEO content, and Netlify Forms can still deploy normally.",
+  );
+}
 
 const adsRequested = env.NEXT_PUBLIC_ENABLE_AD_SLOTS === "true";
 const hasAdsClient = Boolean(env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim());
@@ -107,7 +121,7 @@ if (adsRequested && (!hasAdsClient || !hasAdsSlot)) {
 }
 
 async function verifyDatabase() {
-  if (failures.length || !env.DATABASE_URL?.trim()) {
+  if (failures.length || !authRequested || !env.DATABASE_URL?.trim()) {
     return;
   }
 

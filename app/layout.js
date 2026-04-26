@@ -23,13 +23,14 @@ export const metadata = {
     template: "%s",
   },
   description:
-    "Daily horoscope readings, zodiac compatibility tools, and calm bilingual astrology guides.",
+    "Astrova is a zodiac social game app and bilingual astrology hub with daily horoscopes, compatibility, and early access conversion paths.",
   applicationName: siteName,
   referrer: "origin-when-cross-origin",
   keywords: [
     "daily horoscope",
     "burc yorumu",
-    "personal horoscope",
+    "astrova app",
+    "zodiac social game",
     "zodiac signs",
     "astroloji",
   ],

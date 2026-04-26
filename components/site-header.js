@@ -1,13 +1,13 @@
-﻿"use client";
+"use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { AuthNavItem } from "@/components/auth-nav-item";
 import { LanguageSwitcher } from "@/components/language-switcher";
 
 function isActivePath(pathname, lang, href) {
-  const localizedHref = `/${lang}${href}`;
+  const localizedHref = href === "/" ? `/${lang}` : `/${lang}${href}`;
 
   if (href === "/") {
     return pathname === `/${lang}`;
@@ -18,57 +18,99 @@ function isActivePath(pathname, lang, href) {
 
 export function SiteHeader({ lang, copy, navigation }) {
   const pathname = usePathname();
+  const [open, setOpen] = useState(false);
 
   return (
     <header className="sticky top-3 z-40">
-      <div className="glass-panel border-white/15 px-3 py-3 shadow-[0_18px_48px_rgba(0,0,0,0.28)] sm:px-4">
-        <div className="flex min-w-0 flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex min-w-0 items-center gap-3">
-            <Link prefetch={false}
-              href={`/${lang}`}
-              className="display-font focus-ring inline-flex min-h-11 items-center gap-2 rounded-lg text-xl font-semibold text-foreground"
-            >
-              <span
-                aria-hidden="true"
-                className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-gold/40 bg-gold-soft text-lg text-gold shadow-[0_0_24px_rgba(242,200,111,0.16)]"
-              >
-                ✦
+      <div className="glass-panel border-white/12 px-4 py-3 shadow-[0_18px_48px_rgba(0,0,0,0.32)]">
+        <div className="flex items-center justify-between gap-3">
+          <Link
+            prefetch={false}
+            href={`/${lang}`}
+            className="focus-ring inline-flex min-h-11 items-center gap-3 rounded-2xl"
+          >
+            <span className="grid h-11 w-11 place-items-center rounded-2xl border border-gold/40 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.24),transparent_55%),linear-gradient(135deg,rgba(120,90,255,0.34),rgba(242,200,111,0.24))] text-gold shadow-[0_0_28px_rgba(242,200,111,0.18)]">
+              ✦
+            </span>
+            <span className="min-w-0">
+              <span className="display-font block text-lg font-semibold text-foreground">
+                {copy.brand}
               </span>
-              <span>{copy.brand}</span>
-            </Link>
-            <p className="hidden max-w-[220px] text-xs leading-5 text-muted sm:block">
-              {copy.tagline}
-            </p>
-          </div>
+              <span className="hidden text-xs leading-5 text-muted sm:block">
+                {copy.tagline}
+              </span>
+            </span>
+          </Link>
 
-          <div className="flex min-w-0 flex-col gap-3 lg:flex-row lg:items-center lg:justify-end">
-            <nav
-              className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:items-center sm:overflow-visible sm:pb-0 lg:justify-end"
-              aria-label={lang === "tr" ? "Ana navigasyon" : "Main navigation"}
-            >
+          <button
+            type="button"
+            className="focus-ring inline-flex min-h-11 items-center rounded-2xl border border-white/12 bg-white/5 px-4 text-sm font-semibold text-foreground lg:hidden"
+            aria-expanded={open}
+            aria-controls="site-nav"
+            onClick={() => setOpen((value) => !value)}
+          >
+            {copy.menuLabel}
+          </button>
+
+          <div className="hidden items-center gap-4 lg:flex">
+            <nav aria-label={lang === "tr" ? "Ana navigasyon" : "Main navigation"}>
+              <ul className="flex items-center gap-2">
+                {navigation.links.map((item) => {
+                  const active = isActivePath(pathname, lang, item.href);
+
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        prefetch={false}
+                        href={item.href === "/" ? `/${lang}` : `/${lang}${item.href}`}
+                        aria-current={active ? "page" : undefined}
+                        className={`focus-ring inline-flex min-h-11 items-center rounded-2xl px-4 text-sm font-semibold transition ${
+                          active
+                            ? "bg-gold-soft text-gold"
+                            : "text-foreground hover:bg-white/8 hover:text-gold"
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+            <LanguageSwitcher currentLocale={lang} label={copy.languageLabel} />
+          </div>
+        </div>
+
+        <div
+          id="site-nav"
+          className={`${open ? "grid" : "hidden"} gap-4 pt-4 lg:hidden`}
+        >
+          <nav aria-label={lang === "tr" ? "Mobil navigasyon" : "Mobile navigation"}>
+            <ul className="grid gap-2">
               {navigation.links.map((item) => {
                 const active = isActivePath(pathname, lang, item.href);
 
                 return (
-                  <Link prefetch={false}
-                    key={item.href}
-                    href={`/${lang}${item.href}`}
-                    aria-current={active ? "page" : undefined}
-                    className={`focus-ring min-h-11 shrink-0 rounded-lg border px-3 py-2 text-center text-sm font-semibold transition sm:px-4 ${
-                      active
-                        ? "border-gold/50 bg-gold-soft text-gold"
-                        : "border-white/12 bg-white/5 text-foreground hover:border-accent/40 hover:bg-white/10 hover:text-accent-strong"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
+                  <li key={item.href}>
+                    <Link
+                      prefetch={false}
+                      href={item.href === "/" ? `/${lang}` : `/${lang}${item.href}`}
+                      aria-current={active ? "page" : undefined}
+                      className={`focus-ring flex min-h-11 items-center rounded-2xl px-4 text-sm font-semibold transition ${
+                        active
+                          ? "bg-gold-soft text-gold"
+                          : "bg-white/5 text-foreground hover:bg-white/10"
+                      }`}
+                      onClick={() => setOpen(false)}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
                 );
               })}
-              <AuthNavItem lang={lang} />
-            </nav>
-
-            <LanguageSwitcher currentLocale={lang} label={copy.languageLabel} />
-          </div>
+            </ul>
+          </nav>
+          <LanguageSwitcher currentLocale={lang} label={copy.languageLabel} />
         </div>
       </div>
     </header>

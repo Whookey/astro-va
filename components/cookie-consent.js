@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+import { repairMojibakeDeep } from "@/lib/mojibake";
+
 const consentKey = "astro-va:analytics-consent";
 
 const copyByLang = {
@@ -25,6 +27,8 @@ const copyByLang = {
     cookies: "Çerezler",
   },
 };
+
+const repairedCopyByLang = repairMojibakeDeep(copyByLang);
 
 function getCurrentLanguage() {
   if (typeof window === "undefined") {
@@ -55,7 +59,7 @@ export function CookieConsent({ enabled }) {
     return null;
   }
 
-  const copy = copyByLang[lang] || copyByLang.en;
+  const copy = repairedCopyByLang[lang] || repairedCopyByLang.en;
 
   function choose(value) {
     window.localStorage.setItem(consentKey, value);
@@ -75,7 +79,7 @@ export function CookieConsent({ enabled }) {
           </p>
           <p className="mt-2 text-sm leading-6 text-muted">{copy.description}</p>
           <div className="mt-3 flex flex-wrap gap-3 text-xs font-semibold text-muted">
-            <Link prefetch={false} className="focus-ring inline-flex min-h-11 items-center rounded-lg py-2" href={`/${lang}/privacy`}>
+            <Link prefetch={false} className="focus-ring inline-flex min-h-11 items-center rounded-lg py-2" href={lang === "tr" ? "/tr/gizlilik" : "/en/privacy"}>
               {copy.privacy}
             </Link>
             <Link prefetch={false} className="focus-ring inline-flex min-h-11 items-center rounded-lg py-2" href={`/${lang}/cookies`}>

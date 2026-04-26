@@ -20,6 +20,36 @@ to = "/tr/derin-rehber"
 status = 301
 force = true
 
+[[redirects]]
+from = "/en/horoscopes"
+to = "/en/zodiac"
+status = 301
+force = true
+
+[[redirects]]
+from = "/tr/horoscopes"
+to = "/tr/burclar"
+status = 301
+force = true
+
+[[redirects]]
+from = "/tr/privacy"
+to = "/tr/gizlilik"
+status = 301
+force = true
+
+[[redirects]]
+from = "/tr/terms"
+to = "/tr/kullanim-sartlari"
+status = 301
+force = true
+
+[[redirects]]
+from = "/tr/contact"
+to = "/tr/iletisim"
+status = 301
+force = true
+
 [[headers]]
 for = "/_next/static/*"
 [headers.values]

@@ -13,14 +13,18 @@ export default function sitemap() {
   const today = new Date();
   const editorialDate = new Date(editorialLastUpdated);
   const sharedLocalizedPages = [
-    "horoscopes",
+    "zodiacHub",
+    "dailyHub",
+    "compatibility",
+    "earlyAccess",
+    "privacy",
+    "terms",
+    "contact",
+    "deepGuide",
     "ai-horoscope",
     "about",
-    "privacy",
     "cookies",
-    "terms",
     "disclaimer",
-    "contact",
   ];
   const entries = [];
 
@@ -32,25 +36,24 @@ export default function sitemap() {
       priority: 1,
     });
 
-    entries.push({
-      url: `${baseUrl}/${locale}${getLocalizedStaticPath(locale, "deepGuide")}`,
-      lastModified: editorialDate,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    });
-
     for (const page of sharedLocalizedPages) {
       entries.push({
-        url: `${baseUrl}/${locale}/${page}`,
+        url:
+          page.startsWith("/")
+            ? `${baseUrl}/${locale}${page}`
+            : page.includes("Hub") ||
+                ["compatibility", "earlyAccess", "privacy", "terms", "contact", "deepGuide"].includes(page)
+              ? `${baseUrl}/${locale}${getLocalizedStaticPath(locale, page)}`
+              : `${baseUrl}/${locale}/${page}`,
         lastModified: editorialDate,
-        changeFrequency: "weekly",
+        changeFrequency: page === "dailyHub" ? "daily" : "weekly",
         priority: 0.8,
       });
     }
 
     for (const zodiac of zodiacSigns) {
       entries.push({
-        url: `${baseUrl}/${locale}/${zodiac.slugs[locale]}`,
+        url: `${baseUrl}/${locale}${locale === "tr" ? "/burclar" : "/zodiac"}/${zodiac.routeSlugs?.[locale] || zodiac.slugs[locale]}`,
         lastModified: today,
         changeFrequency: "daily",
         priority: 0.9,

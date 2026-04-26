@@ -1,118 +1,98 @@
 import Link from "next/link";
 
-import { getGuidePath } from "@/lib/guide-routes";
-import { getDeepGuidePath } from "@/lib/routes";
-import { getLocalizedToolPath } from "@/lib/tools";
+import { getLocalizedRoute } from "@/lib/routes";
 
 export function SiteFooter({ lang, copy }) {
-  const mainLinks =
+  const productLinks =
     lang === "tr"
       ? [
-          ["Ana sayfa", `/${lang}`],
-          ["Burçlar", `/${lang}/horoscopes`],
-          ["Kişisel yorum", `/${lang}/ai-horoscope`],
-          ["Hesabım", `/${lang}/profile`],
-          ["Derin rehber", getDeepGuidePath(lang)],
-          ["Aşk uyumu", getLocalizedToolPath(lang, "compatibility")],
-          ["İletişim", `/${lang}/contact`],
+          ["Astrova", `/${lang}`],
+          ["Günlük Burçlar", `/${lang}/gunluk-burc-yorumlari`],
+          ["Burçlar", `/${lang}/burclar`],
+          ["Uyum", `/${lang}/uyum`],
+          ["Erken Erişim", `/${lang}/erken-erisim`],
         ]
       : [
-          ["Home", `/${lang}`],
-          ["Horoscopes", `/${lang}/horoscopes`],
-          ["Personal reading", `/${lang}/ai-horoscope`],
-          ["My profile", `/${lang}/profile`],
-          ["Deep guide", getDeepGuidePath(lang)],
-          ["Love compatibility", getLocalizedToolPath(lang, "compatibility")],
-          ["Contact", `/${lang}/contact`],
+          ["Astrova", `/${lang}`],
+          ["Daily Horoscope", `/${lang}/daily-horoscope`],
+          ["Zodiac Signs", `/${lang}/zodiac`],
+          ["Compatibility", `/${lang}/compatibility`],
+          ["Early Access", `/${lang}/early-access`],
         ];
+
   const legalLinks =
     lang === "tr"
       ? [
-          ["Gizlilik", `/${lang}/privacy`],
-          ["Çerezler", `/${lang}/cookies`],
-          ["Kullanım şartları", `/${lang}/terms`],
-          ["Sorumluluk reddi", `/${lang}/disclaimer`],
+          ["Gizlilik", getLocalizedRoute(lang, "privacy")],
+          ["Kullanım Şartları", getLocalizedRoute(lang, "terms")],
+          ["İletişim", getLocalizedRoute(lang, "contact")],
         ]
       : [
-          ["Privacy", `/${lang}/privacy`],
-          ["Cookies", `/${lang}/cookies`],
-          ["Terms", `/${lang}/terms`],
-          ["Disclaimer", `/${lang}/disclaimer`],
-        ];
-  const guideLinks =
-    lang === "tr"
-      ? [
-          ["Haftalık burç yorumları", getGuidePath(lang, "weeklyHoroscopes")],
-          ["Aylık burç yorumları", getGuidePath(lang, "monthlyHoroscopes")],
-          ["Burç özellikleri", getGuidePath(lang, "zodiacTraits")],
-          ["Burç uyumu", getGuidePath(lang, "zodiacCompatibility")],
-        ]
-      : [
-          ["Weekly horoscopes", getGuidePath(lang, "weeklyHoroscopes")],
-          ["Monthly horoscopes", getGuidePath(lang, "monthlyHoroscopes")],
-          ["Zodiac sign traits", getGuidePath(lang, "zodiacTraits")],
-          ["Zodiac compatibility", getGuidePath(lang, "zodiacCompatibility")],
+          ["Privacy", getLocalizedRoute(lang, "privacy")],
+          ["Terms", getLocalizedRoute(lang, "terms")],
+          ["Contact", getLocalizedRoute(lang, "contact")],
         ];
 
   return (
-    <footer className="py-6">
-      <div className="glass-panel grid gap-5 px-5 py-5 text-sm text-muted lg:grid-cols-[1fr_1.2fr]">
+    <footer className="py-8">
+      <div className="glass-panel grid gap-8 px-6 py-7 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
-          <p className="display-font text-lg font-semibold text-foreground">{copy.note}</p>
-          <p className="mt-2">{copy.stack}</p>
-          <p className="mt-4 text-xs">
-            © {new Date().getFullYear()} Astro-va. {lang === "tr" ? "Tüm hakları saklıdır." : "All rights reserved."}
+          <p className="display-font text-2xl font-semibold text-foreground">{copy.note}</p>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">{copy.stack}</p>
+          <div className="mt-5 grid gap-2">
+            {copy.trust.map((item) => (
+              <p key={item} className="border-l border-gold/30 pl-3 text-xs leading-6 text-muted">
+                {item}
+              </p>
+            ))}
+          </div>
+          <p className="mt-5 text-xs text-muted">
+            © {new Date().getFullYear()} Astrova. {lang === "tr" ? "Tüm hakları saklıdır." : "All rights reserved."}
           </p>
-          {copy.trust?.length ? (
-            <div className="mt-4 grid gap-2">
-              {copy.trust.map((item) => (
-                <p key={item} className="border-l border-gold/30 pl-3 text-xs leading-5 text-muted">
-                  {item}
-                </p>
-              ))}
-            </div>
-          ) : null}
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <nav className="grid gap-2" aria-label={lang === "tr" ? "Alt menü" : "Footer"}>
-            {mainLinks.map(([label, href]) => (
-              <Link prefetch={false}
+        <div className="grid gap-6 sm:grid-cols-3">
+          <nav className="grid content-start gap-2" aria-label={lang === "tr" ? "Ürün" : "Product"}>
+            {productLinks.map(([label, href]) => (
+              <Link
+                prefetch={false}
                 key={href}
                 href={href}
-                className="focus-ring inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-foreground transition hover:bg-white/10 hover:text-gold"
+                className="focus-ring inline-flex min-h-11 items-center rounded-2xl px-3 text-sm text-foreground transition hover:bg-white/8 hover:text-gold"
               >
                 {label}
               </Link>
             ))}
           </nav>
-          <nav className="grid content-start gap-2" aria-label={lang === "tr" ? "Rehberler" : "Guides"}>
-            {guideLinks.map(([label, href]) => (
-              <Link prefetch={false}
-                key={href}
-                href={href}
-                className="focus-ring inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-foreground transition hover:bg-white/10 hover:text-gold"
-              >
-                {label}
-              </Link>
-            ))}
-          </nav>
-          <nav className="grid gap-2" aria-label={copy.legalLabel}>
+
+          <nav className="grid content-start gap-2" aria-label={copy.legalLabel}>
             {legalLinks.map(([label, href]) => (
-              <Link prefetch={false}
+              <Link
+                prefetch={false}
                 key={href}
                 href={href}
-                className="focus-ring inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-foreground transition hover:bg-white/10 hover:text-gold"
+                className="focus-ring inline-flex min-h-11 items-center rounded-2xl px-3 text-sm text-foreground transition hover:bg-white/8 hover:text-gold"
               >
                 {label}
               </Link>
             ))}
           </nav>
+
           <nav className="grid content-start gap-2" aria-label={copy.languageLabel}>
-            <Link prefetch={false} href="/tr" hrefLang="tr" className="focus-ring inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-foreground transition hover:bg-white/10 hover:text-gold">
+            <Link
+              prefetch={false}
+              href="/tr"
+              hrefLang="tr"
+              className="focus-ring inline-flex min-h-11 items-center rounded-2xl px-3 text-sm text-foreground transition hover:bg-white/8 hover:text-gold"
+            >
               Türkçe
             </Link>
-            <Link prefetch={false} href="/en" hrefLang="en" className="focus-ring inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-foreground transition hover:bg-white/10 hover:text-gold">
+            <Link
+              prefetch={false}
+              href="/en"
+              hrefLang="en"
+              className="focus-ring inline-flex min-h-11 items-center rounded-2xl px-3 text-sm text-foreground transition hover:bg-white/8 hover:text-gold"
+            >
               English
             </Link>
           </nav>
