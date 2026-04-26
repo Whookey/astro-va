@@ -10,6 +10,8 @@
     "lint": "eslint",
     "typecheck": "next typegen",
     "preflight": "node scripts/preflight.mjs",
+    "preflight:site": "node scripts/preflight.mjs",
+    "preflight:auth": "node scripts/preflight.mjs auth",
     "test": "node scripts/smoke.mjs",
     "test:local": "node scripts/local-smoke.mjs",
     "test:auth-db": "node scripts/auth-db-smoke.mjs"

@@ -1,6 +1,6 @@
 # Astro-va
 
-Astro-va is a static-first bilingual astrology and horoscope site for:
+Astrova is a static-first bilingual astrology and horoscope site for:
 
 - Turkish and English localized routes under `/tr` and `/en`
 - Daily horoscope pages for all 12 zodiac signs
@@ -9,7 +9,7 @@ Astro-va is a static-first bilingual astrology and horoscope site for:
 - Honest account help path for email sign-in issues; self-service password reset needs an email delivery provider before it can be enabled
 - Browser-based personal horoscope generation that still works without an account
 - A full deep reading guide at localized URLs (`/en/deep-guide`, `/tr/derin-rehber`)
-- Netlify Forms contact and newsletter submissions
+- Netlify Forms contact and early-access submissions
 - Technical SEO with sitemap, robots, canonical, hreflang, Open Graph, Twitter cards, and JSON-LD
 - Optional consent-gated Google Analytics and Search Console verification via environment variables
 
@@ -86,6 +86,8 @@ GOOGLE_REDIRECT_URI="https://astro-va.com/api/auth/google/callback"
 npm.cmd install
 npm.cmd run dev
 npm.cmd run preflight
+npm.cmd run preflight:site
+npm.cmd run preflight:auth
 npm.cmd run build
 npm.cmd run lint
 npm.cmd run typecheck
@@ -113,13 +115,15 @@ For Supabase:
 - Keep `DATABASE_POOL_MAX="2"` unless traffic and Supabase limits justify increasing it.
 - Set `AUTH_SECRET` to a long private random value in Netlify; do not expose it as a public variable.
 
-Before publishing an account-enabled deployment, these commands must pass:
+Before publishing an account-enabled deployment, these commands should pass:
 
 ```powershell
-npm.cmd run preflight
+npm.cmd run preflight:auth
 npm.cmd run build
 npm.cmd run test:auth-db
 ```
+
+`preflight:site` validates only public-site requirements such as `NEXT_PUBLIC_APP_URL` and safe ad configuration. `preflight:auth` is the dedicated command for database reachability, auth secrets, and Google OAuth validation.
 
 If `preflight` fails with `28P01`, the app code is reachable but Supabase rejected the database username/password. Copy the URI again from Supabase, reset the database password if needed, and make sure any special characters in the password are URL-encoded.
 
@@ -127,7 +131,7 @@ If `preflight` fails with `28P01`, the app code is reachable but Supabase reject
 
 `netlify.toml` sets:
 
-- Build command: `npm run preflight && npm run build`
+- Build command: `npm run preflight:site && npm run build`
 - Publish directory: `.next`
 - Root redirect: `/` to `/tr`
 - Legacy deep-guide redirects from `/en/premium` and `/tr/premium`
@@ -143,7 +147,7 @@ AdSense is opt-in. Empty ad placeholders are not rendered. Ad slots and the AdSe
 Netlify Forms are used for:
 
 - `contact`
-- `newsletter`
+- `early-access`
 
 The hidden detection file at `/public/__forms.html` is required by Netlify's Next.js Runtime v5. Client forms post to `/__forms.html` so Netlify can recognize form and field names during deploy.
 

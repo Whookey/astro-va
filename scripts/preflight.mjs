@@ -4,6 +4,8 @@ import pg from "pg";
 import { authSchemaStatements } from "../lib/auth-schema.js";
 import { getGoogleOAuthValidation } from "../lib/google-oauth-config.js";
 
+const mode = process.argv[2] === "auth" ? "auth" : "site";
+
 function readDotEnv() {
   if (!existsSync(".env")) {
     return {};
@@ -93,8 +95,9 @@ const authRequested = Boolean(
     env.GOOGLE_CLIENT_ID?.trim() ||
     env.GOOGLE_CLIENT_SECRET?.trim(),
 );
+const shouldVerifyDatabase = mode === "auth" && authRequested;
 
-if (authRequested) {
+if (mode === "auth") {
   requireValue("DATABASE_URL", "DATABASE_URL must be set when account/profile storage is enabled.");
 
   if (!env.AUTH_SECRET?.trim() || env.AUTH_SECRET.trim().length < 24) {
@@ -106,7 +109,7 @@ if (authRequested) {
   warnings.push(...googleValidation.warnings);
 } else {
   warnings.push(
-    "Optional auth and profile storage are not configured. Marketing pages, SEO content, and Netlify Forms can still deploy normally.",
+    "Site preflight checks only public site requirements. Use `npm.cmd run preflight:auth` to validate auth and database infrastructure.",
   );
 }
 
@@ -121,7 +124,12 @@ if (adsRequested && (!hasAdsClient || !hasAdsSlot)) {
 }
 
 async function verifyDatabase() {
-  if (failures.length || !authRequested || !env.DATABASE_URL?.trim()) {
+  if (
+    failures.length ||
+    !authRequested ||
+    !shouldVerifyDatabase ||
+    !env.DATABASE_URL?.trim()
+  ) {
     return;
   }
 
@@ -166,4 +174,8 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log("Preflight passed: required production configuration is present.");
+console.log(
+  mode === "auth"
+    ? "Preflight passed: auth and database configuration is valid."
+    : "Preflight passed: public site configuration is valid.",
+);
